@@ -42,18 +42,12 @@
     <PackageVersion Include="Vortice.Multimedia" Version="3.8.3" />
   </ItemGroup>
 
-  <ItemGroup Label="UI toolkit">
-    <!--
-      Replaces Microsoft.Toolkit.Uwp.UI.Controls 2.0.0.
-      The Microsoft.Toolkit.* package family was renamed to CommunityToolkit.* at v8.
-    -->
-    <PackageVersion Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.2.251219" />
-    <PackageVersion Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
-    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-  </ItemGroup>
-
-  <ItemGroup Label="Build / analysis">
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
-  </ItemGroup>
+  <!--
+    Not declared here, deliberately: the UWP app heads used
+    Microsoft.Toolkit.Uwp.UI.Controls 2.0.0 purely for HamburgerMenu. That control
+    was removed from the toolkit in v8 (renamed CommunityToolkit.*), and its
+    replacement, NavigationView, ships in the Windows App SDK itself. The samples
+    therefore need no UI toolkit package at all.
+  -->
 
 </Project>
