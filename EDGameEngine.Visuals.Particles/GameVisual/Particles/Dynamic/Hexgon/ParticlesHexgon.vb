@@ -3,7 +3,7 @@ Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Utilities
 Imports Windows.UI
 ''' <summary>
-''' 六边形粒子系统
+''' Hexagonal particle system.
 ''' </summary>
 Public Class ParticlesHexgon
     Inherits ParticlesBase

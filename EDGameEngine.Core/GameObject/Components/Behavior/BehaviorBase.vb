@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 游戏行为基类
+''' Base class for behaviours.
 ''' </summary>
 Public MustInherit Class BehaviorBase
     Inherits GameComponentBase

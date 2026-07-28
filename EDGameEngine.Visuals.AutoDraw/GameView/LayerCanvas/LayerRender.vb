@@ -1,24 +1,25 @@
 ﻿
+Imports Microsoft.UI
 Imports System.Numerics
 Imports EDGameEngine.Core.Utilities
 Imports Microsoft.Graphics.Canvas
 Imports Windows.UI
 ''' <summary>
-''' 支持多层渲染目标的画布的渲染器
+''' Renderer for a multi-layer canvas.
 ''' </summary>
 Public Class LayerRender
     Implements IDisposable
     ''' <summary>
-    ''' 绘图会话集
+    ''' Drawing sessions.
     ''' </summary>
     Public Property Sessions As CanvasDrawingSession()
     ''' <summary>
-    ''' 前景层会话
+    ''' Foreground layer session.
     ''' </summary>
     Public Property ForegroundSession As CanvasDrawingSession
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(paint As LayerCanvas)
         ReDim Sessions(paint.Canvas.Count - 1)
@@ -30,14 +31,14 @@ Public Class LayerRender
         ForegroundSession.Clear(Colors.Transparent)
     End Sub
     ''' <summary>
-    ''' 画圆
+    ''' Draws a circle.
     ''' </summary>
     Public Sub FillCircle(point As VertexWithLayer)
         Sessions(point.LayerIndex).FillCircle(point.Position, point.UserSize, point.UserColor)
         ForegroundSession.FillCircle(point.Position, point.UserSize, Colors.Black)
     End Sub
     ''' <summary>
-    ''' 画连线
+    ''' Draws a polyline.
     ''' </summary>
     Public Sub DrawLine(point As VertexWithLayer)
         If point IsNot Nothing AndAlso point.NextPoint IsNot Nothing Then
@@ -48,7 +49,7 @@ Public Class LayerRender
         End If
     End Sub
     ''' <summary>
-    ''' 画随机方向的线条
+    ''' Draws a line in a random direction.
     ''' </summary>
     Public Sub DrawRandomLine(point As VertexWithLayer)
         Static Rnd As New Random

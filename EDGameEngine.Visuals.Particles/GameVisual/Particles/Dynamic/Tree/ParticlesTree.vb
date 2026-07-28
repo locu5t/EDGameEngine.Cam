@@ -3,7 +3,7 @@ Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Utilities
 Imports Windows.UI
 ''' <summary>
-''' 自然树粒子系统
+''' Nature-tree particle system.
 ''' </summary>
 Public Class ParticlesTree
     Inherits ParticlesBase

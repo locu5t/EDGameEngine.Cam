@@ -1,14 +1,14 @@
 ﻿Imports EDGameEngine.Visuals
 ''' <summary>
-''' 包含同一种目标状态的规则集对象
+''' A set of rules sharing the same target state.
 ''' </summary>
 Public Class RuleSet
     ''' <summary>
-    ''' 规则集
+    ''' Rule set.
     ''' </summary>
     Public Property Rules As List(Of IRule)
     ''' <summary>
-    ''' 第一优先的规则
+    ''' The highest-priority rule.
     ''' </summary>
     Public ReadOnly Property First As IRule
         Get
@@ -16,13 +16,13 @@ Public Class RuleSet
         End Get
     End Property
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New()
         Rules = New List(Of IRule)
     End Sub
     ''' <summary>
-    ''' 添加规则
+    ''' Adds a rule.
     ''' </summary>
     Public Sub Add(rule As IRule)
         Rules.Add(rule)

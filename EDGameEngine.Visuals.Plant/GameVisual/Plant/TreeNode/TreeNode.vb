@@ -1,54 +1,54 @@
 ﻿Imports System.Numerics
 Imports EDGameEngine.Core.Utilities
 ''' <summary>
-''' 树节点
+''' Tree node.
 ''' </summary>
 Public Class TreeNode
     ''' <summary>
-    ''' 相对位置
+    ''' Relative position.
     ''' </summary>
     Public Property Location As Vector2
     ''' <summary>
-    ''' 绝对位置
+    ''' Absolute position.
     ''' </summary>
     Public Property RealLocation As Vector2
     ''' <summary>
-    ''' 长度
+    ''' Length.
     ''' </summary>
     Public Property Length As Single
     ''' <summary>
-    ''' 层级
+    ''' Layer level.
     ''' </summary>
     Public Property Rank As Integer
     ''' <summary>
-    ''' 父级
+    ''' Parent.
     ''' </summary>
     Public Property Parent As TreeNode
     ''' <summary>
-    ''' 子集
+    ''' Children.
     ''' </summary>
     Public Property Children As New List(Of TreeNode)
     ''' <summary>
-    ''' 花集
+    ''' Flowers.
     ''' </summary>
     Public Property Flowers As New List(Of Flower)
     ''' <summary>
-    ''' 中折角度
+    ''' Bend angle.
     ''' </summary>
     Public Property MidRotateAngle As Single
     ''' <summary>
-    ''' 生长比例
+    ''' Growth ratio.
     ''' </summary>
     Public Property Percent As Single
     ''' <summary>
-    ''' 凋零比例
+    ''' Wither ratio.
     ''' </summary>
     Public Property DiePercent As Single
 
     Public Shared Property Rnd As New Random
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(location As Vector2, length As Single, rank As Integer)
         Me.Location = location
@@ -59,21 +59,21 @@ Public Class TreeNode
     End Sub
 
     ''' <summary>
-    ''' 添加子节点
+    ''' Adds a child node.
     ''' </summary>
     Public Sub AddChild(node As TreeNode)
         node.Parent = Me
         Children.Add(node)
     End Sub
     ''' <summary>
-    ''' 添加花朵
+    ''' Adds a flower.
     ''' </summary>
     Public Sub AddFlower(flower As Flower)
         flower.Parent = Me
         Flowers.Add(flower)
     End Sub
     ''' <summary>
-    ''' 创建子树
+    ''' Creates a subtree.
     ''' </summary>
     Public Sub Generate(Optional isRoot As Boolean = False)
         'Dim newRank As Integer = Rank - 1
@@ -122,7 +122,7 @@ Public Class TreeNode
         End If
     End Sub
     ''' <summary>
-    ''' 树成长
+    ''' Grows the tree.
     ''' </summary>
     Public Sub GrowUp(increment As Single, Optional ratio As Single = 0.19)
         Static IsBeginDie As Boolean = False
@@ -160,7 +160,7 @@ Public Class TreeNode
         End If
     End Sub
     ''' <summary>
-    ''' 摇动树
+    ''' Sways the tree.
     ''' </summary>
     Public Sub Wave(angle As Single, Optional ratio As Single = 1.618)
         If Children.Count > 0 Then

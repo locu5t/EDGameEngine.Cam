@@ -1,9 +1,10 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 场景视图
+''' Scene view.
 ''' </summary>
 Public Class SceneView
     Inherits TypedCanvasView(Of IScene)

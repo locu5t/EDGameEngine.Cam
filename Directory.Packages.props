@@ -1,0 +1,59 @@
+<Project>
+
+  <!--
+    Central Package Management.
+
+    Every package version for the whole solution is declared exactly once here, and
+    individual projects reference packages without a Version attribute. This removes
+    the drift risk of the original layout, where each .vbproj pinned its own copy of
+    Microsoft.NETCore.UniversalWindowsPlatform 6.1.4.
+  -->
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup Label="Windows App SDK / WinUI 3">
+    <!--
+      Replaces Microsoft.NETCore.UniversalWindowsPlatform 6.1.4.
+      UWP is maintenance-only; WinUI 3 is the supported desktop UI stack.
+    -->
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.3.1" />
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4948" />
+  </ItemGroup>
+
+  <ItemGroup Label="Graphics">
+    <!--
+      Replaces Win2D.uwp 1.22.0, which only ships UAP binaries.
+      Microsoft.Graphics.Win2D is the WinUI 3 successor and keeps the same
+      Microsoft.Graphics.Canvas namespace, so engine draw code ports unchanged.
+    -->
+    <PackageVersion Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Audio">
+    <!--
+      Replaces SharpDX.XAudio2 4.0.1. SharpDX was archived in 2019 and receives no
+      security or servicing updates. Vortice.Windows is the actively maintained
+      successor with an equivalent XAudio2 binding surface.
+    -->
+    <PackageVersion Include="Vortice.XAudio2" Version="3.8.3" />
+    <PackageVersion Include="Vortice.Multimedia" Version="3.8.3" />
+  </ItemGroup>
+
+  <ItemGroup Label="UI toolkit">
+    <!--
+      Replaces Microsoft.Toolkit.Uwp.UI.Controls 2.0.0.
+      The Microsoft.Toolkit.* package family was renamed to CommunityToolkit.* at v8.
+    -->
+    <PackageVersion Include="CommunityToolkit.WinUI.Controls.Primitives" Version="8.2.251219" />
+    <PackageVersion Include="CommunityToolkit.WinUI.Extensions" Version="8.2.251219" />
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Build / analysis">
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

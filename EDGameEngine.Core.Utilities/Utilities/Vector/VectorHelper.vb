@@ -1,10 +1,10 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 向量帮助类
+''' Vector helpers.
 ''' </summary>
 Public Class VectorHelper
     ''' <summary>
-    ''' 返回向量集合的平均位置
+    ''' Returns the average of a set of vectors.
     ''' </summary>
     Public Shared Function GetAveratePosition(positions As IEnumerable(Of Vector2)) As Vector2
         Dim result As Vector2

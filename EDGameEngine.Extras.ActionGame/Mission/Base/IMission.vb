@@ -1,14 +1,14 @@
 ﻿''' <summary>
-''' 关卡接口
+''' Mission contract.
 ''' </summary>
 Public Interface IMission
     Inherits IUpdateable
     ''' <summary>
-    ''' 地图块集合
+    ''' Map blocks.
     ''' </summary>
     Property Blocks As List(Of IBlock)
     ''' <summary>
-    ''' 角色集合
+    ''' Characters.
     ''' </summary>
     Property Characters As List(Of ICharacter)
 End Interface

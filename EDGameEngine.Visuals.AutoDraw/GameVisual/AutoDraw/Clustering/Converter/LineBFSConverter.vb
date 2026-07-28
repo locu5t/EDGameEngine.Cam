@@ -1,7 +1,7 @@
 ﻿Imports EDGameEngine.Visuals.AutoDraw
 Imports Windows.UI
 ''' <summary>
-''' 基于广度优先搜索的线条转换器
+''' Line converter based on breadth-first search.
 ''' </summary>
 Public Class LineBFSConverter
     Implements IHierarchyToLinesConverter

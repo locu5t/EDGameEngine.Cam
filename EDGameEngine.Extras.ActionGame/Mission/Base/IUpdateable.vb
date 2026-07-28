@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' 表示可更新状态的元素
+''' An updatable element.
 ''' </summary>
 Public Interface IUpdateable
     ''' <summary>
-    ''' 开始
+    ''' Starts.
     ''' </summary>
     Sub Start()
     ''' <summary>
-    ''' 更新
+    ''' Updates.
     ''' </summary>
     Sub Update()
 End Interface

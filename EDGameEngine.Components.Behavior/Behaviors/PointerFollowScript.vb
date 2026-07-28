@@ -1,7 +1,7 @@
 ﻿Imports System.Numerics
 Imports EDGameEngine.Core
 ''' <summary>
-''' 指针跟随脚本
+''' Behaviour script that makes an object follow the pointer.
 ''' </summary>
 Public Class PointerFollowScript
     Inherits BehaviorBase

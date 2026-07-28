@@ -3,7 +3,7 @@ Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Utilities
 Imports Windows.UI
 ''' <summary>
-''' 可分裂的粒子
+''' A particle that can split.
 ''' </summary>
 Public Class LineParticle
     Inherits DynamicParticle
@@ -18,7 +18,7 @@ Public Class LineParticle
     End Sub
 
     ''' <summary>
-    ''' 分裂
+    ''' Splits.
     ''' </summary>
     Public Sub Divide(particles As List(Of LineParticle))
         Static rotate As Single = Math.PI / 3

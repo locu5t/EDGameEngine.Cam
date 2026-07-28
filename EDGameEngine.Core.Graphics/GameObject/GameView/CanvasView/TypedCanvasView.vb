@@ -3,7 +3,7 @@ Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.Effects
 Imports Windows.Graphics.Effects
 ''' <summary>
-''' 表示某种类型的由Win2D渲染的视图
+''' A strongly-typed view rendered by Win2D.
 ''' </summary>
 Public MustInherit Class TypedCanvasView(Of T As IGameVisual)
     Inherits CanvasView
@@ -16,7 +16,7 @@ Public MustInherit Class TypedCanvasView(Of T As IGameVisual)
         End Set
     End Property
     ''' <summary>
-    ''' 渲染目标
+    ''' Render target.
     ''' </summary>
     Protected Target As T
 

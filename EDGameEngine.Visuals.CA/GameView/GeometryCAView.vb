@@ -2,7 +2,7 @@
 Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Graphics
 ''' <summary>
-''' 多边形网格元胞自动机的视图
+''' View for a polygon-grid cellular automaton.
 ''' </summary>
 Public Class GeometryCAView
     Inherits TypedCanvasView(Of IGeometryCA)

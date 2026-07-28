@@ -1,13 +1,13 @@
 ﻿Imports System.Numerics
 Imports EDGameEngine.Core
 ''' <summary>
-''' 场景摄像机
+''' Scene camera.
 ''' </summary>
 Public Class Camera
     Inherits GameBody
     Implements ICamera
     ''' <summary>
-    ''' 摄像机位置
+    ''' Camera position.
     ''' </summary>
     Public Property Position As Vector2 Implements ICamera.Position
         Get

@@ -1,21 +1,21 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 碎片容器
+''' Fragment container.
 ''' </summary>
 Public Class FragmentContainer
     ''' <summary>
-    ''' 碎片集合
+    ''' Fragments.
     ''' </summary>
     Public Property Fragments As New List(Of Fragment)
     ''' <summary>
-    ''' 容器地图
+    ''' Container map.
     ''' </summary>
     Public Map As FragmentContainerMap
     Public Sub New(MapX As Integer, MapY As Integer)
         Map = New FragmentContainerMap(MapX, MapY)
     End Sub
     ''' <summary>
-    ''' 添加一个碎片
+    ''' Adds a fragment.
     ''' </summary>
     Public Sub Add(fragment As Fragment, x As Integer, y As Integer)
         Fragments.Add(fragment)
@@ -23,7 +23,7 @@ Public Class FragmentContainer
         Map.Value(x, y) = True
     End Sub
     ''' <summary>
-    ''' 移除一个碎片
+    ''' Removes a fragment.
     ''' </summary>
     Public Sub Remove(fragment As Fragment, x As Integer, y As Integer)
         Fragments.Remove(fragment)
@@ -31,7 +31,7 @@ Public Class FragmentContainer
         Map.Value(x, y) = False
     End Sub
     ''' <summary>
-    ''' 移动指定位置的碎片至指定的碎片容器
+    ''' Moves the fragment at the given position into another container.
     ''' </summary>
     Public Sub MoveTo(ByRef target As FragmentContainer, x As Integer, y As Integer)
         For Each scrip In Fragments

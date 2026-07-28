@@ -3,11 +3,11 @@ Imports EDGameEngine.Core.Utilities
 Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.Geometry
 ''' <summary>
-''' 几何体辅助类
+''' Geometry helpers.
 ''' </summary>
 Public Class GeometryHelper
     ''' <summary>
-    ''' 由指定的边数、半径和旋转角度创建正多边形
+    ''' Creates a regular polygon from a side count, radius and rotation.
     ''' </summary>
     Public Shared Function CreateRegularPolygon(creator As ICanvasResourceCreator, count As Integer, radius As Single, Optional rotation As Single = 0) As CanvasGeometry
         Dim points As New List(Of Vector2)
@@ -21,7 +21,7 @@ Public Class GeometryHelper
         Return CanvasGeometry.CreatePolygon(creator, points.ToArray)
     End Function
     ''' <summary>
-    ''' 由指定的顶点集合创建多边形
+    ''' Creates a polygon from a set of vertices.
     ''' </summary>
     Public Shared Function CreatePolygon(creator As ICanvasResourceCreator, points As Vector2()) As CanvasGeometry
         Return CanvasGeometry.CreatePolygon(creator, points)

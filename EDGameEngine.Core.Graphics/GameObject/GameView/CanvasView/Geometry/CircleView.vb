@@ -1,7 +1,7 @@
 ﻿Imports System.Numerics
 Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 可视化圆的视图
+''' View for a circle.
 ''' </summary>
 Public Class CircleView
     Inherits TypedCanvasView(Of VisualCircle)

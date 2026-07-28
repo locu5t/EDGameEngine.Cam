@@ -1,18 +1,18 @@
 ﻿''' <summary>
-''' 表示角色获得物品或学习技能后具有的某种能力
+''' An ability a character gains from an item or skill.
 ''' </summary>
 Public MustInherit Class AbilityBase
     Implements IAbility
     ''' <summary>
-    ''' 能力名称
+    ''' Ability name.
     ''' </summary>
     Public Overridable Property Name As String Implements IAbility.Name
     ''' <summary>
-    ''' 计数器
+    ''' Counter.
     ''' </summary>
     Public Property Counter As RemainingCounter Implements IAbility.Counter
     ''' <summary>
-    ''' 执行能力
+    ''' Executes the ability.
     ''' </summary>
     Protected MustOverride Sub Perform(target As ICharacter)
 
@@ -20,19 +20,19 @@ Public MustInherit Class AbilityBase
         Counter = New RemainingCounter
     End Sub
     ''' <summary>
-    ''' 初始化状态
+    ''' Initialises state.
     ''' </summary>
     Public Overridable Sub Start(target As ICharacter) Implements IAbility.Start
         'null
     End Sub
     ''' <summary>
-    ''' 更新状态
+    ''' Updates state.
     ''' </summary>
     Public Overridable Sub Update(target As ICharacter) Implements IAbility.Update
         'null
     End Sub
     ''' <summary>
-    ''' 释放能力
+    ''' Releases the ability.
     ''' </summary>
     Public Overridable Sub Release(target As ICharacter) Implements IAbility.Release
         If Counter.Availiable Then
@@ -42,13 +42,13 @@ Public MustInherit Class AbilityBase
         End If
     End Sub
     ''' <summary>
-    ''' 执行之前
+    ''' Before execution.
     ''' </summary>
     Protected Overridable Sub PerformBefore(target As ICharacter)
         'null
     End Sub
     ''' <summary>
-    ''' 执行结束
+    ''' After execution.
     ''' </summary>
     Protected Overridable Sub PerformOver(target As ICharacter)
         '计数器数量减一

@@ -1,24 +1,25 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Graphics
 Imports EDGameEngine.Core.Utilities
 Imports Microsoft.Graphics.Canvas
 Imports Windows.UI
 ''' <summary>
-''' 植物的视图
+''' View for a plant.
 ''' </summary>
 Public Class PlantView
     Inherits TypedCanvasView(Of IPlant)
     ''' <summary>
-    ''' 树干资源Id
+    ''' Trunk resource id.
     ''' </summary>
     Public Property BranchResourceId As Integer
     ''' <summary>
-    ''' 树叶资源Id
+    ''' Leaf resource id.
     ''' </summary>
     Public Property LeafResourceId As Integer
     ''' <summary>
-    ''' 花朵资源Id
+    ''' Flower resource id.
     ''' </summary>
     Public Property FlowerResourceId As Integer
 

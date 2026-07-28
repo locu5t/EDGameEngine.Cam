@@ -3,26 +3,26 @@ Imports Windows.UI
 Imports EDGameEngine.Core.Utilities
 Imports EDGameEngine.Visuals.AutoDraw
 ''' <summary>
-''' 聚类AI
+''' Clustering AI.
 ''' </summary>
 Public Class ClusterAI
     Implements IVertexWithLayerProvider
     Public Property IsOver As Boolean Implements IVertexWithLayerProvider.IsOver
     ''' <summary>
-    ''' 线条集
+    ''' Lines.
     ''' </summary>
     Public Property Lines As New List(Of ILine)
     ''' <summary>
-    ''' 层集
+    ''' Levels.
     ''' </summary>
     Public Property Hierarchies As New List(Of IHierarchy)
     ''' <summary>
-    ''' 最大层数
+    ''' Maximum level count.
     ''' </summary>
     Public Property MaxRank As Integer
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(pixels As PixelData, Optional maxRank As Integer = 10)
         Me.MaxRank = maxRank

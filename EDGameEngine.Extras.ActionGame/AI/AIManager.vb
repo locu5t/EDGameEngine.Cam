@@ -1,19 +1,19 @@
 ﻿''' <summary>
-''' AI管理器
+''' AI manager.
 ''' </summary>
 Public Class AIManager
     ''' <summary>
-    ''' AI控制器集合
+    ''' AI controllers.
     ''' </summary>
     Public Property AIControllers As List(Of IAIController)
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New()
         AIControllers = New List(Of IAIController)
     End Sub
     ''' <summary>
-    ''' 开始
+    ''' Starts.
     ''' </summary>
     Public Sub Start(mission As IMission)
         For Each controller In AIControllers
@@ -21,7 +21,7 @@ Public Class AIManager
         Next
     End Sub
     ''' <summary>
-    ''' 更新
+    ''' Updates.
     ''' </summary>
     Public Sub Update(mission As IMission)
         For Each controller In AIControllers

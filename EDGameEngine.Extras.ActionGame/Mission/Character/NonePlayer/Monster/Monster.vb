@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 怪物
+''' Monster.
 ''' </summary>
 Public Class Monster
     Inherits NPC

@@ -1,9 +1,9 @@
 ﻿''' <summary>
-''' 线条接口
+''' Line contract.
 ''' </summary>
 Public Interface ILine
     ''' <summary>
-    ''' 顶点集
+    ''' Vertices.
     ''' </summary>
     Property Points As List(Of VertexWithLayer)
 End Interface

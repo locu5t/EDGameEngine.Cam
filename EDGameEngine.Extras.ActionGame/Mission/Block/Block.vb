@@ -1,31 +1,31 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 地图块
+''' Map block.
 ''' </summary>
 Public Class Block
     Implements IBlock
     ''' <summary>
-    ''' 地图块贴图
+    ''' Map block texture.
     ''' </summary>
     Public Property Image As ResourceId Implements IBlock.Image
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Public Property Location As Vector2 Implements IBlock.Location
     ''' <summary>
-    ''' 角度
+    ''' Angle.
     ''' </summary>
     Public Property Rotation As Single Implements IRotateble.Rotation
     ''' <summary>
-    ''' 方向
+    ''' Direction.
     ''' </summary>
     Property Direction As Directions Implements IBlock.Direction
     ''' <summary>
-    ''' 是否可见
+    ''' Whether the block is visible.
     ''' </summary>
     Public Property Visible As Boolean Implements IBlock.Visible
     ''' <summary>
-    ''' 物理碰撞器
+    ''' Physics collider.
     ''' </summary>
     Public Property Collide As Collide Implements IBlock.Collide
 

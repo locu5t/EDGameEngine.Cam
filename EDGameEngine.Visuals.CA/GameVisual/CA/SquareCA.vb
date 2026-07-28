@@ -1,10 +1,11 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.Geometry
 Imports Windows.UI
 ''' <summary>
-''' 正方形网格元胞自动机
+''' Square-grid cellular automaton.
 ''' </summary>
 Public Class SquareCA
     Inherits GeometyCABase
@@ -68,7 +69,7 @@ Public Class SquareCA
     End Sub
 
     ''' <summary>
-    ''' 返回正方形网格细胞邻居数量
+    ''' Returns the number of live neighbours of a square-grid cell.
     ''' </summary>
     Private Function GetSquareAround(ByRef cellArr(,) As ICell, x As Integer, y As Integer, w As Integer, h As Integer) As Integer
         Static xArray() As Integer = {-1, 0, 1, 1, 1, 0, -1, -1}
@@ -86,7 +87,7 @@ Public Class SquareCA
         Return ResultValue
     End Function
     ''' <summary>
-    ''' 返回正方形网格细胞邻居均色
+    ''' Returns the average colour of a square-grid cell's neighbours.
     ''' </summary>
     Private Function GetAroundColor(ByRef cellArr(,) As ICell, x As Integer, y As Integer, w As Integer, h As Integer) As Color
         Static xArray() As Integer = {-1, 0, 1, 1, 1, 0, -1, -1}

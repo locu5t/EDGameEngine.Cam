@@ -1,32 +1,32 @@
 ﻿Imports System.Numerics
 Imports Windows.UI
 ''' <summary>
-''' 表示自动循迹并生成绘制序列的AI
+''' AI that traces an image and produces a drawing sequence.
 ''' </summary>
 Public Class SequenceAI
     Implements IDisposable
     ''' <summary>
-    ''' 线条集
+    ''' Lines.
     ''' </summary>
     Public Property Lines As List(Of Line)
     ''' <summary>
-    ''' 扫描方式
+    ''' Scan mode.
     ''' </summary>
     Public Property ScanMode As ScanMode = ScanMode.Rect
     ''' <summary>
-    ''' 最大搜索深度
+    ''' Maximum search depth.
     ''' </summary>
     Public Property DepthMax As Integer = 1000
     ''' <summary>
-    ''' 是否检查边界权值
+    ''' Whether boundary weights are checked.
     ''' </summary>
     Public Property IsCheckAround As Boolean = False
     ''' <summary>
-    ''' 边界权值下界
+    ''' Lower bound for boundary weight.
     ''' </summary>
     Public Property AroundLower As Integer = 3
     ''' <summary>
-    ''' 边界权值上界
+    ''' Upper bound for boundary weight.
     ''' </summary>
     Public Property AroundUpper As Integer = 7
 
@@ -34,7 +34,7 @@ Public Class SequenceAI
     Private Shared OffsetY() As Integer = {-1, -1, -1, 0, 1, 1, 1, 0}
     Private NewLine As Boolean
     ''' <summary>
-    ''' 创建并初始化一个示例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(bools(,) As Integer, Optional mode As ScanMode = ScanMode.Rect, Optional isCheckAround As Boolean = False)
         Me.ScanMode = mode
@@ -44,19 +44,19 @@ Public Class SequenceAI
     End Sub
 
     ''' <summary>
-    ''' 新增一个序列
+    ''' Adds a sequence.
     ''' </summary>
     Private Sub CreateNewSequence()
         Lines.Add(New Line)
     End Sub
     ''' <summary>
-    ''' 在序列List末尾项新增一个点
+    ''' Appends a point to the last sequence.
     ''' </summary>
     Private Sub AddPoint(position As Vector2)
         Lines.Last.Points.Add(New VertexWithLayer() With {.Position = position, .Size = 1})
     End Sub
     ''' <summary>
-    ''' 计算序列
+    ''' Computes the sequences.
     ''' </summary>
     Private Sub CalculateSequence(bools(,) As Integer)
         If ScanMode = ScanMode.Rect Then
@@ -66,7 +66,7 @@ Public Class SequenceAI
         End If
     End Sub
     ''' <summary>
-    ''' 圆形扫描
+    ''' Circular scan.
     ''' </summary>
     Private Sub ScanCircle(bools(,) As Integer)
         Dim xlength As Integer = bools.GetLength(0)
@@ -89,7 +89,7 @@ Public Class SequenceAI
         Next
     End Sub
     ''' <summary>
-    ''' 矩形扫描
+    ''' Rectangular scan.
     ''' </summary>
     Private Sub ScanRect(BolArr(,) As Integer)
         Dim xCount As Integer = BolArr.GetUpperBound(0)
@@ -110,7 +110,7 @@ Public Class SequenceAI
         Next
     End Sub
     ''' <summary>
-    ''' 递归循迹
+    ''' Traces recursively.
     ''' </summary>
     Private Sub MoveNext(bools(,) As Integer, x As Integer, y As Integer, depth As Integer)
         If depth > DepthMax Then Return
@@ -143,7 +143,7 @@ Public Class SequenceAI
         Next
     End Sub
     ''' <summary>
-    ''' 返回点权值
+    ''' Returns the weight of a point.
     ''' </summary>
     Private Function GetAroundValue(bools(,) As Integer, x As Integer, y As Integer) As Integer
         Dim dx, dy, result As Integer

@@ -3,7 +3,7 @@ Imports EDGameEngine.Components.Effect
 Imports EDGameEngine.Core
 Imports Windows.UI
 ''' <summary>
-''' 曼德布罗集
+''' Mandelbrot set.
 ''' </summary>
 Public Class Mandelbrot
     Inherits GameBody

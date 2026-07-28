@@ -4,7 +4,7 @@ Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 水波效果器
+''' Ripple effect.
 ''' </summary>
 Public Class RippleEffect
     Inherits CanvasEffectBase
@@ -43,7 +43,7 @@ Public Class RippleEffect
         Return CanvasBitmap.CreateFromColors(creator, desData, Width, Height)
     End Function
     ''' <summary>
-    ''' 投放波源
+    ''' Drops a wave source.
     ''' </summary>
     Public Sub DropSton(x As Integer, y As Integer, Optional SouSize As Integer = 6, Optional SouWeight As Integer = 64)
         If x + SouSize > Width OrElse y + SouSize > Height Or x - SouSize < 0 Or y - SouSize < 0 Then Return
@@ -56,7 +56,7 @@ Public Class RippleEffect
         Next
     End Sub
     ''' <summary>
-    ''' 波源扩散
+    ''' Propagates the wave sources.
     ''' </summary>
     Public Sub RippleSpread()
         For i = Width To Width * Height - Width - 1

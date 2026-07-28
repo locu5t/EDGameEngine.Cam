@@ -1,84 +1,108 @@
-﻿Imports System.Numerics
 Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.UI.Xaml
+Imports Microsoft.UI.Xaml.Controls
+Imports System.Numerics
+Imports Windows.Foundation
 Imports Windows.System
+
 ''' <summary>
-''' 游戏世界
+''' A game world that renders onto a Win2D canvas hosted in a WinUI 3 XAML tree.
 ''' </summary>
 Public MustInherit Class WorldWithUI
     Implements IGameWorld, IObjectWithResourceCreator
+
     ''' <summary>
-    ''' 宽度
+    ''' Gets or sets the world width, in pixels.
     ''' </summary>
     Public Property Width As Integer Implements IGameWorld.Width
+
     ''' <summary>
-    ''' 高度
+    ''' Gets or sets the world height, in pixels.
     ''' </summary>
     Public Property Height As Integer Implements IGameWorld.Height
+
     ''' <summary>
-    ''' 场景集合
+    ''' Gets the scenes belonging to this world, keyed by name.
     ''' </summary>
     Public Property Scenes As New Dictionary(Of String, IScene) Implements IGameWorld.Scenes
+
     ''' <summary>
-    ''' 活动的场景
+    ''' Gets or sets the scene currently being updated and drawn.
     ''' </summary>
     Public Property ActiveScene As IScene Implements IGameWorld.ActiveScene
+
     ''' <summary>
-    ''' 渲染模式
+    ''' Gets or sets whether scene updates run on the update tick or the draw tick.
     ''' </summary>
     Public Property RenderMode As RenderMode Implements IGameWorld.RenderMode
+
     ''' <summary>
-    ''' 图形资源创建器
+    ''' Gets or sets the Win2D resource creator used to allocate GPU resources.
     ''' </summary>
     Public Property ResourceCreator As ICanvasResourceCreator Implements IObjectWithResourceCreator.ResourceCreator
+
     ''' <summary>
-    ''' UI容器
+    ''' Gets or sets the XAML panel that hosts any in-scene UI elements.
     ''' </summary>
     Public Property UIContainer As Grid
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Initialises a world sized to the given surface.
     ''' </summary>
-    Public Sub New(ActualWidth#, ActualHeight#)
-        OnSizeChanged(CInt(ActualWidth), CInt(ActualHeight))
+    Protected Sub New(actualWidth As Double, actualHeight As Double)
+        OnSizeChanged(CInt(actualWidth), CInt(actualHeight))
     End Sub
+
     ''' <summary>
-    ''' 开始
+    ''' Starts the world.
     ''' </summary>
     Public MustOverride Sub Start() Implements IGameWorld.Start
+
     ''' <summary>
-    ''' 开始
+    ''' Advances the world by one logical step.
     ''' </summary>
     Public MustOverride Sub Update() Implements IGameWorld.Update
+
     ''' <summary>
-    ''' 更新
+    ''' Win2D update tick.
     ''' </summary>
     Public Sub Update(sender As ICanvasAnimatedControl, args As CanvasAnimatedUpdateEventArgs)
         If RenderMode = RenderMode.Async Then
             ActiveScene?.Update()
         End If
     End Sub
+
     ''' <summary>
-    ''' 渲染
+    ''' Win2D draw tick.
     ''' </summary>
     Public Sub Draw(sender As ICanvasAnimatedControl, args As CanvasAnimatedDrawEventArgs)
         If RenderMode = RenderMode.Sync Then
             ActiveScene?.Update()
         End If
-        CType(ActiveScene.Presenter, ICanvasView)?.BeginDraw(args.DrawingSession)
+
+        ' Guard the presenter access: a scene switch can null ActiveScene between the
+        ' update and draw ticks, which previously threw here.
+        Dim scene = ActiveScene
+        If scene Is Nothing Then
+            Return
+        End If
+
+        TryCast(scene.Presenter, ICanvasView)?.BeginDraw(args.DrawingSession)
     End Sub
+
     ''' <summary>
-    ''' 切换至指定的场景
+    ''' Switches to a named scene, starting it if it has not run yet.
     ''' </summary>
     Public Sub SwitchScene(key As String, Optional reStart As Boolean = False) Implements IGameWorld.SwitchScene
-        ActiveScene = Scenes.Item(key)
-        If ActiveScene.State = SceneState.Wait OrElse reStart = True Then
+        ActiveScene = Scenes(key)
+        If ActiveScene.State = SceneState.Wait OrElse reStart Then
             ActiveScene.Start()
         End If
     End Sub
+
     ''' <summary>
-    ''' 世界大小改变时
+    ''' Resizes the world and the active scene.
     ''' </summary>
     Public Sub OnSizeChanged(sX As Integer, sY As Integer)
         Width = sX
@@ -87,34 +111,40 @@ Public MustInherit Class WorldWithUI
             ActiveScene.Rect = New Rect(0, 0, sX, sY)
         End If
     End Sub
+
     ''' <summary>
-    ''' 键按下时
+    ''' Routes a key press to the active scene.
     ''' </summary>
     Public Sub OnKeyDown(keycode As VirtualKey)
         ActiveScene?.Inputs.Keyboard.RaiseKeyDown(keycode)
     End Sub
+
     ''' <summary>
-    ''' 键释放时
+    ''' Routes a key release to the active scene.
     ''' </summary>
     Public Sub OnKeyUp(keycode As VirtualKey)
         ActiveScene?.Inputs.Keyboard.RaiseKeyUp(keycode)
     End Sub
+
     ''' <summary>
-    ''' 指针按下时
+    ''' Routes a pointer press to the active scene.
     ''' </summary>
     Public Sub OnPointerPressed(loc As Vector2)
         ActiveScene?.Inputs.Mouse.OnPointerPressed(loc)
     End Sub
+
     ''' <summary>
-    ''' 指针释放时
+    ''' Routes a pointer release to the active scene.
     ''' </summary>
     Public Sub OnPointerReleased(loc As Vector2)
         ActiveScene?.Inputs.Mouse.OnPointerReleased(loc)
     End Sub
+
     ''' <summary>
-    ''' 指针移动时
+    ''' Routes pointer movement to the active scene.
     ''' </summary>
     Public Sub OnPointerMove(loc As Vector2)
         ActiveScene?.Inputs.Mouse.OnPointerMoved(loc)
     End Sub
+
 End Class

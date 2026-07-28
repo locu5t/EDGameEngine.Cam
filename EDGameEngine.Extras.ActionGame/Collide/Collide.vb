@@ -1,22 +1,22 @@
 ﻿Imports FarseerPhysics.Dynamics
 ''' <summary>
-''' [Experimental]碰撞器
+''' [Experimental] Collider.
 ''' </summary>
 Public Class Collide
     ''' <summary>
-    ''' 碰撞矩形
+    ''' Collision rectangle.
     ''' </summary>
     Public Property Rect As Rect = New Rect(0, 0, 1, 1)
     ''' <summary>
-    ''' [Disabled]有效性
+    ''' [Disabled] Whether the collider is enabled.
     ''' </summary>
     Public Property Enabeld As Boolean = True
     ''' <summary>
-    ''' 碰撞实体
+    ''' Collision body.
     ''' </summary>
     Public Property Body As Body
     ''' <summary>
-    ''' 同步平面变换
+    ''' Synchronises the 2D transform.
     ''' </summary>
     Public Sub SyncTransform(target As ITransform)
         target.Location = Body.Position

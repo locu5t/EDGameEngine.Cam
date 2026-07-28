@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 玩家角色
+''' Player character.
 ''' </summary>
 Public Class Player
     Inherits CharacterBase

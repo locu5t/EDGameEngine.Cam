@@ -1,0 +1,17 @@
+<Page
+    x:Class="Samples.ActionGame.GamePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Samples.ActionGame"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!--
+        UserGameBox is created in code rather than declared here, because it is
+        defined in a Visual Basic assembly and WinUI 3's XAML compiler cannot
+        resolve VB-authored types for x:Bind/x:Name generation reliably. Adding it
+        to the Grid from code-behind avoids that entirely.
+    -->
+    <Grid x:Name="Host" />
+</Page>

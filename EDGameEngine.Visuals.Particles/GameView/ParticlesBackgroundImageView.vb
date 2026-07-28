@@ -6,23 +6,23 @@ Imports Windows.UI
 Public Class ParticlesBackgroundImageView
     Inherits TypedCanvasView(Of IParticles)
     ''' <summary>
-    ''' 贴图资源Id
+    ''' Texture resource id.
     ''' </summary>
     Public Property ImageResourceId As Integer
     ''' <summary>
-    ''' 贴图缩放比例
+    ''' Texture scale factor.
     ''' </summary>
     Public Property ImageScale As Single = 1.0F
     ''' <summary>
-    ''' 偏移
+    ''' Offset.
     ''' </summary>
     Public Property Offset As Vector2 = Vector2.Zero
     ''' <summary>
-    ''' 是否居中
+    ''' Whether the fractal is centred.
     ''' </summary>
     Public Property IsCenter As Boolean = True
     ''' <summary>
-    ''' 不透明度
+    ''' Opacity.
     ''' </summary>
     Public Property Opacity As Single = 1.0F
 

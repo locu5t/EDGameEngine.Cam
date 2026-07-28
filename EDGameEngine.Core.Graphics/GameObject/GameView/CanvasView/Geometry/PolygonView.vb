@@ -1,6 +1,6 @@
 ﻿Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 可视化多边形的视图
+''' View for a polygon.
 ''' </summary>
 Public Class PolygonView
     Inherits TypedCanvasView(Of VisualPolygon)

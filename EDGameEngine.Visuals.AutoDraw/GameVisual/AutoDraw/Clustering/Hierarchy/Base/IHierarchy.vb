@@ -1,17 +1,17 @@
 ﻿''' <summary>
-''' 层接口
+''' Level contract.
 ''' </summary>
 Public Interface IHierarchy
     ''' <summary>
-    ''' 簇集
+    ''' Clusters.
     ''' </summary>
     Property Clusters As List(Of Cluster)
     ''' <summary>
-    ''' 层级
+    ''' Layer level.
     ''' </summary>
     Property Rank As Integer
     ''' <summary>
-    ''' 生成
+    ''' Spawns.
     ''' </summary>
     Function Generate() As IHierarchy
 End Interface

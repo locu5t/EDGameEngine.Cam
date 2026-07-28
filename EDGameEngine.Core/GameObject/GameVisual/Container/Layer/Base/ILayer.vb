@@ -1,15 +1,15 @@
 ﻿Imports Windows.UI
 ''' <summary>
-''' 表示游戏图层
+''' A game layer.
 ''' </summary>
 Public Interface ILayer
     Inherits IGameVisual
     ''' <summary>
-    ''' 图层包含的可视化对象
+    ''' The visuals contained in this layer.
     ''' </summary>
     Property GameBodys As List(Of IGameBody)
     ''' <summary>
-    ''' 背景色
+    ''' Background colour.
     ''' </summary>
     Property Background As Color
 End Interface

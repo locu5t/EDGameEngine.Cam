@@ -1,7 +1,7 @@
 ﻿Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 ''' <summary>
-''' 图层视图
+''' Layer view.
 ''' </summary>
 Public Class LayerView
     Inherits TypedCanvasView(Of ILayer)

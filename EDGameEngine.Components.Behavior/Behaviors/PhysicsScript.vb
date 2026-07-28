@@ -3,12 +3,13 @@ Imports FarseerPhysics.Collision
 Imports FarseerPhysics.Dynamics
 Imports FarseerPhysics.Factories
 Imports FarseerPhysics.Collision.Shapes
+Imports Microsoft.UI
 Imports Windows.UI
 Imports System.Numerics
 Imports EDGameEngine.Core.Graphics
 Imports EDGameEngine.Core.Utilities
 ''' <summary>
-''' 物理仿真脚本
+''' Behaviour script that runs a physics simulation.
 ''' </summary>
 Public Class PhysicsScript
     Inherits BehaviorBase

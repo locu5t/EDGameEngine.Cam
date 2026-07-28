@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 表示一个可视化的游戏物体
+''' A visual game body.
 ''' </summary>
 Public Interface IGameBody
     Inherits IGameVisual

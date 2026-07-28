@@ -1,12 +1,12 @@
 ﻿Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.Text
 ''' <summary>
-''' 可视化文字的视图
+''' View for text.
 ''' </summary>
 Public Class TextView
     Inherits TypedCanvasView(Of IVisualText)
     ''' <summary>
-    ''' 字体布局
+    ''' Text layout.
     ''' </summary>
     Public Property Format As CanvasTextFormat = TextFormatHelper.Center
 

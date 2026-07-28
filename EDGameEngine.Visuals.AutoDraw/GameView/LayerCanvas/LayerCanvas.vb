@@ -1,20 +1,21 @@
 ﻿Imports Microsoft.Graphics.Canvas
+Imports Microsoft.UI
 Imports Windows.UI
 ''' <summary>
-''' 包含多层渲染目标的画布
+''' A canvas with multiple render layers.
 ''' </summary>
 Public Class LayerCanvas
     ''' <summary>
-    ''' 画布集
+    ''' Canvases.
     ''' </summary>
     Public Property Canvas As CanvasRenderTarget()
     ''' <summary>
-    ''' 前景
+    ''' Foreground.
     ''' </summary>
     Public Property Foreground As CanvasRenderTarget
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(session As CanvasDrawingSession, size As Size, count As Integer)
         ReDim Canvas(count - 1)
@@ -27,13 +28,13 @@ Public Class LayerCanvas
         Foreground = New CanvasRenderTarget(session, size)
     End Sub
     ''' <summary>
-    ''' 创建层绘制器
+    ''' Creates the layer renderer.
     ''' </summary>
     Public Function CreateLayerRender() As LayerRender
         Return New LayerRender(Me)
     End Function
     ''' <summary>
-    ''' 绘制
+    ''' Draws.
     ''' </summary>
     Public Sub OnDraw(session As CanvasDrawingSession)
         For i = 0 To Canvas.Count - 1

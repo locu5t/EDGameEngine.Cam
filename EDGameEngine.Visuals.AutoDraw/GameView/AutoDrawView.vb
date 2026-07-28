@@ -5,7 +5,7 @@ Imports Windows.UI
 Imports System.Numerics
 Imports EDGameEngine.Core.Utilities
 ''' <summary>
-''' 自动绘图的视图
+''' View for the automatic-drawing model.
 ''' </summary>
 Public Class AutoDrawView
     Inherits TypedCanvasView(Of IAutoDrawModel)

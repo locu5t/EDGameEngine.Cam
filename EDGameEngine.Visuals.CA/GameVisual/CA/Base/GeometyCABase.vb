@@ -3,7 +3,7 @@ Imports EDGameEngine.Visuals
 Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.Geometry
 ''' <summary>
-''' 多边形网格元胞自动机基类
+''' Base class for polygon-grid cellular automata.
 ''' </summary>
 Public MustInherit Class GeometyCABase
     Inherits GameBody

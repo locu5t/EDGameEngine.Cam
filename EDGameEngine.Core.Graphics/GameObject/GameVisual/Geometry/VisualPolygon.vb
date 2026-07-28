@@ -2,7 +2,7 @@
 Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.Geometry
 ''' <summary>
-''' 基础几何图元，多边形
+''' Polygon primitive.
 ''' </summary>
 Public Class VisualPolygon
     Inherits GeometryBase

@@ -1,11 +1,11 @@
 ﻿Imports Microsoft.Graphics.Canvas
 Imports Windows.UI
 ''' <summary>
-''' 位图像素辅助类
+''' Helpers for reading bitmap pixels.
 ''' </summary>
 Public Class BitmapPixelHelper
     ''' <summary> 
-    ''' 由指定阈值判断两个RGB颜色是否相近
+    ''' Returns whether two colours are within the given threshold.
     ''' </summary> 
     Public Shared Function GetColorSimilar(ByVal Color1 As Color, ByVal Color2 As Color, ByVal distance As Single) As Boolean
         Dim r As Integer = CInt(Color1.R) - CInt(Color2.R)
@@ -15,13 +15,13 @@ Public Class BitmapPixelHelper
         Return If(absDis < distance, True, False)
     End Function
     ''' <summary> 
-    ''' 返回指定颜色的RGB平均值
+    ''' Returns the mean of a colour's RGB channels.
     ''' </summary> 
     Public Shared Function GetColorAverage(ByVal col As Color) As Integer
         Return CInt((CInt(col.R) + CInt(col.G) + CInt(col.B)) / 3)
     End Function
     ''' <summary>
-    ''' 返回指定位图的颜色数组
+    ''' Returns the pixel colours of a bitmap.
     ''' </summary>
     Public Shared Function GetColorArr(ByRef bmp As CanvasBitmap) As Color(,)
         Dim RawArr = bmp.GetPixelColors()
@@ -34,7 +34,7 @@ Public Class BitmapPixelHelper
         Return TempArr
     End Function
     ''' <summary>
-    ''' 返回指定图位图的二值化原始像素图像
+    ''' Returns the thresholded raw pixels of a bitmap.
     ''' </summary>
     Public Shared Function GetThresholdImageRaw(session As CanvasDrawingSession, bmp As CanvasBitmap, split As Single) As CanvasBitmap
         Dim RawColors() As Color = bmp.GetPixelColors
@@ -47,7 +47,7 @@ Public Class BitmapPixelHelper
     End Function
 
     ''' <summary>
-    ''' 返回指定位图的二值化数组
+    ''' Returns the thresholded pixels of a bitmap.
     ''' </summary>
     Public Shared Function GetImageBol(ByVal bmp As CanvasBitmap, Optional split As Integer = 128) As Integer(,)
         Dim ResultArr(CInt(bmp.Bounds.Width) - 1, CInt(bmp.Bounds.Height) - 1) As Integer
@@ -60,7 +60,7 @@ Public Class BitmapPixelHelper
         Return ResultArr
     End Function
     ''' <summary>
-    ''' 返回指定位图的二值化特定范围数组
+    ''' Returns the thresholded pixels of a bitmap within a range.
     ''' </summary>
     Public Shared Function GetImageBolLimit(ByVal bmp As CanvasBitmap, Optional lower As Integer = 128, Optional upper As Integer = 129) As Integer(,)
         Dim ResultArr(CInt(bmp.Bounds.Width) - 1, CInt(bmp.Bounds.Height) - 1) As Integer

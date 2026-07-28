@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    WinUI 3 application head for the example gallery.
+
+    C# rather than Visual Basic because the WinUI 3 XAML compiler only generates
+    code-behind for C# and C++/WinRT. The gallery's scene and world content stays in
+    Visual Basic in the ExampleGallery.Content project.
+  -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ExampleGallery</RootNamespace>
+    <AssemblyName>ExampleGallery</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExampleGallery.Content\ExampleGallery.Content.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Core\EDGameEngine.Core.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Core.UI\EDGameEngine.Core.UI.vbproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+</Project>

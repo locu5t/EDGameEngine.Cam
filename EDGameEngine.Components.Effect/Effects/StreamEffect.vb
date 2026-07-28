@@ -5,7 +5,7 @@ Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.Effects
 Imports Windows.Graphics.Effects
 ''' <summary>
-''' 水流效果器
+''' Flowing-water effect.
 ''' </summary>
 Public Class StreamEffect
     Inherits CanvasEffectBase

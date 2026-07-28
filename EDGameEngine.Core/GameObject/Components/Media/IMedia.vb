@@ -1,18 +1,18 @@
 ﻿''' <summary>
-''' 媒体效果器，动画器与音效器继承自它
+''' Base contract for media components such as animation and audio.
 ''' </summary>
 Public Interface IMedia
     Inherits IGameComponent
     ''' <summary>
-    ''' 播放
+    ''' Plays.
     ''' </summary>
     Sub Play()
     ''' <summary>
-    ''' 停止
+    ''' Stops.
     ''' </summary>
     Sub [Stop]()
     ''' <summary>
-    ''' 暂停
+    ''' Pauses.
     ''' </summary>
     Sub Pause()
 End Interface

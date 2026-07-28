@@ -1,10 +1,10 @@
 ﻿''' <summary>
-''' 随机移动AI控制器
+''' AI controller that moves randomly.
 ''' </summary>
 Public Class RandomMoveAI
     Implements IAIController
     ''' <summary>
-    ''' 静态的<see cref="Random"/>实例
+    ''' Shared <see cref="Random"/> instance.
     ''' </summary>
     Protected Shared Rnd As New Random
 

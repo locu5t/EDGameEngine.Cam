@@ -1,14 +1,14 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 碎片容器地图的单元格
+''' A cell in the fragment container map.
 ''' </summary>
 Public Class MapCell
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Public Property Location As Vector2
     ''' <summary>
-    ''' 碎片
+    ''' Fragment.
     ''' </summary>
     Public Property Fragment As Fragment
     Public Property Value As Integer

@@ -3,14 +3,14 @@ Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Utilities
 Imports EDGameEngine.Visuals
 ''' <summary>
-''' 植物模型
+''' Plant model.
 ''' </summary>
 Public Class Plant
     Inherits GameBody
     Implements IPlant
     Public Property Root As TreeNode Implements IPlant.Root
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(location As Vector2, Optional rank As Integer = 8)
         Root = New TreeNode(New Vector2(0, -1), 200, rank) With

@@ -1,9 +1,9 @@
 ﻿''' <summary>
-''' 可碰撞的元素
+''' An element that can collide.
 ''' </summary>
 Public Interface ICollision
     ''' <summary>
-    ''' 物理碰撞器
+    ''' Physics collider.
     ''' </summary>
     Property Collide As Collide
 End Interface

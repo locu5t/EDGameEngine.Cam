@@ -4,7 +4,7 @@ Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 对比度效果器
+''' Contrast effect.
 ''' </summary>
 Public Class ContrastEffect
     Inherits CanvasEffectBase

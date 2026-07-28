@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 动画器
+''' Animation component.
 ''' </summary>
 Public Interface IAnimation
     Inherits IMedia

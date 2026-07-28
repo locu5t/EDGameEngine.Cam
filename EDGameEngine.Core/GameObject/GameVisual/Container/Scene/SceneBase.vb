@@ -1,6 +1,6 @@
 ﻿Imports EDGameEngine.Core
 ''' <summary>
-''' 游戏场景基类
+''' Base class for game scenes.
 ''' </summary>
 Public MustInherit Class SceneBase
     Inherits GameVisualBase

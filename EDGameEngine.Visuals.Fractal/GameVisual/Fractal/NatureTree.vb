@@ -3,7 +3,7 @@ Imports EDGameEngine.Components.Effect
 Imports EDGameEngine.Core
 Imports Windows.UI
 ''' <summary>
-''' 分形树
+''' Fractal tree.
 ''' </summary>
 Public Class NatureTree
     Inherits GameBody

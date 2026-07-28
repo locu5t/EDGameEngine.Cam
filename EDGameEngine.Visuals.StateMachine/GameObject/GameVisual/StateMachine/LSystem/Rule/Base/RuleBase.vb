@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 规则基类
+''' Base class for rules.
 ''' </summary>
 Public MustInherit Class RuleBase
     Implements IRule

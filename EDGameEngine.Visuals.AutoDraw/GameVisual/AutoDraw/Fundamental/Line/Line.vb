@@ -2,23 +2,23 @@
 Imports EDGameEngine.Visuals
 Imports Windows.UI
 ''' <summary>
-''' 线条
+''' Line.
 ''' </summary>
 Public Class Line
     Implements ILine
     ''' <summary>
-    ''' 点集
+    ''' Point set.
     ''' </summary>
     Public Property Points As New List(Of VertexWithLayer) Implements ILine.Points
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Public Property Location As Vector2
 
 
 
     ''' <summary>
-    ''' 计算画笔大小
+    ''' Computes the brush size.
     ''' </summary>
     Public Sub CalcSize()
         If Points.Count > 0 Then
@@ -31,7 +31,7 @@ Public Class Line
         End If
     End Sub
     ''' <summary>
-    ''' 计算画笔颜色
+    ''' Computes the brush colour.
     ''' </summary>
     Public Sub CalcAverageColor(isAverage As Boolean)
         If Points.Count > 0 Then
@@ -53,7 +53,7 @@ Public Class Line
         End If
     End Sub
     ''' <summary>
-    ''' 计算线条位置
+    ''' Computes the line position.
     ''' </summary>
     Public Sub CalcLocation()
         If Points.Count > 0 Then
@@ -70,7 +70,7 @@ Public Class Line
         End If
     End Sub
     ''' <summary>
-    ''' 更新点的层索引
+    ''' Updates the layer index of each point.
     ''' </summary>
     Public Sub UpdateLayerIndex(index As Integer)
         Points.ForEach(Sub(point As VertexWithLayer)
@@ -78,7 +78,7 @@ Public Class Line
                        End Sub)
     End Sub
     ''' <summary>
-    ''' 返回是否与指定的位置相近
+    ''' Returns whether this is near the given position.
     ''' </summary>
     Public Function IsNear(loc As Vector2, distance As Single) As Boolean
         If (loc - Location).Length <= distance Then
@@ -88,7 +88,7 @@ Public Class Line
         End If
     End Function
     ''' <summary> 
-    ''' 返回指定颜色的中值颜色
+    ''' Returns the median of the given colours.
     ''' </summary> 
     Private Function GetAverageColor(ByVal col As Color) As Color
         Dim average As Byte = CByte((CInt(col.R) + CInt(col.G) + CInt(col.B)) / 3)

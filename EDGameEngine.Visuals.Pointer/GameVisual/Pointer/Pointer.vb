@@ -1,7 +1,7 @@
 ﻿Imports System.Numerics
 Imports EDGameEngine.Core
 ''' <summary>
-''' 游戏可视的指针
+''' Visual pointer.
 ''' </summary>
 Public Class Pointer
     Inherits GameBody

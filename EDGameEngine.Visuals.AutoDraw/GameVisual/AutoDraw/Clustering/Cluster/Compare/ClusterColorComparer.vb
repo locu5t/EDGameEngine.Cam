@@ -1,6 +1,6 @@
 ﻿Imports EDGameEngine.Core.Utilities
 ''' <summary>
-''' 颜色比较器
+''' Compares by colour.
 ''' </summary>
 Public Class ClusterColorComparer
     Implements IComparer(Of Cluster)

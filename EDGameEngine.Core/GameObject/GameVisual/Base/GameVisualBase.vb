@@ -1,6 +1,6 @@
 ﻿Imports EDGameEngine.Core
 ''' <summary>
-''' 可视化游戏对象的基类
+''' Base class for visual game objects.
 ''' </summary>
 Public MustInherit Class GameVisualBase
     Implements IGameVisual

@@ -1,9 +1,9 @@
 ﻿''' <summary>
-''' 资源标识符
+''' Resource identifier.
 ''' </summary>
 Public Class ResourceId
     ''' <summary>
-    ''' 值
+    ''' Value.
     ''' </summary>
     Public Value As Integer
 

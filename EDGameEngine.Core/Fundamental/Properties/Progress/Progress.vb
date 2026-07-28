@@ -1,17 +1,17 @@
 ﻿''' <summary>
-''' 进度
+''' Progress.
 ''' </summary>
 Public Class Progress
     ''' <summary>
-    ''' 进度值
+    ''' Progress value.
     ''' </summary>
     Public Property Value As Single = 0.0F
     ''' <summary>
-    ''' 进度描述
+    ''' Progress description.
     ''' </summary>
     Public Property Description As String
     ''' <summary>
-    ''' 进度百分比
+    ''' Progress percentage.
     ''' </summary>
     Public ReadOnly Property Percent As String
         Get
@@ -19,7 +19,7 @@ Public Class Progress
         End Get
     End Property
     ''' <summary>
-    ''' 创建并初始一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(value As Single, description As String)
         Me.Value = value

@@ -2,7 +2,7 @@
 
 Public Module Vector2Extensions
     ''' <summary>
-    ''' 设置模长的上限
+    ''' Clamps the vector's magnitude to an upper bound.
     ''' </summary>
     <Extension>
     Public Sub LimitMag(ByRef this As Vector2, ByVal upon As Single)
@@ -12,7 +12,7 @@ Public Module Vector2Extensions
         End If
     End Sub
     ''' <summary>
-    ''' 设置模长
+    ''' Sets the vector's magnitude.
     ''' </summary>
     <Extension>
     Public Sub SetMag(ByRef this As Vector2, ByVal magtitude As Single)
@@ -22,7 +22,7 @@ Public Module Vector2Extensions
         End If
     End Sub
     ''' <summary>
-    ''' 旋转指定的弧度
+    ''' Rotates the vector by the given angle in radians.
     ''' </summary>
     <Extension>
     Public Sub Rotate(ByRef this As Vector2, ByVal rotation As Single)
@@ -33,7 +33,7 @@ Public Module Vector2Extensions
         this.Y = y1
     End Sub
     ''' <summary>
-    ''' 返回当前旋转指定弧度后的新向量
+    ''' Returns this vector rotated by the given angle in radians.
     ''' </summary>
     <Extension>
     Public Function RotateNew(ByRef this As Vector2, ByVal rotation As Single) As Vector2

@@ -1,10 +1,10 @@
 ﻿''' <summary>
-''' 能力管理器
+''' Ability manager.
 ''' </summary>
 Public Class AbilityManager
     Implements ITypedUpdateable(Of ICharacter)
     ''' <summary>
-    ''' 能力集合
+    ''' Abilities.
     ''' </summary>
     Public Property Abilities As Dictionary(Of String, IAbility)
 
@@ -24,19 +24,19 @@ Public Class AbilityManager
         Next
     End Sub
     ''' <summary>
-    ''' 添加能力
+    ''' Adds an ability.
     ''' </summary>
     Public Sub Add(ability As IAbility)
         Abilities.Add(ability.Name, ability)
     End Sub
     ''' <summary>
-    ''' 移除指定名称的能力
+    ''' Removes the ability with the given name.
     ''' </summary>
     Public Sub Remove(name As String)
         Abilities.Remove(name)
     End Sub
     ''' <summary>
-    ''' 返回指定名称的能力
+    ''' Returns the ability with the given name.
     ''' </summary>
     Public Function FindAbilityByName(name As String) As IAbility
         Return Abilities.Item(name)

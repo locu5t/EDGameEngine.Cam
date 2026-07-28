@@ -1,17 +1,17 @@
 ﻿''' <summary>
-''' 效果质量
+''' Effect quality.
 ''' </summary>
 Public Enum EffectQuality
     ''' <summary>
-    ''' 标准的
+    ''' Standard.
     ''' </summary>
     Normal = 0
     ''' <summary>
-    ''' 低效的
+    ''' Low quality, cheaper.
     ''' </summary>
     Low = 1
     ''' <summary>
-    ''' 高效的
+    ''' High quality, more expensive.
     ''' </summary>
     High = 2
 End Enum

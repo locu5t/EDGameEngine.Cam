@@ -1,16 +1,16 @@
 ﻿Imports System.Numerics
 Imports Windows.UI
 ''' <summary>
-''' 基础几何图元，线段
+''' Line primitive.
 ''' </summary>
 Public Class VisualLine
     Inherits GeometryBase
     ''' <summary>
-    ''' 点集
+    ''' Point set.
     ''' </summary>
     Public Property Points As New List(Of Vector2)
     ''' <summary>
-    ''' 线段宽度
+    ''' Line width.
     ''' </summary>
     Public Property Width As Single = 1.0F
 

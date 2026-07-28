@@ -1,12 +1,12 @@
 ﻿Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 图像资源
+''' Image resources.
 ''' </summary>
 Public Class ImageResource
     Inherits GameResourceBase(Of Integer, ICanvasImage)
     Private ResourceCreator As ICanvasResourceCreator
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(resourceCreator As ICanvasResourceCreator)
         Me.ResourceCreator = resourceCreator

@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 基础几何图元，圆
+''' Circle primitive.
 ''' </summary>
 Public Class VisualCircle
     Inherits GeometryBase

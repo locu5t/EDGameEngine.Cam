@@ -1,38 +1,39 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Utilities
 Imports EDGameEngine.Visuals.AutoDraw
 Imports Microsoft.Graphics.Canvas
 Imports Windows.UI
 ''' <summary>
-''' 线条画管理器
+''' Line-drawing manager.
 ''' </summary>
 Public Class DrawingManager
     Implements IVertexWithLayerProvider
     Public Property IsOver As Boolean = False Implements IVertexWithLayerProvider.IsOver
 
     ''' <summary>
-    ''' 线条画集合
+    ''' Line drawings.
     ''' </summary>
     Public Property Drawings As List(Of Drawing)
     ''' <summary>
-    ''' 图像宽度
+    ''' Image width.
     ''' </summary>
     Public Property Width As Integer
     ''' <summary>
-    ''' 图像高度
+    ''' Image height.
     ''' </summary>
     Public Property Height As Integer
     ''' <summary>
-    ''' 是否快速识别模式
+    ''' Whether fast mode is enabled.
     ''' </summary>
     Public Property IsFastMode As Boolean = True
     ''' <summary>
-    ''' 是否重置
+    ''' Whether a reset is pending.
     ''' </summary>
     Dim IsReset As Boolean = True
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New()
         Drawings = New List(Of Drawing)
@@ -48,7 +49,7 @@ Public Class DrawingManager
 
 
     ''' <summary>
-    ''' 由指定的图像初始化
+    ''' Initialises from the given image.
     ''' </summary>
     Public Sub InitFromImage(image As CanvasBitmap, count As Integer)
         Width = CInt(image.Bounds.Width)
@@ -77,13 +78,13 @@ Public Class DrawingManager
         Drawings.Add(New Drawing(tempPixels, 9, count - 1, ScanMode.Rect, False) With {.PenAlpha = 255, .PenSize = 1})
     End Sub
     ''' <summary>
-    ''' 重置
+    ''' Resets.
     ''' </summary>
     Public Sub Reset()
         IsReset = True
     End Sub
     ''' <summary>
-    ''' 返回速度优先的下一个点
+    ''' Returns the next point, favouring speed.
     ''' </summary>
     Public Function NextPointFast() As VertexWithLayer
         Static Index0, Index1, Index2 As Integer
@@ -118,7 +119,7 @@ Public Class DrawingManager
         Return point
     End Function
     ''' <summary>
-    ''' 返回质量优先的下一个点
+    ''' Returns the next point, favouring quality.
     ''' </summary>
     Public Function NextPointQuality() As VertexWithLayer
         Static Max As Single = If(Width > Height, Width, Height)
@@ -188,7 +189,7 @@ Public Class DrawingManager
         Return point
     End Function
     ''' <summary>
-    ''' 返回参考图层的线段,矩形扫描
+    ''' Returns a line from the reference layer using a rectangular scan.
     ''' </summary>
     Private Function NextLinesInRect(radius As Single) As List(Of Line)
         Static x As Single = 0
@@ -210,7 +211,7 @@ Public Class DrawingManager
         Return result
     End Function
     ''' <summary>
-    ''' 返回参考图层的线段,圆形扫描
+    ''' Returns a line from the reference layer using a circular scan.
     ''' </summary>
     Private Function NextLinesInCircle(radius As Single) As List(Of Line)
         Static xCount As Integer = Width - 1
@@ -242,7 +243,7 @@ Public Class DrawingManager
     End Function
 
     ''' <summary>
-    ''' 返回指定图像高斯模糊处理后的像素数据
+    ''' Returns the pixels of an image after a Gaussian blur.
     ''' </summary>
     Private Function GetGaussianPixelData(image As CanvasBitmap, Optional amount As Integer = 3) As PixelData
         Dim result As PixelData

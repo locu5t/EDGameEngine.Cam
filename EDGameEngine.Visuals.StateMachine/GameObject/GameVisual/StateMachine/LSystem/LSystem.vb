@@ -1,22 +1,22 @@
 ﻿''' <summary>
-''' L系统
+''' L-system.
 ''' </summary>
 Public Class LSystem
     ''' <summary>
-    ''' 状态集
+    ''' State set.
     ''' </summary>
     Public Property States As List(Of State)
     ''' <summary>
-    ''' 规则集
+    ''' Rule set.
     ''' </summary>
     Public Property RuleSets As Dictionary(Of Integer, RuleSet)
     ''' <summary>
-    ''' 初代
+    ''' Initial generation.
     ''' </summary>
     Public Property Root As State
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New()
         RuleSets = New Dictionary(Of Integer, RuleSet)
@@ -24,7 +24,7 @@ Public Class LSystem
     End Sub
 
     ''' <summary>
-    ''' 初始化初代
+    ''' Initialises the first generation.
     ''' </summary>
     Public Sub InitRoot(root As State)
         Me.Root = root
@@ -32,7 +32,7 @@ Public Class LSystem
         States.Add(root)
     End Sub
     ''' <summary>
-    ''' 添加规则
+    ''' Adds a rule.
     ''' </summary>
     Public Sub AddRule(rule As IRule)
         If Not RuleSets.ContainsKey(rule.Target) Then
@@ -41,7 +41,7 @@ Public Class LSystem
         RuleSets.Item(rule.Target).Add(rule)
     End Sub
     ''' <summary>
-    ''' 生成
+    ''' Spawns.
     ''' </summary>
     Public Sub Generate(Optional count As Integer = 1)
         For i = 0 To count - 1

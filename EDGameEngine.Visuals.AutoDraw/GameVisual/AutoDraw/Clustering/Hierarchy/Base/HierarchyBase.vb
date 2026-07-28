@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 层基类
+''' Base class for levels.
 ''' </summary>
 Public MustInherit Class HierarchyBase
     Implements IHierarchy
@@ -10,7 +10,7 @@ Public MustInherit Class HierarchyBase
     Public MustOverride Function Generate() As IHierarchy Implements IHierarchy.Generate
 
     ''' <summary>
-    ''' 添加簇
+    ''' Adds a cluster.
     ''' </summary>
     Public Sub AddCluster(cluster As Cluster, Optional repeat As Boolean = False)
         If repeat OrElse Not Clusters.Contains(cluster) Then

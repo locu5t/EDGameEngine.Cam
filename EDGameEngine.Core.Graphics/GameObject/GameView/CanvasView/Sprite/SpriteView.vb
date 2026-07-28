@@ -1,6 +1,6 @@
 ﻿Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 贴图物体的视图
+''' View for a sprite.
 ''' </summary>
 Public Class SpriteView
     Inherits TypedCanvasView(Of ISprite)

@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 位置比较器
+''' Compares by position.
 ''' </summary>
 Public Class ClusterPositionComparer
     Implements IComparer(Of Cluster)

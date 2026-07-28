@@ -1,34 +1,34 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 花朵
+''' Flower.
 ''' </summary>
 Public Class Flower
     ''' <summary>
-    ''' 父节点
+    ''' Parent node.
     ''' </summary>
     Public Property Parent As TreeNode
     ''' <summary>
-    ''' 加速度
+    ''' Acceleration.
     ''' </summary>
     Public Property Acceleration As Vector2
     ''' <summary>
-    ''' 速度
+    ''' Velocity.
     ''' </summary>
     Public Property Velocity As Vector2
     ''' <summary>
-    ''' 相对位置
+    ''' Relative position.
     ''' </summary>
     Public Property Location As Vector2
     ''' <summary>
-    ''' 旋转
+    ''' Rotation.
     ''' </summary>
     Public Property Rotation As Single
     ''' <summary>
-    ''' 不透明度
+    ''' Opacity.
     ''' </summary>
     Public Property Opacity As Single = 1.0F
     ''' <summary>
-    ''' 绝对位置
+    ''' Absolute position.
     ''' </summary>
     Public ReadOnly Property RealLocation As Vector2
         Get
@@ -40,23 +40,23 @@ Public Class Flower
         End Get
     End Property
     ''' <summary>
-    ''' 大小
+    ''' Size.
     ''' </summary>
     Public Property Size As Single
     ''' <summary>
-    ''' 是否脱落
+    ''' Whether the flower has fallen.
     ''' </summary>
     Public Property IsDrop As Boolean
     ''' <summary>
-    ''' 脱落时位置
+    ''' Position at which the flower fell.
     ''' </summary>
     Public Property DropLocation As Vector2
     ''' <summary>
-    ''' 种类
+    ''' Kind.
     ''' </summary>
     Public Property Kind As Integer
     ''' <summary>
-    ''' 缩放
+    ''' Scale.
     ''' </summary>
     Public Property Scale As Vector2 = Vector2.One
 
@@ -65,7 +65,7 @@ Public Class Flower
     Public Shared Property Rnd As New Random
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New()
         Me.Size = CSng(0.3F + Rnd.NextDouble * 0.3F)
@@ -76,7 +76,7 @@ Public Class Flower
         Me.Scale = New Vector2(0.8F + CSng(Math.Sin(Rotation) * 0.2F), CSng(0.8F + Math.Cos(Rotation) * 0.2F))
     End Sub
     ''' <summary>
-    ''' 生长
+    ''' Grows.
     ''' </summary>
     Public Sub Grow()
         Size += 0.001F * CSng(Rnd.NextDouble)
@@ -86,7 +86,7 @@ Public Class Flower
         Fly()
     End Sub
     ''' <summary>
-    ''' 脱落
+    ''' Falls.
     ''' </summary>
     Private Sub Drop()
         If Me.IsDrop = False Then
@@ -95,7 +95,7 @@ Public Class Flower
         End If
     End Sub
     ''' <summary>
-    ''' 飞舞
+    ''' Flutters.
     ''' </summary>
     Private Sub Fly()
         If Me.IsDrop Then
@@ -124,7 +124,7 @@ Public Class Flower
         End If
     End Sub
     ''' <summary>
-    ''' 死亡
+    ''' Dies.
     ''' </summary>
     Private Sub Dead()
         Me.Parent.Flowers.Remove(Me)

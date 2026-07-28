@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    WinUI 3 application head for the action-game sample.
+
+    This project is C# rather than Visual Basic because the WinUI 3 XAML compiler
+    only generates code-behind for C# and C++/WinRT. All of the engine libraries this
+    app consumes remain in Visual Basic; only the app shell was converted. That
+    "C# head over VB class libraries" split is the supported layout for VB code on
+    the Windows App SDK.
+  -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Samples.ActionGame</RootNamespace>
+    <AssemblyName>Samples.ActionGame</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- App heads are not a reusable API surface; no XML docs needed. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EDGameEngine.Core\EDGameEngine.Core.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Core.Graphics\EDGameEngine.Core.Graphics.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Core.UI\EDGameEngine.Core.UI.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Components.Behavior\EDGameEngine.Components.Behavior.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Extras.ActionGame\EDGameEngine.Extras.ActionGame.vbproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Game art loaded at runtime by ImageResource, keyed on relative path. -->
+    <Content Include="Images\**\*.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+</Project>

@@ -1,10 +1,10 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 平面变换
+''' 2D transform.
 ''' </summary>
 Public Class Transform
     ''' <summary>
-    ''' 返回一个参数默认的<see cref="Transform"/>对象
+    ''' Returns a <see cref="Transform"/> with default values.
     ''' </summary>
     Public Shared ReadOnly Property Normal As Transform
         Get
@@ -12,23 +12,23 @@ Public Class Transform
         End Get
     End Property
     ''' <summary>
-    ''' 平移
+    ''' Translation.
     ''' </summary>
     Public Property Translation As Vector2
     ''' <summary>
-    ''' 缩放
+    ''' Scale.
     ''' </summary>
     Public Property Scale As Vector2
     ''' <summary>
-    ''' 旋转
+    ''' Rotation.
     ''' </summary>
     Public Property Rotation As Single
     ''' <summary>
-    ''' 旋转中心
+    ''' Rotation centre.
     ''' </summary>
     Public Property Center As Vector2
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(position As Vector2, scale As Vector2, rotation As Single, center As Vector2)
         Me.Translation = position

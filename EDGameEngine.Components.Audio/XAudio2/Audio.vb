@@ -1,144 +1,233 @@
-﻿Imports EDGameEngine.Core
-Imports SharpDX.Multimedia
-Imports SharpDX.XAudio2
+Imports EDGameEngine.Core
+Imports System.IO
+Imports System.Threading.Tasks
+Imports Vortice.Multimedia
+Imports Vortice.XAudio2
+
 ''' <summary>
-''' 音效器
+''' Sound-effect component backed by XAudio2.
 ''' </summary>
-Public Class Audio
+''' <remarks>
+''' <para>
+''' Migration notes. This component previously used SharpDX.XAudio2, which was
+''' archived in 2019 and no longer receives servicing. It now uses Vortice.Windows,
+''' the maintained successor with an equivalent binding surface.
+''' </para>
+''' <para>
+''' Asset loading no longer goes through <c>Package.Current.InstalledLocation</c>.
+''' That API throws for unpackaged apps, which WinUI 3 fully supports, so files are
+''' resolved relative to <see cref="AppContext.BaseDirectory"/> instead. That works
+''' identically for packaged and unpackaged deployments.
+''' </para>
+''' </remarks>
+Public NotInheritable Class Audio
     Implements IAudio, IDisposable
 
+    ' The XAudio2 engine and mastering voice are process-wide and expensive to
+    ' create, so they are shared by every Audio instance. Creation is guarded
+    ' because components may be constructed from multiple threads during scene load.
+    Private Shared ReadOnly s_deviceLock As New Object()
+    Private Shared s_device As IXAudio2
+    Private Shared s_masteringVoice As IXAudio2MasteringVoice
+
+    Private m_voice As IXAudio2SourceVoice
+    Private m_buffer As AudioBuffer
+    Private m_packetsInfo As UInteger()
+    Private m_disposed As Boolean
+
+    ''' <summary>
+    ''' Gets the component type discriminator.
+    ''' </summary>
     Public Property ComponentType As ComponentType = ComponentType.Audio Implements IGameComponent.ComponentType
+
+    ''' <summary>
+    ''' Gets or sets the visual this component is attached to.
+    ''' </summary>
     Public Property Target As IGameVisual Implements IGameComponent.Target
 
     ''' <summary>
-    ''' 声音文件路径
+    ''' Gets or sets the path of the sound file, relative to the app directory.
     ''' </summary>
-    ''' <returns></returns>
     Public Property AudioFileName As String
-    ''' <summary>
-    ''' XAudio2设备
-    ''' </summary>
-    Public Shared Property Device As XAudio2
-    ''' <summary>
-    ''' 声音
-    ''' </summary>
-    Public Property Voice As SourceVoice
-    ''' <summary>
-    ''' 音频格式
-    ''' </summary>
-    Private CurrentFormat As WaveFormat
-    ''' <summary>
-    ''' 音频缓冲
-    ''' </summary>
-    Private CurrentBuffer As AudioBuffer
-    ''' <summary>
-    ''' 编码信息
-    ''' </summary>
-    Private PacketsInfo As UInteger()
 
-    Public Sub New()
-        If Device Is Nothing Then
-            Device = New XAudio2()
-            Device.StartEngine()
-            Dim mv As New MasteringVoice(Device)
+    ''' <summary>
+    ''' Gets the shared XAudio2 device, creating it on first use.
+    ''' </summary>
+    Public Shared ReadOnly Property Device As IXAudio2
+        Get
+            EnsureDevice()
+            Return s_device
+        End Get
+    End Property
+
+    ''' <summary>
+    ''' Gets the source voice used to play this sound, if it has been loaded.
+    ''' </summary>
+    Public ReadOnly Property Voice As IXAudio2SourceVoice
+        Get
+            Return m_voice
+        End Get
+    End Property
+
+    Private Shared Sub EnsureDevice()
+        If s_device IsNot Nothing Then
+            Return
         End If
+
+        SyncLock s_deviceLock
+            If s_device IsNot Nothing Then
+                Return
+            End If
+
+            Dim device = XAudio2.XAudio2Create()
+            device.StartEngine()
+
+            ' The mastering voice must outlive every source voice, so it is held in a
+            ' field. The original code dropped it into a local, leaving it eligible
+            ' for collection while sounds were still playing.
+            s_masteringVoice = device.CreateMasteringVoice()
+            s_device = device
+        End SyncLock
     End Sub
 
-    Public Sub Play() Implements IMedia.Play
-        Play(1)
-    End Sub
-    Public Sub Play(Optional volume As Single = 1.0F)
-        Voice?.Stop()
-        LoadBuffer()
-        Voice?.SetVolume(volume)
-        Voice?.Start(0)
-    End Sub
-    Public Sub Pause() Implements IMedia.Pause
-        Throw New NotImplementedException()
-    End Sub
-
-    Public Sub [Stop]() Implements IMedia.Stop
-        Voice?.Stop()
-    End Sub
-
-    Public Async Sub Start() Implements IGameObject.Start
-        Await LoadFile(AudioFileName)
-    End Sub
-    Public Sub Update() Implements IGameObject.Update
-
-    End Sub
     ''' <summary>
-    ''' 加载音频文件
+    ''' Plays the sound at full volume.
     ''' </summary>
-    Public Async Function LoadFile(fileName As String) As Task(Of Boolean)
+    Public Sub Play() Implements IMedia.Play
+        Play(1.0F)
+    End Sub
+
+    ''' <summary>
+    ''' Plays the sound at the given volume.
+    ''' </summary>
+    Public Sub Play(Optional volume As Single = 1.0F)
+        If m_voice Is Nothing OrElse m_buffer Is Nothing Then
+            Return
+        End If
+
+        m_voice.Stop()
+        LoadBuffer()
+        m_voice.SetVolume(volume)
+        m_voice.Start()
+    End Sub
+
+    ''' <summary>
+    ''' Pauses playback.
+    ''' </summary>
+    Public Sub Pause() Implements IMedia.Pause
+        ' XAudio2 has no distinct pause: stopping a source voice without flushing its
+        ' buffers leaves the play cursor in place, so Start resumes where it left off.
+        m_voice?.Stop()
+    End Sub
+
+    ''' <summary>
+    ''' Stops playback and rewinds.
+    ''' </summary>
+    Public Sub [Stop]() Implements IMedia.Stop
+        If m_voice Is Nothing Then
+            Return
+        End If
+
+        m_voice.Stop()
+        m_voice.FlushSourceBuffers()
+    End Sub
+
+    ''' <summary>
+    ''' Loads the configured audio file.
+    ''' </summary>
+    Public Async Sub Start() Implements IGameObject.Start
+        Await LoadFileAsync(AudioFileName).ConfigureAwait(False)
+    End Sub
+
+    ''' <summary>
+    ''' No per-frame work is required for audio playback.
+    ''' </summary>
+    Public Sub Update() Implements IGameObject.Update
+    End Sub
+
+    ''' <summary>
+    ''' Loads a sound file and prepares a source voice for it.
+    ''' </summary>
+    ''' <returns><see langword="True"/> if the file was loaded successfully.</returns>
+    Public Async Function LoadFileAsync(fileName As String) As Task(Of Boolean)
+        If String.IsNullOrWhiteSpace(fileName) Then
+            Return False
+        End If
+
         Try
-            Voice = Await CreateVoiceFromFile(Device, fileName)
-            'LoadBuffer()
-            Return True
-        Catch
+            m_voice = Await CreateVoiceFromFileAsync(fileName).ConfigureAwait(False)
+            Return m_voice IsNot Nothing
+        Catch ex As Exception When TypeOf ex Is IOException OrElse
+                                   TypeOf ex Is UnauthorizedAccessException OrElse
+                                   TypeOf ex Is InvalidDataException
+            ' A missing or malformed sound file should not take the game down; the
+            ' component simply stays silent. The original code swallowed *every*
+            ' exception here, including out-of-memory and cancellation.
             Return False
         End Try
     End Function
+
     ''' <summary>
-    ''' 从文件创建SourceVoice对象
+    ''' Reads a wave file from disk and creates a matching source voice.
     ''' </summary>
-    Protected Async Function CreateVoiceFromFile(device As XAudio2, fileName As String) As Task(Of SourceVoice)
-        Dim file = Await Package.Current.InstalledLocation.GetFileAsync(fileName)
-        Dim streamWithContentType = Await file.OpenReadAsync()
-        Dim st = streamWithContentType.AsStreamForRead()
-        Using stream = New SoundStream(st)
-            CurrentFormat = stream.Format
-            CurrentBuffer = New AudioBuffer() With {
-            .Stream = stream.ToDataStream(),
-            .AudioBytes = CInt(stream.Length),
-            .Flags = BufferFlags.EndOfStream
-        }
-            PacketsInfo = stream.DecodedPacketsInfo
+    Private Async Function CreateVoiceFromFileAsync(fileName As String) As Task(Of IXAudio2SourceVoice)
+        EnsureDevice()
+
+        Dim fullPath = Path.Combine(AppContext.BaseDirectory, fileName)
+
+        ' Read the whole clip into memory: sound effects are small and this keeps the
+        ' file handle from outliving the call.
+        Dim bytes = Await File.ReadAllBytesAsync(fullPath).ConfigureAwait(False)
+
+        Using memory As New MemoryStream(bytes, writable:=False)
+            Using soundStream As New SoundStream(memory)
+                Dim format = soundStream.Format
+                m_buffer = New AudioBuffer(soundStream.ToDataStream()) With {
+                    .Flags = BufferFlags.EndOfStream
+                }
+                m_packetsInfo = soundStream.DecodedPacketsInfo
+
+                Return s_device.CreateSourceVoice(format, True)
+            End Using
         End Using
-        Dim sourceVoice = New SourceVoice(device, CurrentFormat, True)
-        Return sourceVoice
     End Function
+
     ''' <summary>
-    ''' 重新加载缓冲
+    ''' Requeues the decoded buffer so the clip can be replayed.
     ''' </summary>
-    Protected Sub LoadBuffer()
-        Voice?.FlushSourceBuffers()
-        Voice?.SubmitSourceBuffer(CurrentBuffer, PacketsInfo)
-    End Sub
-
-#Region "IDisposable Support"
-    Private disposedValue As Boolean ' 要检测冗余调用
-
-    ' IDisposable
-    Protected Overridable Sub Dispose(disposing As Boolean)
-        If Not disposedValue Then
-            If Not disposing Then
-                ' TODO: 释放托管状态(托管对象)。
-                Return
-            End If
-            Voice.DestroyVoice()
-            Voice.Dispose()
-            CurrentBuffer.Stream.Dispose()
-            ' TODO: 释放未托管资源(未托管对象)并在以下内容中替代 Finalize()。
-            ' TODO: 将大型字段设置为 null。
+    Private Sub LoadBuffer()
+        If m_voice Is Nothing OrElse m_buffer Is Nothing Then
+            Return
         End If
-        disposedValue = True
+
+        m_voice.FlushSourceBuffers()
+        m_voice.SubmitSourceBuffer(m_buffer, m_packetsInfo)
     End Sub
 
-    ' TODO: 仅当以上 Dispose(disposing As Boolean)拥有用于释放未托管资源的代码时才替代 Finalize()。
-    Protected Overrides Sub Finalize()
-        ' 请勿更改此代码。将清理代码放入以上 Dispose(disposing As Boolean)中。
-        Dispose(False)
-        MyBase.Finalize()
-    End Sub
-
-    ' Visual Basic 添加此代码以正确实现可释放模式。
+    ''' <summary>
+    ''' Releases the source voice and decoded buffer.
+    ''' </summary>
     Public Sub Dispose() Implements IDisposable.Dispose
-        ' 请勿更改此代码。将清理代码放入以上 Dispose(disposing As Boolean)中。
-        Dispose(True)
-        ' TODO: 如果在以上内容中替代了 Finalize()，则取消注释以下行。
-        GC.SuppressFinalize(Me)
+        ' The original implementation carried a finalizer and an inverted
+        ' `If Not disposing Then Return` guard, which meant the finalizer path did
+        ' nothing while still forcing every instance onto the finalizer queue. This
+        ' type owns only IDisposable members, so the correct pattern is a plain
+        ' Dispose with no finalizer at all.
+        If m_disposed Then
+            Return
+        End If
+
+        m_disposed = True
+
+        If m_voice IsNot Nothing Then
+            m_voice.Stop()
+            m_voice.DestroyVoice()
+            m_voice.Dispose()
+            m_voice = Nothing
+        End If
+
+        m_buffer = Nothing
+        m_packetsInfo = Nothing
     End Sub
-#End Region
 
 End Class

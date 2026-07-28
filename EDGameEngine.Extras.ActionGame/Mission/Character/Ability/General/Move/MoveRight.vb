@@ -1,6 +1,6 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 横向右移
+''' Move right.
 ''' </summary>
 Public Class MoveRight
     Inherits AbilityBase

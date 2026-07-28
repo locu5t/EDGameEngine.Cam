@@ -1,7 +1,7 @@
 ﻿Imports EDGameEngine.Core
 Imports Windows.System
 ''' <summary>
-''' 音效控制脚本
+''' Behaviour script that plays sound effects in response to key presses.
 ''' </summary>
 Public Class AudioControlScript
     Inherits BehaviorBase

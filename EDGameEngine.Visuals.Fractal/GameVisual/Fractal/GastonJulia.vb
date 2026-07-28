@@ -3,7 +3,7 @@ Imports EDGameEngine.Components.Effect
 Imports EDGameEngine.Core
 Imports Windows.UI
 ''' <summary>
-''' 朱利亚集
+''' Julia set.
 ''' </summary>
 Public Class GastonJulia
     Inherits GameBody

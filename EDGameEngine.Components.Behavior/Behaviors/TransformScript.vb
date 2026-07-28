@@ -1,7 +1,7 @@
 ﻿Imports System.Numerics
 Imports EDGameEngine.Core
 ''' <summary>
-''' 平面变换脚本
+''' Behaviour script that applies a 2D transform.
 ''' </summary>
 Public Class TransformScript
     Inherits BehaviorBase

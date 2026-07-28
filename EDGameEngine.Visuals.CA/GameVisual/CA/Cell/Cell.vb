@@ -1,26 +1,27 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Visuals
 Imports Windows.UI
 ''' <summary>
-''' 细胞
+''' Cell.
 ''' </summary>
 Public Class Cell
     Implements ICell
 
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Public Property Location As Vector2 = Vector2.Zero Implements ICell.Location
     ''' <summary>
-    ''' 大小
+    ''' Size.
     ''' </summary>
     Public Property Size As Single = 1 Implements ICell.Size
     ''' <summary>
-    ''' 颜色
+    ''' Colour.
     ''' </summary>
     Public Property Color As Color = Colors.Black Implements ICell.Color
     ''' <summary>
-    ''' 年龄
+    ''' Age.
     ''' </summary>
     Public Property Age As Integer = 0 Implements ICell.Age
 

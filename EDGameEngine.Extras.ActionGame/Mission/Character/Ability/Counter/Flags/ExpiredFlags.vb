@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' 计数器类型枚举
+''' Counter types.
 ''' </summary>
 Public Enum CounterTypes
     ''' <summary>
-    ''' 数量
+    ''' Count.
     ''' </summary>
     Count = 0
     ''' <summary>
-    ''' 时间
+    ''' Time.
     ''' </summary>
     Time = 1
 End Enum

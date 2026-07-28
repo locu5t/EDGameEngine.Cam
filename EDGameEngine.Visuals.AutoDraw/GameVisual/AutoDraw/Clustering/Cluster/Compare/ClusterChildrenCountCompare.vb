@@ -1,6 +1,6 @@
 ﻿Imports EDGameEngine.Visuals
 ''' <summary>
-''' 簇的子簇数量比较器
+''' Compares clusters by child count.
 ''' </summary>
 Public Class ClusterChildrenCountCompare
     Implements IComparer(Of Cluster)

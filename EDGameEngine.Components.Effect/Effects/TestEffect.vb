@@ -1,11 +1,12 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 测试效果器
+''' Scratch effect used for testing.
 ''' </summary>
 Public Class TestEffect
     Inherits CanvasEffectBase

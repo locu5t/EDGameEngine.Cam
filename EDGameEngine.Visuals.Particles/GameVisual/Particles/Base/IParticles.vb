@@ -1,15 +1,15 @@
 ﻿Imports EDGameEngine.Core
 ''' <summary>
-''' 粒子系统接口
+''' Particle system contract.
 ''' </summary>
 Public Interface IParticles
     Inherits IGameBody
     ''' <summary>
-    ''' 粒子数量
+    ''' Particle count.
     ''' </summary>
     Property Count As Integer
     ''' <summary>
-    ''' 粒子集合
+    ''' Particles.
     ''' </summary>
     Property Particles As IEnumerable(Of IParticle)
 End Interface

@@ -1,9 +1,10 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Core
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 图层
+''' Layer.
 ''' </summary>
 Public Class Layer
     Inherits GameVisualBase

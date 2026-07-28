@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' <see cref="IRule"/>优先级比较器
+''' Compares <see cref="IRule"/> instances by priority.
 ''' </summary>
 Public Class RulePriorityCompare
     Implements IComparer(Of IRule)

@@ -1,27 +1,27 @@
 ﻿Imports System.Numerics
 Imports Windows.UI
 ''' <summary>
-''' 粒子接口
+''' Particle contract.
 ''' </summary>
 Public Interface IParticle
     ''' <summary>
-    ''' 颜色
+    ''' Colour.
     ''' </summary>
     Property Color As Color
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Property Location As Vector2
     ''' <summary>
-    ''' 大小
+    ''' Size.
     ''' </summary>
     Property Size As Single
     ''' <summary>
-    ''' 年龄
+    ''' Age.
     ''' </summary>
     Property Age As Single
     ''' <summary>
-    ''' 是否死亡
+    ''' Whether the particle is dead.
     ''' </summary>
     Property IsDead As Boolean
 End Interface

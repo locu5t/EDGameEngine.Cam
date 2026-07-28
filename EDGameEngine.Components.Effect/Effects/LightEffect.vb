@@ -6,7 +6,7 @@ Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 表示光照效果器
+''' Lighting effect.
 ''' </summary>
 Public Class LightEffect
     Inherits CanvasEffectBase

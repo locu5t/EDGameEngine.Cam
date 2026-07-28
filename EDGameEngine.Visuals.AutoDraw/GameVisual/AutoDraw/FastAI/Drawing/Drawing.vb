@@ -1,27 +1,27 @@
 ﻿Imports System.Numerics
 Imports Windows.UI
 ''' <summary>
-''' 线条画
+''' Line drawing.
 ''' </summary>
 Public Class Drawing
     ''' <summary>
-    ''' 线条集合
+    ''' Lines.
     ''' </summary>
     Public Property Lines As New List(Of Line)
     ''' <summary>
-    ''' 画笔大小
+    ''' Brush size.
     ''' </summary>
     Public Property PenSize As Single = 1
     ''' <summary>
-    ''' 画笔颜色Alpha通道
+    ''' Brush alpha channel.
     ''' </summary>
     Public Property PenAlpha As Integer = 255
     ''' <summary>
-    ''' 层索引
+    ''' Layer index.
     ''' </summary>
     Public Property LayerIndex As Integer = 0
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(pixels As PixelData, split As Integer, index As Integer, Optional mode As ScanMode = ScanMode.Rect, Optional isCheckAround As Boolean = False)
         LayerIndex = index
@@ -35,7 +35,7 @@ Public Class Drawing
         UpdateLinesIndexAndLocation()
     End Sub
     ''' <summary>
-    ''' 返回指定位置附近的线条集合
+    ''' Returns the lines near the given position.
     ''' </summary>
     Public Function GetLinesByLocation(loc As Vector2, distance As Single) As List(Of Line)
         Dim result As New List(Of Line)
@@ -48,7 +48,7 @@ Public Class Drawing
         Return result
     End Function
     ''' <summary>
-    ''' 降噪
+    ''' Removes noise.
     ''' </summary>
     Public Sub Denoising(Optional amount As Integer = 10)
         Lines.RemoveAll(Function(line As Line)
@@ -57,7 +57,7 @@ Public Class Drawing
     End Sub
 
     ''' <summary>
-    ''' 更新线条大小
+    ''' Updates line sizes.
     ''' </summary>
     Public Sub UpdatePointsSizeOfLine(split As Integer)
         For Each line In Lines
@@ -65,7 +65,7 @@ Public Class Drawing
         Next
     End Sub
     ''' <summary>
-    ''' 更新线条颜色
+    ''' Updates line colours.
     ''' </summary>
     Public Sub UpdatePointsColorOfLine(isAverage As Boolean)
         For Each line In Lines
@@ -75,7 +75,7 @@ Public Class Drawing
 
 
     ''' <summary>
-    ''' 更新配色
+    ''' Updates the palette.
     ''' </summary>
     Private Sub UpdateLinesColor(pixels As PixelData)
         For Each line In Lines
@@ -85,7 +85,7 @@ Public Class Drawing
         Next
     End Sub
     ''' <summary>
-    ''' 更新绘制点的层索引与位置
+    ''' Updates the layer index and position of each point.
     ''' </summary>
     Private Sub UpdateLinesIndexAndLocation()
         For Each line In Lines
@@ -98,7 +98,7 @@ Public Class Drawing
     End Sub
 
     ''' <summary>
-    ''' 返回指定颜色数组的二值化特定范围数组
+    ''' Returns a thresholded range from the given colour array.
     ''' </summary>
     Private Shared Function GetImageBolLimit(rawColors As Color(), w As Integer, h As Integer, Optional lower As Integer = 128, Optional upper As Integer = 129) As Integer(,)
         Dim result(w - 1, h - 1) As Integer
@@ -111,7 +111,7 @@ Public Class Drawing
         Return result
     End Function
     ''' <summary> 
-    ''' 返回指定颜色的RGB平均值
+    ''' Returns the mean of a colour's RGB channels.
     ''' </summary> 
     Private Shared Function GetColorAverage(col As Color) As Integer
         Return CInt((CInt(col.R) + CInt(col.G) + CInt(col.B)) / 3)

@@ -1,0 +1,85 @@
+<Project>
+
+  <!--
+    Shared build configuration for every project in the repository.
+
+    This replaces the ~120 lines of per-configuration MSBuild boilerplate that the
+    original non-SDK-style .vbproj files each carried. Settings that used to be
+    repeated once per (Configuration, Platform) pair are expressed once here; the
+    .NET SDK derives the per-configuration values (Optimize, DebugType, DefineDebug,
+    output paths) automatically.
+  -->
+
+  <PropertyGroup>
+    <!--
+      WinUI 3 / Windows App SDK targets a Windows 10 2004 (19041) minimum, which is
+      the floor supported by the Windows App SDK 2.x and Win2D 1.4.
+    -->
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      Language and correctness settings.
+
+      Option Strict On is the single highest-value change in this migration: the
+      original solution left it Off in EDGameEngine.Core and
+      EDGameEngine.Extras.ActionGame, which silently permitted late binding and
+      narrowing conversions in the hottest per-frame code paths.
+    -->
+    <OptionStrict>On</OptionStrict>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Deterministic, reproducible output. -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+    <ProduceReferenceAssembly>true</ProduceReferenceAssembly>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Assembly and package identity, previously duplicated in 21 AssemblyInfo.vb files. -->
+    <Product>EDGameEngine</Product>
+    <Company>ExperDot</Company>
+    <Authors>ExperDot</Authors>
+    <Copyright>Copyright © ExperDot</Copyright>
+    <VersionPrefix>2.0.0</VersionPrefix>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <RepositoryUrl>https://github.com/locu5t/EDGameEngine.Cam</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <ComVisible>false</ComVisible>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      Warnings deliberately NOT suppressed.
+
+      The original projects carried a blanket NoWarn list
+      (41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314) that hid
+      every implicit-conversion and unused-variable diagnostic in the codebase.
+      Those are exactly the diagnostics that Option Strict On is meant to surface,
+      so the list is gone. BC40000 (obsolete) stays visible on purpose.
+    -->
+    <NoWarn>$(NoWarn)</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningsAsErrors>BC42104;BC42030;BC42322</WarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

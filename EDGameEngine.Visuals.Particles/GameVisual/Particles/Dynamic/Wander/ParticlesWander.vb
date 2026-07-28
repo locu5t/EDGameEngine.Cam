@@ -3,7 +3,7 @@ Imports Windows.UI
 Public Class ParticlesWander
     Inherits ParticlesBase
     ''' <summary>
-    ''' 粒子超出范围时，是否移动至中心
+    ''' Whether particles that leave the bounds are moved back to the centre.
     ''' </summary>
     Public Property IsMoveToCenter As Boolean = True
 

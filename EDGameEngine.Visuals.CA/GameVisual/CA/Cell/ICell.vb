@@ -1,31 +1,31 @@
 ﻿Imports System.Numerics
 Imports Windows.UI
 ''' <summary>
-''' 细胞接口
+''' Cell contract.
 ''' </summary>
 Public Interface ICell
     ''' <summary>
-    ''' 颜色
+    ''' Colour.
     ''' </summary>
     Property Color As Color
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Property Location As Vector2
     ''' <summary>
-    ''' 大小
+    ''' Size.
     ''' </summary>
     Property Size As Single
     ''' <summary>
-    ''' 年龄
+    ''' Age.
     ''' </summary>
     Property Age As Integer
     ''' <summary>
-    ''' 生长
+    ''' Grows.
     ''' </summary>
     Sub Grow()
     ''' <summary>
-    ''' 移动
+    ''' Moves.
     ''' </summary>
     Sub Move()
 End Interface

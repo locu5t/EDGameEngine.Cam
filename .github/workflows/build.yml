@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # WinUI 3 / Windows App SDK can only be built on Windows.
+    runs-on: windows-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+        platform: [x64]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore EDGameEngine.sln -p:Platform=${{ matrix.platform }}
+
+      - name: Build
+        run: >
+          dotnet build EDGameEngine.sln
+          --no-restore
+          --configuration ${{ matrix.configuration }}
+          -p:Platform=${{ matrix.platform }}
+          -warnaserror:BC42104,BC42030,BC42322
+          -consoleLoggerParameters:Summary

@@ -1,10 +1,10 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 用户鼠标状态描述
+''' Describes the current mouse state.
 ''' </summary>
 Public Class MouseDescription
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Public Property Location As Vector2
         Set(value As Vector2)
@@ -16,23 +16,23 @@ Public Class MouseDescription
         End Get
     End Property
     ''' <summary>
-    ''' 左键状态
+    ''' Whether the left button is down.
     ''' </summary>
     Public Property LeftButton As Boolean
     ''' <summary>
-    ''' 右键状态
+    ''' Whether the right button is down.
     ''' </summary>
     Public Property RightButton As Boolean
     ''' <summary>
-    ''' 鼠标位置发生改变
+    ''' Raised when the mouse moves.
     ''' </summary>
     Public Event MouseChanged(ByVal loc As Vector2)
     ''' <summary>
-    ''' 指针按下时发生
+    ''' Raised when the pointer is pressed.
     ''' </summary>
     Public Event PointerPressed(ByVal loc As Vector2)
     ''' <summary>
-    ''' 指针释放时发生
+    ''' Raised when the pointer is released.
     ''' </summary>
     Public Event PointerReleased(ByVal loc As Vector2)
 

@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 游戏中的几何图元
+''' A geometric primitive in the game world.
 ''' </summary>
 Public Interface IGeometry
     Inherits IGameBody

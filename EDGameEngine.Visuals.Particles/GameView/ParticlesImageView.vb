@@ -4,20 +4,20 @@ Imports EDGameEngine.Core.Utilities
 Imports Microsoft.Graphics.Canvas
 Imports Windows.UI
 ''' <summary>
-''' 使用贴图的粒子系统视图
+''' View for a particle system drawn with textures.
 ''' </summary>
 Public Class ParticlesImageView
     Inherits TypedCanvasView(Of IParticles)
     ''' <summary>
-    ''' 贴图资源Id
+    ''' Texture resource id.
     ''' </summary>
     Public Property ImageResourceId As Integer
     ''' <summary>
-    ''' 贴图缩放比例
+    ''' Texture scale factor.
     ''' </summary>
     Public Property ImageScale As Single = 1.0F
     ''' <summary>
-    ''' 偏移
+    ''' Offset.
     ''' </summary>
     Public Property Offset As Vector2 = Vector2.Zero
 

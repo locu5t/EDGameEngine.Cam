@@ -1,11 +1,11 @@
 ﻿Imports Microsoft.Graphics.Canvas.Geometry
 ''' <summary>
-''' 多边形网格元胞自动机
+''' Polygon-grid cellular automaton.
 ''' </summary>
 Public Interface IGeometryCA
     Inherits ICellularAutomata
     ''' <summary>
-    ''' 几何体
+    ''' Geometry.
     ''' </summary>
     Property Geometry As CanvasGeometry
 End Interface

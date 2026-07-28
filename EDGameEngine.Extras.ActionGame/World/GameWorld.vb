@@ -3,27 +3,27 @@ Imports FarseerPhysics.Dynamics
 Imports FarseerPhysics.Factories
 Imports Windows.System
 ''' <summary>
-''' [Experimental]世界
+''' [Experimental] World.
 ''' </summary>
 Public Class GameWorld
     ''' <summary>
-    ''' 活动的关卡
+    ''' The active mission.
     ''' </summary>
     Public Property Mission As IMission
     ''' <summary>
-    ''' 物理世界
+    ''' Physics world.
     ''' </summary>
     Public Property PhysicWorld As World
     ''' <summary>
-    ''' [Disabled]物理世界更新帧长
+    ''' [Disabled] Physics world time step.
     ''' </summary>
     Public Property TimeStep As Single = 1 / 50.0F
     ''' <summary>
-    ''' 物理世界重力
+    ''' Physics world gravity.
     ''' </summary>
     Public Property Gravity As Vector2 = New Vector2(0, 10)
     ''' <summary>
-    ''' AI管理器
+    ''' AI manager.
     ''' </summary>
     Public Property AIManager As AIManager
 
@@ -32,7 +32,7 @@ Public Class GameWorld
         AIManager.AIControllers.Add(New RandomMoveAI)
     End Sub
     ''' <summary>
-    ''' 开始
+    ''' Starts.
     ''' </summary>
     Public Sub Start()
         PhysicWorld = New World(Gravity)
@@ -50,7 +50,7 @@ Public Class GameWorld
         AIManager.Start(Mission)
     End Sub
     ''' <summary>
-    ''' 更新
+    ''' Updates.
     ''' </summary>
     Public Sub Update()
         Static Last As Date = Date.Now
@@ -62,7 +62,7 @@ Public Class GameWorld
         AIManager.Update(Mission)
     End Sub
     ''' <summary>
-    ''' [Experimental]按键测试
+    ''' [Experimental] Key test.
     ''' </summary>
     Public Sub KeyDown(key As Char)
         Dim player As ICharacter = Mission.Characters.First
@@ -90,7 +90,7 @@ Public Class GameWorld
     End Sub
 
     ''' <summary>
-    ''' 创建矩形物理实体
+    ''' Creates a rectangular physics body.
     ''' </summary>
     Private Sub CreateRectangle(world As World, target As ICollision, loc As Vector2, t As BodyType, Optional r As Single = 0)
         Dim w As Single = CSng(target.Collide.Rect.Width)

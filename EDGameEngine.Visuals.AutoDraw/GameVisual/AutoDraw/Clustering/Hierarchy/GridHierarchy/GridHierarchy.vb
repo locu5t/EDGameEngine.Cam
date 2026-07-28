@@ -2,24 +2,24 @@
 Imports EDGameEngine.Core.Graphics
 Imports Windows.UI
 ''' <summary>
-''' 由网格表示的层
+''' A level backed by a grid.
 ''' </summary>
 Public Class GridHierarchy
     Inherits HierarchyBase
     ''' <summary>
-    ''' 网格
+    ''' Grid.
     ''' </summary>
     Public Property Grid As List(Of Cluster)(,)
     ''' <summary>
-    ''' 宽度
+    ''' Width.
     ''' </summary>
     Public Property Width As Integer
     ''' <summary>
-    ''' 高度
+    ''' Height.
     ''' </summary>
     Public Property Height As Integer
     ''' <summary>
-    ''' 网格大小
+    ''' Grid size.
     ''' </summary>
     Public Property Size As Single
 
@@ -29,7 +29,7 @@ Public Class GridHierarchy
     Private Shared OffsetY() As Integer = {0, 0, 0, -1, 1, -1, 1, 1, -1}
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(w As Integer, h As Integer, size As Single)
         w = Math.Max(w, 1)
@@ -46,7 +46,7 @@ Public Class GridHierarchy
     End Sub
 
     ''' <summary>
-    ''' 由指定的<see cref="PixelData"/>对象创建一个实例
+    ''' Creates an instance from the given <see cref="PixelData"/>.
     ''' </summary>
     Public Shared Function CreateFromPixels(pixels As PixelData) As GridHierarchy
         Dim result As New GridHierarchy(pixels.Width, pixels.Height, 1)

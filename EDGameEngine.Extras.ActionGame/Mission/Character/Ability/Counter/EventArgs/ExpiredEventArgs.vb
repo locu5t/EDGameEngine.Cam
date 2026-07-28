@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' 为计数器失效时发生的事件提供数据
+''' Data for the counter-exhausted event.
 ''' </summary>
 Public Class ExpiredEventArgs
     ''' <summary>
-    ''' 失效类型
+    ''' Which counter was exhausted.
     ''' </summary>
     Public Flag As CounterTypes
     ''' <summary>
-    ''' 由指定的计数器类型创建并初始化一个实例
+    ''' Creates an instance for the given counter type.
     ''' </summary>
     Public Sub New(flag As CounterTypes)
         Me.Flag = flag

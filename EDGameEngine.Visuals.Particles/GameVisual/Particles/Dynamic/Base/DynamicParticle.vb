@@ -3,7 +3,7 @@ Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Utilities
 Imports Windows.UI
 ''' <summary>
-''' 表示一个拥有加速度、速度和位置矢量的动态粒子
+''' A dynamic particle with acceleration, velocity and position.
 ''' </summary>
 Public Class DynamicParticle
     Implements IParticle
@@ -14,28 +14,28 @@ Public Class DynamicParticle
     Public Property IsDead As Boolean Implements IParticle.IsDead
     Public Property Age As Single Implements IParticle.Age
     ''' <summary>
-    ''' 速度
+    ''' Velocity.
     ''' </summary>
     Public Property Velocity As Vector2 '速度
     ''' <summary>
-    ''' 加速度
+    ''' Acceleration.
     ''' </summary>
     Public Property Acceleration As Vector2 '加速度
     ''' <summary>
-    ''' 质量
+    ''' Mass.
     ''' </summary>
     Public Property Mass As Single = 10.0 '质量大小
     ''' <summary>
-    ''' 速度上限
+    ''' Maximum speed.
     ''' </summary>
     Public Property VelocityUpon As Single = 5.0F
     ''' <summary>
-    ''' 随机数发生器
+    ''' Random-number generator.
     ''' </summary>
     Public Shared Rnd As New Random
 
     ''' <summary>
-    ''' 初始化一个粒子
+    ''' Initialises a particle.
     ''' </summary>
     Public Sub New(loc As Vector2)
         Location = loc
@@ -43,13 +43,13 @@ Public Class DynamicParticle
         Acceleration = New Vector2(0, 0)
     End Sub
     ''' <summary>
-    ''' 指定的力作用于当前对象
+    ''' Applies the given force to this particle.
     ''' </summary>
     Public Sub ApplyForce(forceVec As Vector2)
         Acceleration = Acceleration + forceVec / Mass
     End Sub
     ''' <summary>
-    ''' 更新粒子位置，重绘每帧图像前调用该方法
+    ''' Updates the particle position. Called once per frame before drawing.
     ''' </summary>
     Public Sub Move()
         Velocity += Acceleration '更新速度
@@ -58,7 +58,7 @@ Public Class DynamicParticle
         Acceleration = Vector2.Zero
     End Sub
     ''' <summary>
-    ''' 移动至新的位置
+    ''' Moves to a new position.
     ''' </summary>
     Public Sub MoveTo(Loc As Vector2)
         Location = Loc
