@@ -90,16 +90,24 @@ Friend NotInheritable Class StrokeTracer
     ''' Sweeps outward from the centre in rings, so the subject resolves before the
     ''' edges of the frame do.
     ''' </summary>
+    ''' <remarks>
+    ''' Polar sampling cannot land on every pixel of a square grid: at one angular
+    ''' step per pixel of circumference, rounding to integer coordinates still misses
+    ''' about 8% of pixels, which would leave those areas unpainted. Two steps per
+    ''' pixel closes most of the gap cheaply, and a final linear sweep guarantees the
+    ''' rest. The linear pass costs one array scan and only starts strokes on pixels
+    ''' the rings genuinely missed, so it does not disturb the centre-out ordering
+    ''' that makes this mode worth having.
+    ''' </remarks>
     Private Sub TraceCircular(mask As Byte(), strokes As List(Of Stroke))
         Dim cx = (m_width - 1) * 0.5F
         Dim cy = (m_height - 1) * 0.5F
         Dim maxRadius = CInt(Math.Ceiling(Math.Sqrt((cx * cx) + (cy * cy))))
 
         For radius = 0 To maxRadius
-            ' One angular step per pixel of circumference keeps sampling density
-            ' roughly constant. The original used `Step 1 / radius`, which divided
-            ' by zero on the first ring.
-            Dim steps = Math.Max(1, CInt(Math.Ceiling(2.0 * Math.PI * radius)))
+            ' Two angular steps per pixel of circumference. The original used
+            ' `Step 1 / radius`, which divides by zero on the first ring.
+            Dim steps = Math.Max(1, CInt(Math.Ceiling(4.0 * Math.PI * radius)))
             Dim delta = (2.0 * Math.PI) / steps
 
             For s = 0 To steps - 1
@@ -116,6 +124,9 @@ Friend NotInheritable Class StrokeTracer
                 End If
             Next
         Next
+
+        ' Completion sweep: pick up anything the rings could not address.
+        TraceRectangular(mask, strokes)
     End Sub
 
     ''' <summary>

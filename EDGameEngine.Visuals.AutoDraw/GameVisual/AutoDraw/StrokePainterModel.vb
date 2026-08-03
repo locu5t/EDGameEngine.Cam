@@ -28,6 +28,7 @@ Public Class StrokePainterModel
 
     Private m_planner As PaintingPlanner
     Private m_cancellation As CancellationTokenSource
+    Private m_planningError As Exception
     Private m_disposed As Boolean
 
     ''' <summary>
@@ -82,7 +83,9 @@ Public Class StrokePainterModel
     ''' </summary>
     Public ReadOnly Property IsPlanning As Boolean
         Get
-            Return m_planner IsNot Nothing AndAlso VertexWithLayerProvider Is Nothing
+            Return m_planner IsNot Nothing AndAlso
+                   VertexWithLayerProvider Is Nothing AndAlso
+                   m_planningError Is Nothing
         End Get
     End Property
 
@@ -99,6 +102,20 @@ Public Class StrokePainterModel
     ''' Raised on the planning thread once strokes are ready.
     ''' </summary>
     Public Event PlanningCompleted As EventHandler
+
+    ''' <summary>
+    ''' Raised on the planning thread if planning failed. The painting stays blank.
+    ''' </summary>
+    Public Event PlanningFailed As EventHandler(Of UnhandledExceptionEventArgs)
+
+    ''' <summary>
+    ''' The exception that caused planning to fail, or <see langword="Nothing"/>.
+    ''' </summary>
+    Public ReadOnly Property PlanningError As Exception
+        Get
+            Return m_planningError
+        End Get
+    End Property
 
     Public Overrides Sub StartEx()
         If Image Is Nothing Then
@@ -122,20 +139,45 @@ Public Class StrokePainterModel
     ''' <summary>
     ''' Kicks off planning without blocking the game loop.
     ''' </summary>
+    ''' <remarks>
+    ''' <para>
+    ''' This is an <c>Async Sub</c>, so nothing can await it and any exception that
+    ''' escapes is raised on the thread pool and terminates the process. Every
+    ''' failure mode is therefore caught here and surfaced through
+    ''' <see cref="PlanningFailed"/> instead: a malformed image should leave a blank
+    ''' canvas, not take the app down.
+    ''' </para>
+    ''' <para>
+    ''' <see cref="PlanningCompleted"/> and <see cref="PlanningFailed"/> are raised
+    ''' on a background thread. Handlers that touch XAML must marshal to the UI
+    ''' thread themselves.
+    ''' </para>
+    ''' </remarks>
     Private Async Sub BeginPlanning(planner As PaintingPlanner,
                                     source As CanvasBitmap,
                                     token As CancellationToken)
         Try
-            Await planner.PlanAsync(source, token)
+            Await planner.PlanAsync(source, token).ConfigureAwait(False)
 
             If token.IsCancellationRequested Then
                 Return
             End If
 
+            ' Publish with a release barrier. The game loop reads this field on a
+            ' different thread; without the barrier it could observe a non-null
+            ' planner whose stroke list is not yet visible to that core.
+            Thread.MemoryBarrier()
             VertexWithLayerProvider = planner
+
             RaiseEvent PlanningCompleted(Me, EventArgs.Empty)
         Catch ex As OperationCanceledException
             ' The model was disposed while planning; nothing to do.
+        Catch ex As Exception
+            ' Planning runs detached from the game loop. Without this the process
+            ' dies on any tracing or device-loss failure.
+            m_planningError = ex
+            Debug.WriteLine($"[{NameOf(StrokePainterModel)}] planning failed: {ex}")
+            RaiseEvent PlanningFailed(Me, New UnhandledExceptionEventArgs(ex, False))
         End Try
     End Sub
 

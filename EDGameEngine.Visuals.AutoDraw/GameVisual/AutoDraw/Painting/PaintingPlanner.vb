@@ -121,9 +121,18 @@ Public NotInheritable Class PaintingPlanner
     ''' Plans the painting for an image.
     ''' </summary>
     ''' <remarks>
-    ''' Pixel readback must happen on the calling thread because Win2D resources are
-    ''' device-affine, so this samples every layer's blurred source up front and then
-    ''' does the CPU-bound tracing off-thread.
+    ''' <para>
+    ''' All Win2D access - the blur renders and the pixel readbacks - happens on the
+    ''' caller's thread before any work is handed off, because Win2D resources are
+    ''' tied to their device and must not be touched concurrently. Only the tracing,
+    ''' which operates purely on managed arrays, runs on the thread pool.
+    ''' </para>
+    ''' <para>
+    ''' Callers should therefore invoke this from wherever they legitimately own the
+    ''' image. In this engine that is <c>StartEx</c>, which <c>SceneBase.Start</c>
+    ''' already runs inside a <c>Task.Run</c> - so it is a background thread, not the
+    ''' render thread.
+    ''' </para>
     ''' </remarks>
     Public Async Function PlanAsync(image As CanvasBitmap,
                                     Optional cancellationToken As CancellationToken = Nothing) As Task
@@ -132,7 +141,13 @@ Public NotInheritable Class PaintingPlanner
         m_width = CInt(image.Bounds.Width)
         m_height = CInt(image.Bounds.Height)
 
-        ' Sample each layer's source on the UI/render thread.
+        If m_width <= 0 OrElse m_height <= 0 Then
+            m_strokes = New List(Of Stroke)()
+            IsOver = True
+            Return
+        End If
+
+        ' Win2D work stays on the caller's thread.
         Dim sources = SampleLayerSources(image)
 
         cancellationToken.ThrowIfCancellationRequested()
@@ -156,6 +171,12 @@ Public NotInheritable Class PaintingPlanner
 
         m_width = CInt(image.Bounds.Width)
         m_height = CInt(image.Bounds.Height)
+
+        If m_width <= 0 OrElse m_height <= 0 Then
+            m_strokes = New List(Of Stroke)()
+            IsOver = True
+            Return
+        End If
 
         Dim sources = SampleLayerSources(image)
         m_strokes = BuildStrokes(sources, CancellationToken.None)
@@ -249,10 +270,26 @@ Public NotInheritable Class PaintingPlanner
                 .CancellationToken = cancellationToken
             }
 
-            Parallel.For(0, m_plans.Count, parallelOptions,
-                Sub(i)
-                    perLayer(i) = TraceLayer(m_plans(i), sources(i), cancellationToken)
-                End Sub)
+            Try
+                ' Each iteration writes to its own slot, so no synchronisation is
+                ' needed on perLayer; TraceLayer touches no shared mutable state.
+                Parallel.For(0, m_plans.Count, parallelOptions,
+                    Sub(i)
+                        perLayer(i) = TraceLayer(m_plans(i), sources(i), cancellationToken)
+                    End Sub)
+            Catch ex As AggregateException
+                ' When the ParallelOptions token is the one that fires, Parallel.For
+                ' throws a bare OperationCanceledException and this handler is not
+                ' involved. It is reached when a worker itself throws - including
+                ' cancellation raised by an inner ThrowIfCancellationRequested, which
+                ' arrives wrapped. Unwrap that case so callers only ever have to
+                ' catch OperationCanceledException.
+                Dim flat = ex.Flatten()
+                If flat.InnerExceptions.All(Function(e) TypeOf e Is OperationCanceledException) Then
+                    Throw New OperationCanceledException(cancellationToken)
+                End If
+                Throw
+            End Try
         Else
             For i = 0 To m_plans.Count - 1
                 cancellationToken.ThrowIfCancellationRequested()
@@ -299,7 +336,7 @@ Public NotInheritable Class PaintingPlanner
             Dim upper = CInt(Math.Ceiling(centre + (bandWidth * 0.62F)))
 
             Dim mask = BuildToneMask(luminance, lower, upper)
-            Dim strokes = tracer.Trace(mask, m_options.ScanMode)
+            Dim strokes = tracer.Trace(mask, m_options.Scan)
 
             For Each stroke In strokes
                 If stroke.Points.Count < plan.MinStrokeLength Then

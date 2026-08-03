@@ -1,4 +1,4 @@
-﻿Imports EDGameEngine.Core
+Imports EDGameEngine.Core
 ''' <summary>
 ''' Base class for game scenes.
 ''' </summary>
@@ -106,4 +106,55 @@ Public MustInherit Class SceneBase
             modifiedAction.Invoke()
         End If
     End Sub
+
+    ''' <summary>
+    ''' Releases every disposable object the scene owns: bodies, their views, their
+    ''' components, and the layers themselves.
+    ''' </summary>
+    ''' <remarks>
+    ''' The engine previously had no teardown path at all. Objects that hold GPU
+    ''' resources - Win2D render targets in a view, XAudio2 voices in a sound
+    ''' component - stayed alive until the process exited, so switching scenes leaked
+    ''' steadily. <see cref="IGameWorld"/> implementations should call this when a
+    ''' scene is discarded.
+    ''' </remarks>
+    Public Overridable Sub Teardown()
+        State = SceneState.Wait
+        ModifiedActions.Clear()
+
+        For Each layer In GameLayers
+            For Each body In layer.GameBodys
+                DisposeVisual(body)
+            Next
+            layer.GameBodys.Clear()
+            DisposeVisual(layer)
+        Next
+
+        GameLayers.Clear()
+
+        DisposeVisual(Camera)
+        TryCast(Presenter, IDisposable)?.Dispose()
+    End Sub
+
+    ''' <summary>
+    ''' Disposes a visual, its attached view and its components, ignoring any that
+    ''' are not disposable.
+    ''' </summary>
+    Private Shared Sub DisposeVisual(visual As IGameVisual)
+        If visual Is Nothing Then
+            Return
+        End If
+
+        TryCast(visual.Presenter, IDisposable)?.Dispose()
+
+        Dim components = visual.GameComponents
+        If components IsNot Nothing Then
+            For Each component In components.All()
+                TryCast(component, IDisposable)?.Dispose()
+            Next
+        End If
+
+        TryCast(visual, IDisposable)?.Dispose()
+    End Sub
+
 End Class

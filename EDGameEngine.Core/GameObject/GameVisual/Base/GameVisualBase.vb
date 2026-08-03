@@ -1,4 +1,4 @@
-﻿Imports EDGameEngine.Core
+Imports EDGameEngine.Core
 ''' <summary>
 ''' Base class for visual game objects.
 ''' </summary>
@@ -16,6 +16,12 @@ Public MustInherit Class GameVisualBase
         '解除原来的视图
         If Me.Presenter IsNot Nothing Then
             Me.Presenter.GameVisual = Nothing
+
+            ' Release the outgoing view's resources. Views such as AutoDrawView own
+            ' GPU render targets; without this, replacing a view leaked them for the
+            ' lifetime of the process. Detaching is the only point at which the
+            ' engine can know a view is finished with.
+            TryCast(Me.Presenter, IDisposable)?.Dispose()
         End If
         '附加新的视图
         Me.Presenter = view

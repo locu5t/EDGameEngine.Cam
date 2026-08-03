@@ -130,7 +130,13 @@ Public NotInheritable Class PaintingOptions
     ''' <summary>
     ''' How the tracer sweeps the image looking for unpainted pixels.
     ''' </summary>
-    Public Property ScanMode As ScanMode = ScanMode.Rect
+    ''' <remarks>
+    ''' Named <c>Scan</c> rather than <c>ScanMode</c> on purpose. A property whose
+    ''' name matches its type shadows that type inside the class, so
+    ''' <c>Property ScanMode As ScanMode = ScanMode.Rect</c> resolves the initialiser
+    ''' against the property rather than the enum and fails to compile.
+    ''' </remarks>
+    Public Property Scan As ScanMode = ScanMode.Rect
 
     ''' <summary>
     ''' Build the layers in parallel. Tracing is CPU-bound and each layer is

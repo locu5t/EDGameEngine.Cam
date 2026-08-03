@@ -113,6 +113,27 @@ Public MustInherit Class WorldWithUI
     End Sub
 
     ''' <summary>
+    ''' Releases every scene and the resources they own.
+    ''' </summary>
+    ''' <remarks>
+    ''' Called by <c>UserGameBox</c> when the control unloads. Without this the
+    ''' Win2D render targets and audio voices held by scene objects survive until
+    ''' the process exits, so navigating between game pages leaked steadily.
+    ''' </remarks>
+    Public Overridable Sub Teardown()
+        ActiveScene = Nothing
+
+        For Each scene In Scenes.Values
+            TryCast(scene, SceneBase)?.Teardown()
+            TryCast(scene, IDisposable)?.Dispose()
+        Next
+
+        Scenes.Clear()
+        ResourceCreator = Nothing
+        UIContainer = Nothing
+    End Sub
+
+    ''' <summary>
     ''' Routes a key press to the active scene.
     ''' </summary>
     Public Sub OnKeyDown(keycode As VirtualKey)

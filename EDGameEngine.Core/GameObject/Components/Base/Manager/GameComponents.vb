@@ -1,4 +1,4 @@
-﻿Imports EDGameEngine.Core
+Imports EDGameEngine.Core
 ''' <summary>
 ''' Manages the components attached to a game object.
 ''' </summary>
@@ -45,4 +45,23 @@ Public Class GameComponents
         Effects.Update()
         Behaviors.Update()
     End Sub
+
+    ''' <summary>
+    ''' Enumerates every attached component, regardless of kind.
+    ''' </summary>
+    ''' <remarks>
+    ''' Used by scene teardown to dispose components that hold unmanaged resources,
+    ''' such as the XAudio2 voices owned by <see cref="IAudio"/>.
+    ''' </remarks>
+    Public Iterator Function All() As IEnumerable(Of IGameComponent)
+        For Each item In Sounds.Items
+            Yield item
+        Next
+        For Each item In Effects.Items
+            Yield item
+        Next
+        For Each item In Behaviors.Items
+            Yield item
+        Next
+    End Function
 End Class

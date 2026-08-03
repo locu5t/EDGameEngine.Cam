@@ -156,12 +156,26 @@ Public NotInheritable Class UserGameBox
     ''' <summary>
     ''' Detaches the canvas so its render thread and GPU resources are released.
     ''' </summary>
+    ''' <summary>
+    ''' Tears the game down when the control leaves the tree.
+    ''' </summary>
+    ''' <remarks>
+    ''' Safe to release scene resources here: CanvasAnimatedControl shuts its game
+    ''' loop thread down as part of unloading and does not raise its own Unloaded
+    ''' event until GameLoopStopped has completed, so no Update or Draw can be in
+    ''' flight by the time this runs.
+    ''' </remarks>
     Private Sub OnUnloaded(sender As Object, e As RoutedEventArgs)
-        ' Without RemoveFromVisualTree the Win2D game loop keeps a worker thread
-        ' alive after the hosting page has been navigated away.
+        ' Breaks the reference-count cycle between the control and its swap chain
+        ' panel; without it the control and everything it holds is leaked.
         m_animBox.RemoveFromVisualTree()
         m_treeDraw = Nothing
         m_treeUpdate = Nothing
+
+        ' Release the scenes' GPU and audio resources. Nothing else in the engine
+        ' owns a teardown point, so a world that is never torn down here leaks.
+        m_world?.Teardown()
+        m_world = Nothing
     End Sub
 
 End Class
