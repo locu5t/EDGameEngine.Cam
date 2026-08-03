@@ -182,7 +182,45 @@ diagnostics in third-party code and make future upstream merges painful.
 
 ---
 
-## 8. Follow-up work
+## 8. Auto painter rewrite
+
+`EDGameEngine.Visuals.AutoDraw` reproduces a source image as brush strokes. Its
+tracing and scheduling core was rewritten into a new `Painting` namespace
+(`PaintingOptions`, `LayerPlan`, `Stroke`, `StrokeTracer`, `PaintingPlanner`),
+replacing `DrawingManager`, `SequenceAI` and `Drawing`. The clustering painter
+(`ClusterAI` and the `Hierarchy`/`Converter` types) is unchanged and still uses
+`Line`/`LineHelper`.
+
+Six defects were fixed. The first three were verified with a standalone port of
+both the old and new algorithms run over synthetic masks:
+
+| Defect | Effect | Evidence |
+| --- | --- | --- |
+| Recursive tracer capped at `DepthMax = 1000` | Long contours truncated | Longest stroke on a 1,711px serpentine: **1652 vs 118** |
+| `If Not inBounds Then Return` in the neighbour loop | Whole trace abandoned at any image edge | — |
+| `ScanRect` excluded the outer rows/columns | **5,996 px** never seeded on a 1920×1080 image | 36% of a 10×10 image |
+| `NewLine` flag split contours at every branch | Fragments discarded as noise | Mean stroke length **38.0 vs 20.0** |
+| Six hard-coded parallel arrays sized 7–8 | Any other `LayerCount` threw; `AutoDrawByClusteringModel` already asked for 13 | — |
+| `CanvasRenderTarget` never disposed | ~75 MB of VRAM leaked per painting at 1080p/8 layers | — |
+
+Plus three lifetime bugs: `AutoDrawView` cached its canvas in a `Static` local so
+a second, differently sized image reused the first canvas; `LayerRender` disposed
+one session outside its `If disposing` guard; and planning ran synchronously on
+the game loop, freezing the app until the first stroke appeared.
+
+Quality and API changes: planning is now async, cancellable and parallel across
+layers; tone banding uses Rec. 601 luma rather than a flat RGB mean; strokes
+taper toward their ends; optional seeded jitter avoids a mechanical look; and
+`PaintingOptions` exposes the previously hard-coded constants with `Default`,
+`Draft` and `Detailed` presets. `AutoDrawByFastAIModel` is renamed
+`StrokePainterModel`, with the old name kept as an `<Obsolete>` subclass.
+
+**Not verified:** none of this is compiled either. The Win2D calls
+(`GetPixelColors`, `CanvasRenderTarget`, `GaussianBlurEffect`) are unchanged in
+shape from the working original, but `PaintingPlanner.PlanAsync` and the
+`Parallel.For` planning path are new code.
+
+## 9. Follow-up work
 
 - Run the CI build and fix whatever it reports, starting with `Audio.vb`.
 - Consider replacing the vendored Farseer fork with the maintained
@@ -190,5 +228,7 @@ diagnostics in third-party code and make future upstream merges painful.
 - There is still no test project; the pure-logic parts (`Core.Utilities`,
   fractals, cellular automata, the physics fork) are all straightforwardly
   testable now that they build on plain .NET.
+- The painter's clustering path (`ClusterAI`) still has the `Static`-local iteration
+  state that was removed from the stroke painter; it deserves the same treatment.
 - `Scene_Visuals` case `20003` throws `NotImplementedException`; the gallery tile
   is marked as not implemented but still launches.
