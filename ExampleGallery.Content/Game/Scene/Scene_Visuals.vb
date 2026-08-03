@@ -1,4 +1,4 @@
-﻿Imports Microsoft.UI
+Imports Microsoft.UI
 Imports System.Numerics
 Imports EDGameEngine.Components.Behavior
 Imports EDGameEngine.Components.Effect
@@ -158,7 +158,10 @@ Public Class Scene_Visuals
             Case 50000 '自动绘图
                 World.RenderMode = RenderMode.Sync
                 Dim image = CType(ImageResource.GetResource(ImageResourceId.Scenery_Anime), CanvasBitmap)
-                Dim tempModel As New AutoDrawByFastAIModel() With {.Image = image}
+                Dim tempModel As New StrokePainterModel With {
+                    .Image = image,
+                    .Options = PaintingOptions.Default()
+                }
                 tempModel.GameComponents.Behaviors.Add(New TransformScript)
                 Me.AddGameVisual(tempModel, New AutoDrawView())
             Case 50001 '自动拼图
