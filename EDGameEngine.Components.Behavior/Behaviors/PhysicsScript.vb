@@ -22,10 +22,10 @@ Public Class PhysicsScript
     Dim PhysicWorld As World
     Dim Gravity As New Vector2(0, -10)
     Public Overrides Sub Start()
-        '创建世界实例
+        'Create the world
         PhysicWorld = New World(Gravity)
 
-        '创建物体
+        'Create objects
         For i = 0 To 50
             CreateRectangle(CSng(Rnd.NextDouble() * 10 - 5),
                             CSng(Rnd.NextDouble() * 10 + 10),

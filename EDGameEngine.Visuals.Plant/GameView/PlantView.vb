@@ -50,7 +50,7 @@ Public Class PlantView
         Dim branchWidth = (Target.Root.Rank + 2) * 16 * Math.Pow(0.618, Target.Root.Rank - node.Rank) * node.Percent
         Dim branchHeight As Single = node.Location.Length * node.Percent
         Dim alpha As Single = CSng(1.0F)
-        session.Transform = Matrix3x2.CreateRotation(CSng(Math.Atan2(node.Location.Y, node.Location.X) - Math.PI / 2）, node.Parent.RealLocation)
+        session.Transform = Matrix3x2.CreateRotation(CSng(Math.Atan2(node.Location.Y, node.Location.X) - Math.PI / 2), node.Parent.RealLocation)
         session.DrawImage(Image, New Rect(node.Parent.RealLocation.X, node.Parent.RealLocation.Y, branchWidth, branchHeight), SrcRect, alpha)
         session.Transform = Matrix3x2.Identity
     End Sub

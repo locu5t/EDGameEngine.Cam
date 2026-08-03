@@ -41,7 +41,7 @@ Public Class ClusterAI
 
         Dim converter As New CircleConverter(maxRank)
 
-        '快速涂抹
+        'Fast blocking-in pass
         Dim current As Integer = maxRank - 1
         Dim index As Integer = 1 'maxRank - 3
         For i = maxRank - 1 To index Step -1
@@ -51,7 +51,7 @@ Public Class ClusterAI
             current = i
         Next
 
-        '迭代细节
+        'Iterative detail pass
         'For i = current To 0 Step -1
         '    If Hierarchies(i).Clusters.Count > 0 Then
         '        Lines.AddRange(GenerateLinesQuality(Hierarchies(i)))

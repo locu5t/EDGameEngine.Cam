@@ -12,7 +12,7 @@ Public Class CircleConverter
     Public Function Convert(hierarchy As IHierarchy) As List(Of ILine) Implements IHierarchyToLinesConverter.Convert
         Dim result As New List(Of ILine)
         Dim line As New Line
-        'hierarchy.Clusters.Sort(New ClusterLeavesCountComparer) '集合数量过大时存在严重性能问题
+        'hierarchy.Clusters.Sort(New ClusterLeavesCountComparer) 'severe performance problem when the collection is large
         For Each cluster In hierarchy.Clusters
             line.Points.Add(New VertexWithLayer With {
                 .Color = cluster.Color,

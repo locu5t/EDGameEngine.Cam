@@ -12,7 +12,7 @@ Public Class FragmentSplicer
         Dim fragmentUnfinished As New FragmentContainer(209, 209)
         Dim fragmentUnfinishedTemp As New FragmentContainer(209, 209)
 
-        '预置第一个碎片
+        'Seed the first fragment
         fragmentFinished.Add(Fragments(0), 0, 0)
         fragmentUnfinishedTemp.Fragments.RemoveAt(0)
 
@@ -105,7 +105,7 @@ Public Class FragmentSplicer
             Next
             Dim tempIndex As Integer = GetMaxIndex(CompareData)
 
-            If cell.Fragment Is UScrip.Fragments(tempIndex) Then '自身
+            If cell.Fragment Is UScrip.Fragments(tempIndex) Then 'self
                 cell.Value = -10000000
             Else
                 cell.Value = CompareData(tempIndex)
@@ -122,7 +122,7 @@ Public Class FragmentSplicer
     ''' <param name="Type">The comparison type.</param>
     ''' <returns></returns>
     Private Function GetComparedValue(ByRef CurrentScrip As Fragment, ByRef gScripList As List(Of Fragment), Type As Integer) As Integer()
-        Dim CompareData(gScripList.Count - 1) As Integer '比较结果，反应两个序列的匹配度
+        Dim CompareData(gScripList.Count - 1) As Integer 'Comparison results: how well each pair of sequences matches
         Dim cArr As Integer() = {3, 2, 1, 0}
         Dim gArr As Integer() = {2, 3, 0, 1}
         For i = 0 To gScripList.Count - 1
@@ -182,7 +182,7 @@ Public Class FragmentSplicer
                 If left = right Then tempDouble += 1
             Next
         Next
-        Return tempDouble / （(leftList.Count + RightList.Count) / 2)
+        Return tempDouble / ((leftList.Count + RightList.Count) / 2)
     End Function
     Private Function CompareMargin(LeftMargin As Integer, RightMargin As Integer) As Double
         Dim TempDouble As Double

@@ -36,7 +36,7 @@ Public Structure JumpStateMachine(Of TCharacter)
     ''' </summary>
     Dim MaxFlyTimeCountDown As Integer
 
-#Region "跳跃能力"
+#Region "Jump ability"
     ''' <summary>
     ''' How many consecutive jumps this <typeparamref name="TCharacter"/> can perform.
     ''' </summary>

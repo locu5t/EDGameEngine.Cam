@@ -21,7 +21,7 @@ Public Class FragmentBorder
         Dim indexarr As Integer() = {w, w, h, h}
         Dim xArr As Integer() = {-1, -1, 0, w - 1}
         Dim yArr As Integer() = {0, h - 1, -1, -1}
-        '上、下、左和右边界
+        'Top, bottom, left and right borders
         For j = 0 To 3
             Borders(j) = New FragmentSide(indexarr(j))
             For i = 0 To indexarr(j) - 1

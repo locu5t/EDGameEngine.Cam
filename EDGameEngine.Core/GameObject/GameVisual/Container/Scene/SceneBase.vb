@@ -60,27 +60,27 @@ Public MustInherit Class SceneBase
 
     Public Overrides Async Sub Start()
         Await Task.Run(Async Function()
-                           Progress = New Progress(0, "创建实体")
+                           Progress = New Progress(0, "Creating objects")
                            Await CreateGameObjectsAsync()
-                           Progress.Description = "初始化场景"
+                           Progress.Description = "Initialising scene"
                            State = SceneState.Initialize
                            For Each layer In GameLayers
                                layer.Start()
                            Next
                            Camera.Start()
-                           Progress.Description = "初始化组件"
+                           Progress.Description = "Initialising components"
                            GameComponents.Start()
                        End Function)
         State = SceneState.Loop
     End Sub
     Public Overrides Sub Update()
         If State = SceneState.Loop Then
-            '执行旧的改动
+            'Apply deferred changes
             For Each action In ModifiedActions
                 action.Invoke()
             Next
             ModifiedActions.Clear()
-            '更新图层
+            'Update layers
             For Each layer In GameLayers
                 layer.Update()
             Next

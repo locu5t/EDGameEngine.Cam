@@ -1,4 +1,4 @@
-Translation:[Simple-Chinese](./README-CN.md)(简体中文)
+Translation:[Simple-Chinese](./README-CN.md)
 
 ## Introduction
 2D game engine for Windows, built on WinUI 3 and the Windows App SDK.

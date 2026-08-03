@@ -21,7 +21,7 @@ Public Class FrostedEffect
         Dim bmp As CanvasBitmap = BitmapCacheHelper.CacheImageClip(creator, CType(source, ICanvasImage), Target.Scene.Rect)
         Dim raws() As Color = bmp.GetPixelColors()
         Dim nows(raws.Count - 1) As Color
-        '打散像素
+        'Scatter the pixels
         If Quality = EffectQuality.Low Then
             For i = 0 To raws.Count - 1
                 Dim temp As Integer = i + GameBody.Rnd.Next(0, CInt(Amount))

@@ -16,15 +16,15 @@ Public Class DynamicParticle
     ''' <summary>
     ''' Velocity.
     ''' </summary>
-    Public Property Velocity As Vector2 '速度
+    Public Property Velocity As Vector2 'Velocity
     ''' <summary>
     ''' Acceleration.
     ''' </summary>
-    Public Property Acceleration As Vector2 '加速度
+    Public Property Acceleration As Vector2 'Acceleration
     ''' <summary>
     ''' Mass.
     ''' </summary>
-    Public Property Mass As Single = 10.0 '质量大小
+    Public Property Mass As Single = 10.0 'Mass
     ''' <summary>
     ''' Maximum speed.
     ''' </summary>
@@ -52,9 +52,9 @@ Public Class DynamicParticle
     ''' Updates the particle position. Called once per frame before drawing.
     ''' </summary>
     Public Sub Move()
-        Velocity += Acceleration '更新速度
-        Velocity.LimitMag(VelocityUpon) '粒子限速
-        Location += Velocity '更新位置
+        Velocity += Acceleration 'Update velocity
+        Velocity.LimitMag(VelocityUpon) 'Clamp particle speed
+        Location += Velocity 'Update position
         Acceleration = Vector2.Zero
     End Sub
     ''' <summary>

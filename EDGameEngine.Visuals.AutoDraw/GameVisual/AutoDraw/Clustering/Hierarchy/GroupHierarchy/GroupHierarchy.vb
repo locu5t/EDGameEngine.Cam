@@ -22,7 +22,7 @@ Public Class GroupHierarchy
                     .Color = pixels.Colors(pixels.Width * j + i)
                 }
                 result.Clusters.Add(cluster)
-                'result.AddCluster(cluster)'该方法存在性能问题
+                'result.AddCluster(cluster)'this method has performance problems
             Next
         Next
         Return result

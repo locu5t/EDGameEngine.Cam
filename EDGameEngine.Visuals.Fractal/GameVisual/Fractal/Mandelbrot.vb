@@ -8,7 +8,7 @@ Imports Windows.UI
 Public Class Mandelbrot
     Inherits GameBody
     Implements IFractal
-    Public Property Vertexs As New Concurrent.ConcurrentQueue(Of Vertex） Implements IFractal.Vertexs
+    Public Property Vertexs As New Concurrent.ConcurrentQueue(Of Vertex) Implements IFractal.Vertexs
 
     Public Overrides Sub StartEx()
         Me.GameComponents.Effects.Add(New GhostEffect)

@@ -7,5 +7,5 @@ Public Interface IFractal
     ''' <summary>
     ''' Vertices.
     ''' </summary>
-    Property Vertexs As Concurrent.ConcurrentQueue(Of Vertex）
+    Property Vertexs As Concurrent.ConcurrentQueue(Of Vertex)
 End Interface

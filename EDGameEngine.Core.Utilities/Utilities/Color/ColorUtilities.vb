@@ -60,13 +60,13 @@ Public Class ColorUtilities
     ''' Returns a random colour.
     ''' </summary>
     Public Shared Function GetRandomColor() As Color
-        Return Color.FromArgb(CByte(Rnd.Next(1, 256)), CByte(Rnd.Next(0, 256))， CByte(Rnd.Next(0, 256))， CByte(Rnd.Next(0, 256)))
+        Return Color.FromArgb(CByte(Rnd.Next(1, 256)), CByte(Rnd.Next(0, 256)), CByte(Rnd.Next(0, 256)), CByte(Rnd.Next(0, 256)))
     End Function
     ''' <summary>
     ''' Returns a random opaque colour.
     ''' </summary>
     Public Shared Function GetRandomRGB() As Color
-        Return Color.FromArgb(255, CByte(Rnd.Next(0, 256))， CByte(Rnd.Next(0, 256))， CByte(Rnd.Next(0, 256)))
+        Return Color.FromArgb(255, CByte(Rnd.Next(0, 256)), CByte(Rnd.Next(0, 256)), CByte(Rnd.Next(0, 256)))
     End Function
 End Class
 

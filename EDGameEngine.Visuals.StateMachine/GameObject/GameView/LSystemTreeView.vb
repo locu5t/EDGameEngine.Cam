@@ -93,7 +93,7 @@ Public Class LSystemTreeView
         Dim branchHeight As Single = offset.Length * Ratio
         Dim alpha As Single = CSng(RandomHelper.NextNorm(60, 90) / 100)
 
-        session.Transform = Matrix3x2.CreateRotation(CSng(Math.Atan2(offset.Y, offset.X) - Math.PI / 2）, center)
+        session.Transform = Matrix3x2.CreateRotation(CSng(Math.Atan2(offset.Y, offset.X) - Math.PI / 2), center)
         session.DrawImage(Image, New Rect(center.X, center.Y, branchWidth, branchHeight), SrcRect, alpha)
         session.Transform = Matrix3x2.CreateRotation(0)
     End Sub

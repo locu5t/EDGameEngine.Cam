@@ -73,7 +73,7 @@ Public Class GridHierarchy
                 }
                 result.Grid(x, y).Add(cluster)
                 result.Clusters.Add(cluster)
-                'result.AddCluster(cluster)'该方法存在性能问题
+                'result.AddCluster(cluster)'this method has performance problems
             Next
         Next
         Return result
@@ -85,13 +85,13 @@ Public Class GridHierarchy
         Dim newSize As Single = Me.Size * rate
         Dim result As New GridHierarchy(CInt(Math.Ceiling(Me.Width / rate) + 1), CInt(Math.Ceiling(Me.Height / rate) + 1), newSize) With {.Rank = Me.Rank + 1}
 
-        '合并为新簇
+        'Merge into a new cluster
         For Each cluster In Clusters
             Dim similar As Cluster = cluster.GetMostSimilarCluster(GetNeighbours(cluster)).First
             If similar IsNot Nothing Then
                 If cluster.Parent Is Nothing AndAlso similar.Parent Is Nothing Then
                     result.Clusters.Add(Cluster.Combine(cluster, similar))
-                    'result.AddCluster(Cluster.Combine(SubCluster, similar), False) '该方法存在性能问题
+                    'result.AddCluster(Cluster.Combine(SubCluster, similar), False) 'this method has performance problems
                 Else
                     Cluster.Combine(cluster, similar)
                 End If
@@ -102,13 +102,13 @@ Public Class GridHierarchy
                 result.Clusters.Add(parent)
             End If
         Next
-        '设置属性
+        'Set properties
         For Each cluster In result.Clusters
             cluster.Position = cluster.GetAveragePosition()
             cluster.Color = cluster.GetAverageColor()
             cluster.Direction = cluster.GetAverageDirection()
         Next
-        '分配至网格
+        'Assign to the grid
         For Each cluster In result.Clusters
             Dim p As Vector2 = cluster.Position
             Dim x As Integer = CInt(p.X / result.Size)

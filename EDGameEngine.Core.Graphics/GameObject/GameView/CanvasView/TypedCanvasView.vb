@@ -21,11 +21,11 @@ Public MustInherit Class TypedCanvasView(Of T As IGameVisual)
     Protected Target As T
 
     Public Overrides Sub AttachToGameVisual(target As IGameVisual)
-        '解除原来的对象
+        'Detach the previous target
         If Me.Target IsNot Nothing Then
             Me.Target.Presenter = Nothing
         End If
-        '附加至新的对象
+        'Attach to the new target
         If target Is Nothing Then
             Me.Target = Nothing
         Else

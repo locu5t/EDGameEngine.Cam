@@ -39,11 +39,11 @@ Public Class CharacterBase
 
     Public Sub New()
         Collide = New Collide
-        '初始化能力管理器实例
+        'Initialise the ability manager
         AbilityManager = New AbilityManager
-        '初始化HP
+        'Initialise hit points
         HP = New RemainingCounter
-        '绑定事件
+        'Wire up events
         AddHandler HP.Expired, AddressOf HP_Expired
     End Sub
 

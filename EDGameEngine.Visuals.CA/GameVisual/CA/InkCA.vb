@@ -119,7 +119,7 @@ Public Class InkCA
         Return Color.FromArgb(CByte(a), CByte(r), CByte(g), CByte(b))
     End Function
     Private Function CalcRGB(value As Integer, res As Integer) As Integer
-        value = CInt(value / res) + Rnd.Next(1， 10) - 5
+        value = CInt(value / res) + Rnd.Next(1, 10) - 5
         If value < 0 Then value = 0
         If value > 255 Then value = 255
         Return value

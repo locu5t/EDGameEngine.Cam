@@ -27,7 +27,7 @@ Public Class Scene_Visuals
 
     Protected Overrides Sub CreateObject()
         Select Case Id
-            Case 10000 '直线
+            Case 10000 'Line
                 For i = 0 To 10
                     Dim line As New VisualLine With {.Width = CSng(1 + Rnd.NextDouble * 5)}
                     line.Fill.Color = Utilities.ColorUtilities.GetRandomColor
@@ -40,7 +40,7 @@ Public Class Scene_Visuals
                 Dim text As New VisualText With {.Text = "Press the arrow keys to move the lines."}
                 text.GameComponents.Behaviors.Add(New TransformScript)
                 Me.AddGameVisual(text, New TextView(), 1)
-            Case 10001 '矩形
+            Case 10001 'Rectangle
                 For i = 0 To 10
                     Dim fill As New FillStyle(True, Utilities.ColorUtilities.GetRandomColor)
                     Dim border As New BorderStyle(True, CSng(Rnd.NextDouble * 5), Utilities.ColorUtilities.GetRandomColor)
@@ -54,7 +54,7 @@ Public Class Scene_Visuals
                 text.GameComponents.Behaviors.Add(New TransformScript)
                 Me.AddGameVisual(text, New TextView(), 1)
                 Me.GameLayers(0).GameComponents.Effects.Add(New GhostEffect() With {.Offset = Vector2.One, .Opacity = 0.96F})
-            Case 10002 '圆形
+            Case 10002 'Circle
                 For i = 0 To 10
                     Dim fill As New FillStyle(True, Utilities.ColorUtilities.GetRandomColor)
                     Dim border As New BorderStyle(True, CSng(Rnd.NextDouble * 5), Utilities.ColorUtilities.GetRandomColor)
@@ -67,7 +67,7 @@ Public Class Scene_Visuals
                 text.GameComponents.Behaviors.Add(New TransformScript)
                 Me.AddGameVisual(text, New TextView(), 1)
                 Me.GameLayers(0).GameComponents.Effects.Add(New GhostEffect() With {.Offset = Vector2.One, .Opacity = 0.96F})
-            Case 10003 '多边形
+            Case 10003 'Polygon
                 For i = 0 To 10
                     Dim fill As New FillStyle(True, Utilities.ColorUtilities.GetRandomColor)
                     Dim border As New BorderStyle(True, CSng(Rnd.NextDouble * 5), Utilities.ColorUtilities.GetRandomColor)
@@ -81,7 +81,7 @@ Public Class Scene_Visuals
                 text.GameComponents.Behaviors.Add(New TransformScript)
                 Me.AddGameVisual(text, New TextView(), 1)
                 Me.GameLayers(0).GameComponents.Effects.Add(New GhostEffect() With {.Offset = Vector2.One, .Opacity = 0.96F})
-            Case 20000 '粒子集群
+            Case 20000 'Particle cluster
                 'World.RenderMode = RenderMode.Sync
                 Dim tempModel As New ParticlesWander() With {.Count = 100, .IsMoveToCenter = True}
                 tempModel.GameComponents.Effects.Add(New GaussianBlurEffect() With {.IsDrawRaw = True})
@@ -89,7 +89,7 @@ Public Class Scene_Visuals
 
                 Me.GameLayers(0).Background = Colors.Black
                 Me.GameLayers(0).GameComponents.Effects.Add(New GhostEffect() With {.Offset = Vector2.Zero, .Opacity = 0.96F})
-            Case 20001 '水花飞溅
+            Case 20001 'Splish splash
                 'World.RenderMode = RenderMode.Sync
                 Dim tempModel As New ParticlesFollow() With {.Count = 500}
                 tempModel.GameComponents.Effects.Add(New StreamEffect)
@@ -97,7 +97,7 @@ Public Class Scene_Visuals
 
                 Me.GameLayers(0).Background = Colors.Black
                 tempModel.GameComponents.Effects.Add(New GaussianBlurEffect() With {.IsDrawRaw = True})
-            Case 20002 '烟雾缭绕
+            Case 20002 'Smoke
                 'World.RenderMode = RenderMode.Sync
                 Dim tempModel As New ParticlesSmoke() With {.Count = 500}
                 tempModel.GameComponents.Effects.Add(New GaussianBlurEffect() With {.IsDrawRaw = False})
@@ -105,9 +105,9 @@ Public Class Scene_Visuals
 
                 Me.GameLayers(0).Background = Colors.Black
                 Me.GameLayers(0).GameComponents.Effects.Add(New GhostEffect() With {.Offset = Vector2.Zero, .Opacity = 0.96F})
-            Case 20003 '光芒四射
+            Case 20003 'Brilliant light
                 Throw New NotImplementedException()
-            Case 20004 '枝繁叶茂
+            Case 20004 'Flourishing tree
                 World.RenderMode = RenderMode.Sync
                 Dim tempModel As New ParticlesTree()
                 Dim tempView As IGameView
@@ -125,27 +125,27 @@ Public Class Scene_Visuals
                 Me.GameLayers(0).GameComponents.Effects.Add(New GhostEffect)
                 Me.GameLayers(0).GameComponents.Effects.Add(New StreamEffect)
                 'Me.GameLayers(0).GameComponents.Effects.Add(New StreamEffect)
-            Case 30000 '朱利亚集
+            Case 30000 'Julia set
                 Dim tempModel As New GastonJulia
                 Me.AddGameVisual(tempModel, New FractalView())
-            Case 30001 '曼德布罗集
+            Case 30001 'Mandelbrot set
                 Dim tempModel As New Mandelbrot
                 Me.AddGameVisual(tempModel, New FractalView())
-            Case 30002 '迭代函数系统：树木
+            Case 30002 'Iterated function system: tree
                 Dim tempModel As New NatureTree
                 Me.AddGameVisual(tempModel, New FractalView())
-            Case 40000 '生命游戏
+            Case 40000 'Game of life
                 World.RenderMode = RenderMode.Sync
                 Dim tempModel As New SquareCA With {.Image = CType(ImageResource.GetResource(ImageResourceId.YellowFlower1), CanvasBitmap)}
                 Me.AddGameVisual(tempModel, New GeometryCAView())
                 tempModel.GameComponents.Behaviors.Add(New TransformScript)
-            Case 40001 '水墨侵染
+            Case 40001 'Ink infection
                 World.RenderMode = RenderMode.Sync
                 Dim tempModel As New InkCA With {.Image = CType(ImageResource.GetResource(ImageResourceId.InkText1), CanvasBitmap)}
                 Me.AddGameVisual(tempModel, New GeometryCAView())
                 tempModel.GameComponents.Behaviors.Add(New TransformScript)
                 tempModel.GameComponents.Effects.Add(New GhostEffect With {.Opacity = 1.0F})
-            Case 40002 '植物摇曳
+            Case 40002 'Swaying plant
                 Dim tempModel As New Plant(New Vector2(Width / 2, Height * 0.8F))
                 'tempModel.GameComponents.Effects.Add(New StreamEffect)
                 Dim tempView As New PlantView() With
@@ -155,7 +155,7 @@ Public Class Scene_Visuals
                     .FlowerResourceId = ImageResourceId.YellowFlower1
                 }
                 Me.AddGameVisual(tempModel, tempView)
-            Case 50000 '自动绘图
+            Case 50000 'Automatic drawing
                 World.RenderMode = RenderMode.Sync
                 Dim image = CType(ImageResource.GetResource(ImageResourceId.Scenery_Anime), CanvasBitmap)
                 Dim tempModel As New StrokePainterModel With {
@@ -164,9 +164,9 @@ Public Class Scene_Visuals
                 }
                 tempModel.GameComponents.Behaviors.Add(New TransformScript)
                 Me.AddGameVisual(tempModel, New AutoDrawView())
-            Case 50001 '自动拼图
+            Case 50001 'Automatic stitching
                 Throw New NotImplementedException()
-            Case 60000 'L系统:树
+            Case 60000 'L-system: tree
                 World.RenderMode = RenderMode.Sync
                 Dim tempModel As New LSystemTree
                 Dim tempView As New LSystemTreeView() With
@@ -180,13 +180,13 @@ Public Class Scene_Visuals
                 Me.GameLayers(0).GameComponents.Effects.Add(New FrostedEffect With {.Amount = 2})
         End Select
 
-        '指针
+        'Pointer
         'Dim tempModel4 As New Pointer
         'Me.AddGameVisual(tempModel4, New PointerView(tempModel4), 1)
         'tempModel4.GameComponents.Effects.Add(New StreamEffect())
 
 
-        '键盘控制摄像机
+        'Keyboard-controlled camera
         'Me.Camera.GameComponents.Behaviors.Add(New KeyControlScript With {.MaxSpeed = 5.0F})
     End Sub
 

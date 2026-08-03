@@ -51,7 +51,7 @@ Public MustInherit Class AbilityBase
     ''' After execution.
     ''' </summary>
     Protected Overridable Sub PerformOver(target As ICharacter)
-        '计数器数量减一
+        'Decrement the counter
         Counter.Change(CounterTypes.Count, -1)
     End Sub
 End Class
