@@ -1,27 +1,27 @@
 ﻿Imports EDGameEngine.Visuals
 ''' <summary>
-''' 状态
+''' State.
 ''' </summary>
 Public Class State
     ''' <summary>
-    ''' 标识
+    ''' Identifier.
     ''' </summary>
     Public Property Id As Integer
     ''' <summary>
-    ''' 父代
+    ''' Parent generation.
     ''' </summary>
     Public Property Parent As State
     ''' <summary>
-    ''' 子代
+    ''' Child generation.
     ''' </summary>
     Public Property Children As List(Of State)
     ''' <summary>
-    ''' 代数
+    ''' Generation number.
     ''' </summary>
     Public Property Generation As Integer
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(id As Integer, parent As State, generation As Integer)
         Me.Id = id

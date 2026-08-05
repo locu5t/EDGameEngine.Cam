@@ -1,6 +1,6 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 跳跃
+''' Jump.
 ''' </summary>
 Public Class Jump
     Inherits AbilityBase

@@ -1,11 +1,11 @@
 ﻿Imports EDGameEngine.Core
 ''' <summary>
-''' 分形
+''' Fractal.
 ''' </summary>
 Public Interface IFractal
     Inherits IGameBody
     ''' <summary>
-    ''' 顶点集合
+    ''' Vertices.
     ''' </summary>
-    Property Vertexs As Concurrent.ConcurrentQueue(Of Vertex）
+    Property Vertexs As Concurrent.ConcurrentQueue(Of Vertex)
 End Interface

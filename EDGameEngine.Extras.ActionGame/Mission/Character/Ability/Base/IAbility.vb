@@ -1,18 +1,18 @@
 ﻿''' <summary>
-''' 能力接口
+''' Ability contract.
 ''' </summary>
 Public Interface IAbility
     Inherits ITypedUpdateable(Of ICharacter)
     ''' <summary>
-    ''' 名称
+    ''' Name.
     ''' </summary>
     Property Name As String
     ''' <summary>
-    ''' 计数器
+    ''' Counter.
     ''' </summary>
     Property Counter As RemainingCounter
     ''' <summary>
-    ''' 释放技能
+    ''' Releases the skill.
     ''' </summary>
     Sub Release(target As ICharacter)
 

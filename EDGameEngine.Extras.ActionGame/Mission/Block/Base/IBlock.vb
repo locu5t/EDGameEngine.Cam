@@ -3,15 +3,15 @@
 Public Interface IBlock
     Inherits ITransform, ICollision, IUpdateable
     ''' <summary>
-    ''' 方向
+    ''' Direction.
     ''' </summary>
     Property Direction As Directions
     ''' <summary>
-    ''' 贴图
+    ''' Texture.
     ''' </summary>
     Property Image As ResourceId
     ''' <summary>
-    ''' 可见性
+    ''' Visibility.
     ''' </summary>
     Property Visible As Boolean
 End Interface

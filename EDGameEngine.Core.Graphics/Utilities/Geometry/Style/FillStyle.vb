@@ -1,18 +1,19 @@
-﻿Imports Windows.UI
+﻿Imports Microsoft.UI
+Imports Windows.UI
 ''' <summary>
-''' 描述填充样式的对象
+''' Describes a fill style.
 ''' </summary>
 Public Class FillStyle
     ''' <summary>
-    ''' 样式是否有效
+    ''' Whether the style is enabled.
     ''' </summary>
     Public Property State As Boolean = True
     ''' <summary>
-    ''' 填充颜色
+    ''' Fill colour.
     ''' </summary>
     Public Property Color As Color = Colors.Black
     ''' <summary>
-    ''' 由指定的参数创建并初始化一个实例
+    ''' Creates and initialises an instance from the given parameters.
     ''' </summary>
     Public Sub New(state As Boolean, Optional color As Color = Nothing)
         Me.State = state

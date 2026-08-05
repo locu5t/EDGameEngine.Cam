@@ -1,21 +1,21 @@
 ﻿''' <summary>
-''' 表示角色数值、物品或技能的可用量计数器
+''' Tracks the remaining uses of a stat, item or skill.
 ''' </summary>
 Public Class RemainingCounter
     ''' <summary>
-    ''' 计数器失效时发生的事件
+    ''' Raised when the counter is exhausted.
     ''' </summary>
     Public Event Expired(sender As Object, e As ExpiredEventArgs)
     ''' <summary>
-    ''' 可用的数量计数,若无效表示数量无限
+    ''' Remaining uses; invalid means unlimited.
     ''' </summary>
     Public Quantity As AvaliableValue(Of Integer)
     ''' <summary>
-    ''' 可用的时间计数,若无效表示时间永久
+    ''' Remaining time; invalid means permanent.
     ''' </summary>
     Public Time As AvaliableValue(Of TimeSpan)
     ''' <summary>
-    ''' 返回当前计数是否有效,有效表示可用
+    ''' Returns whether the counter is still usable.
     ''' </summary>
     Public ReadOnly Property Availiable As Boolean
         Get
@@ -24,7 +24,7 @@ Public Class RemainingCounter
         End Get
     End Property
     ''' <summary>
-    ''' 改变计数
+    ''' Changes the count.
     ''' </summary>
     Public Sub Change(type As CounterTypes, count As Integer)
         If type = CounterTypes.Count Then

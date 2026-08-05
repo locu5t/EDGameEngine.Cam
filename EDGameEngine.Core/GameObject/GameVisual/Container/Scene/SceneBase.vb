@@ -1,6 +1,6 @@
-﻿Imports EDGameEngine.Core
+Imports EDGameEngine.Core
 ''' <summary>
-''' 游戏场景基类
+''' Base class for game scenes.
 ''' </summary>
 Public MustInherit Class SceneBase
     Inherits GameVisualBase
@@ -60,27 +60,27 @@ Public MustInherit Class SceneBase
 
     Public Overrides Async Sub Start()
         Await Task.Run(Async Function()
-                           Progress = New Progress(0, "创建实体")
+                           Progress = New Progress(0, "Creating objects")
                            Await CreateGameObjectsAsync()
-                           Progress.Description = "初始化场景"
+                           Progress.Description = "Initialising scene"
                            State = SceneState.Initialize
                            For Each layer In GameLayers
                                layer.Start()
                            Next
                            Camera.Start()
-                           Progress.Description = "初始化组件"
+                           Progress.Description = "Initialising components"
                            GameComponents.Start()
                        End Function)
         State = SceneState.Loop
     End Sub
     Public Overrides Sub Update()
         If State = SceneState.Loop Then
-            '执行旧的改动
+            'Apply deferred changes
             For Each action In ModifiedActions
                 action.Invoke()
             Next
             ModifiedActions.Clear()
-            '更新图层
+            'Update layers
             For Each layer In GameLayers
                 layer.Update()
             Next
@@ -106,4 +106,55 @@ Public MustInherit Class SceneBase
             modifiedAction.Invoke()
         End If
     End Sub
+
+    ''' <summary>
+    ''' Releases every disposable object the scene owns: bodies, their views, their
+    ''' components, and the layers themselves.
+    ''' </summary>
+    ''' <remarks>
+    ''' The engine previously had no teardown path at all. Objects that hold GPU
+    ''' resources - Win2D render targets in a view, XAudio2 voices in a sound
+    ''' component - stayed alive until the process exited, so switching scenes leaked
+    ''' steadily. <see cref="IGameWorld"/> implementations should call this when a
+    ''' scene is discarded.
+    ''' </remarks>
+    Public Overridable Sub Teardown()
+        State = SceneState.Wait
+        ModifiedActions.Clear()
+
+        For Each layer In GameLayers
+            For Each body In layer.GameBodys
+                DisposeVisual(body)
+            Next
+            layer.GameBodys.Clear()
+            DisposeVisual(layer)
+        Next
+
+        GameLayers.Clear()
+
+        DisposeVisual(Camera)
+        TryCast(Presenter, IDisposable)?.Dispose()
+    End Sub
+
+    ''' <summary>
+    ''' Disposes a visual, its attached view and its components, ignoring any that
+    ''' are not disposable.
+    ''' </summary>
+    Private Shared Sub DisposeVisual(visual As IGameVisual)
+        If visual Is Nothing Then
+            Return
+        End If
+
+        TryCast(visual.Presenter, IDisposable)?.Dispose()
+
+        Dim components = visual.GameComponents
+        If components IsNot Nothing Then
+            For Each component In components.All()
+                TryCast(component, IDisposable)?.Dispose()
+            Next
+        End If
+
+        TryCast(visual, IDisposable)?.Dispose()
+    End Sub
+
 End Class

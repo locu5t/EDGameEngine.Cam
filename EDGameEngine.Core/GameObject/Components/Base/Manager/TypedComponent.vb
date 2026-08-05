@@ -1,16 +1,16 @@
 ﻿''' <summary>
-''' 提供对某种游戏组件的统一管理
+''' Manages components of a single type.
 ''' </summary>
 Public Class TypedComponent(Of T As IGameComponent)
     Implements IGameComponent
     Public Property ComponentType As ComponentType Implements IGameComponent.ComponentType
     Public Property Target As IGameVisual Implements IGameComponent.Target
     ''' <summary>
-    ''' 组件集合
+    ''' Components.
     ''' </summary>
     Public Property Items As New List(Of T)
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New()
         Me.Items = New List(Of T)

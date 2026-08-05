@@ -1,13 +1,13 @@
 ﻿Imports EDGameEngine.Core
 Imports EDGameEngine.Visuals
 ''' <summary>
-''' L系统树模型
+''' L-system tree model.
 ''' </summary>
 Partial Public Class LSystemTree
     Inherits GameBody
     Implements IStateMachine
     ''' <summary>
-    ''' 状态集
+    ''' State set.
     ''' </summary>
     Public Property States As List(Of State) Implements IStateMachine.States
         Get

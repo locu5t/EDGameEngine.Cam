@@ -1,43 +1,43 @@
 ﻿''' <summary>
-''' 表示游戏场景
+''' A game scene.
 ''' </summary>
 Public Interface IScene
     Inherits IGameVisual
     ''' <summary>
-    ''' 场景宽度
+    ''' Scene width.
     ''' </summary>
     ReadOnly Property Width As Single
     ''' <summary>
-    ''' 场景高度
+    ''' Scene height.
     ''' </summary>
     ReadOnly Property Height As Single
     ''' <summary>
-    ''' 所属世界
+    ''' The world this scene belongs to.
     ''' </summary>
     Property World As IGameWorld
     ''' <summary>
-    ''' 摄像机
+    ''' Camera.
     ''' </summary>
     Property Camera As ICamera
     ''' <summary>
-    ''' 用户输入
+    ''' User input.
     ''' </summary>
     Property Inputs As Inputs
     ''' <summary>
-    ''' 游戏图层
+    ''' Game layers.
     ''' </summary>
     Property GameLayers As List(Of ILayer)
     ''' <summary>
-    ''' 场景状态
+    ''' Scene state.
     ''' </summary>
     ''' <returns></returns>
     Property State As SceneState
     ''' <summary>
-    ''' 加载进度
+    ''' Load progress.
     ''' </summary>
     Property Progress As Progress
     ''' <summary>
-    ''' 添加场景物体
+    ''' Adds an object to the scene.
     ''' </summary>
     Sub AddGameVisual(model As IGameBody, view As IGameView, Optional layerIndex As Integer = 0)
 End Interface

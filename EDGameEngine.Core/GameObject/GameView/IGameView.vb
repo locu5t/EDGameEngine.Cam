@@ -1,18 +1,18 @@
 ﻿''' <summary>
-''' 表示一个游戏数据模型对应的视图
+''' The view for a game model.
 ''' </summary>
 Public Interface IGameView
     Inherits IGameObject
     ''' <summary>
-    ''' 是否允许位图缓存
+    ''' Whether bitmap caching is allowed.
     ''' </summary>
     Property CacheAllowed As Boolean
     ''' <summary>
-    ''' 附加至的可视化对象
+    ''' The visual this view is attached to.
     ''' </summary>
     Property GameVisual As IGameVisual
     ''' <summary>
-    ''' 附加至指定的<see cref=" IGameVisual"/>对象
+    ''' Attaches this view to the given <see cref="IGameVisual"/>.
     ''' </summary>
     Sub AttachToGameVisual(target As IGameVisual)
 End Interface

@@ -1,7 +1,8 @@
 ﻿Imports Microsoft.Graphics.Canvas
+Imports Microsoft.UI
 Imports Windows.UI
 ''' <summary>
-''' 位图缓存辅助类
+''' Helpers for caching bitmaps.
 ''' </summary>
 Public Class BitmapCacheHelper
     Public Shared Function CacheImage(creator As ICanvasResourceCreator, Source As ICanvasImage, Optional dpi As Integer = 96) As CanvasBitmap

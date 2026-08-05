@@ -1,31 +1,31 @@
 ﻿Imports EDGameEngine.Core
 ''' <summary>
-''' 游戏世界接口
+''' Game world contract.
 ''' </summary>
 Public Interface IGameWorld
     Inherits IGameObject
     ''' <summary>
-    ''' 宽度
+    ''' Width.
     ''' </summary>
     Property Width As Integer
     ''' <summary>
-    ''' 高度
+    ''' Height.
     ''' </summary>
     Property Height As Integer
     ''' <summary>
-    ''' 渲染模式
+    ''' Render mode.
     ''' </summary>
     Property RenderMode As RenderMode
     ''' <summary>
-    ''' 当前活动的场景
+    ''' The currently active scene.
     ''' </summary>
     Property ActiveScene As IScene
     ''' <summary>
-    ''' 场景集合
+    ''' Scenes.
     ''' </summary>
     Property Scenes As Dictionary(Of String, IScene)
     ''' <summary>
-    ''' 切换场景
+    ''' Switches to another scene.
     ''' </summary>
     Sub SwitchScene(sceneName As String, Optional restart As Boolean = False)
 End Interface

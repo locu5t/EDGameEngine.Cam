@@ -1,21 +1,21 @@
 ﻿''' <summary>
-''' 描述场景当前状态
+''' Describes the current state of a scene.
 ''' </summary>
 Public Enum SceneState
     ''' <summary>
-    ''' 等待初始化
+    ''' Waiting to initialise.
     ''' </summary>
     Wait
     ''' <summary>
-    ''' 正在初始化
+    ''' Initialising.
     ''' </summary>
     Initialize
     ''' <summary>
-    ''' 暂停中
+    ''' Paused.
     ''' </summary>
     Pause
     ''' <summary>
-    ''' 运行中
+    ''' Running.
     ''' </summary>
     [Loop]
 End Enum

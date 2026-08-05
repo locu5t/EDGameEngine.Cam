@@ -1,6 +1,6 @@
-﻿Imports EDGameEngine.Core
+Imports EDGameEngine.Core
 ''' <summary>
-''' 可视化游戏对象的基类
+''' Base class for visual game objects.
 ''' </summary>
 Public MustInherit Class GameVisualBase
     Implements IGameVisual
@@ -13,11 +13,17 @@ Public MustInherit Class GameVisualBase
     Public Overridable Property Rect As Rect Implements IGameVisual.Rect
 
     Public Sub AttachGameView(view As IGameView) Implements IGameVisual.AttachGameView
-        '解除原来的视图
+        'Detach the previous view
         If Me.Presenter IsNot Nothing Then
             Me.Presenter.GameVisual = Nothing
+
+            ' Release the outgoing view's resources. Views such as AutoDrawView own
+            ' GPU render targets; without this, replacing a view leaked them for the
+            ' lifetime of the process. Detaching is the only point at which the
+            ' engine can know a view is finished with.
+            TryCast(Me.Presenter, IDisposable)?.Dispose()
         End If
-        '附加新的视图
+        'Attach the new view
         Me.Presenter = view
         If view IsNot Nothing Then
             view.GameVisual = Me

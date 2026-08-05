@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' 表示指定参数类型的可更新状态的元素
+''' A strongly-typed updatable element.
 ''' </summary>
 Public Interface ITypedUpdateable(Of T)
     ''' <summary>
-    ''' 开始
+    ''' Starts.
     ''' </summary>
     Sub Start(target As T)
     ''' <summary>
-    ''' 更新
+    ''' Updates.
     ''' </summary>
     Sub Update(target As T)
 End Interface

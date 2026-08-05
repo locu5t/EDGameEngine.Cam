@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 在地图块中的方向枚举
+''' Directions within a map block.
 ''' </summary>
 Public Enum Directions
     Up

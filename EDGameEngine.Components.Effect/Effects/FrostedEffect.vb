@@ -4,16 +4,16 @@ Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 磨砂玻璃效果器
+''' Frosted-glass effect.
 ''' </summary>
 Public Class FrostedEffect
     Inherits CanvasEffectBase
     ''' <summary>
-    ''' 磨砂半径
+    ''' Frosting radius.
     ''' </summary>
     Public Property Amount As Single = 10
     ''' <summary>
-    ''' 磨砂质量
+    ''' Frosting quality.
     ''' </summary>
     Public Property Quality As EffectQuality
     Public Overrides Function Effect(source As IGraphicsEffectSource, creator As ICanvasResourceCreator) As IGraphicsEffectSource
@@ -21,7 +21,7 @@ Public Class FrostedEffect
         Dim bmp As CanvasBitmap = BitmapCacheHelper.CacheImageClip(creator, CType(source, ICanvasImage), Target.Scene.Rect)
         Dim raws() As Color = bmp.GetPixelColors()
         Dim nows(raws.Count - 1) As Color
-        '打散像素
+        'Scatter the pixels
         If Quality = EffectQuality.Low Then
             For i = 0 To raws.Count - 1
                 Dim temp As Integer = i + GameBody.Rnd.Next(0, CInt(Amount))

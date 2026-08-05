@@ -1,23 +1,23 @@
 ﻿Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 表示一个由Win2D渲染的视图
+''' A view rendered by Win2D.
 ''' </summary>
 Public Interface ICanvasView
     Inherits IGameView
     ''' <summary>
-    ''' 位图缓存
+    ''' Bitmap cache.
     ''' </summary>
     Property Cache As CanvasBitmap
     ''' <summary>
-    ''' 绘图命令
+    ''' Drawing command list.
     ''' </summary>
     Property CommandList As CanvasCommandList
     ''' <summary>
-    ''' 预绘制
+    ''' Pre-draw pass.
     ''' </summary>
     Sub BeginDraw(session As CanvasDrawingSession)
     ''' <summary>
-    ''' 绘制
+    ''' Draws.
     ''' </summary>
     Sub OnDraw(session As CanvasDrawingSession)
 End Interface

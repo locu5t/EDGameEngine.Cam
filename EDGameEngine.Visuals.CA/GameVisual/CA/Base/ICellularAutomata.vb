@@ -1,11 +1,11 @@
 ﻿Imports EDGameEngine.Core
 ''' <summary>
-''' 元胞自动机
+''' Cellular automaton.
 ''' </summary>
 Public Interface ICellularAutomata
     Inherits IGameBody
     ''' <summary>
-    ''' 细胞集合
+    ''' Cells.
     ''' </summary>
     Property Cells As ICell(,)
 End Interface

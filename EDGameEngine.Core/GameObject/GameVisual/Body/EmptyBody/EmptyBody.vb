@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 空的可视化游戏对象
+''' An empty visual game object.
 ''' </summary>
 Public Class EmptyBody
     Inherits GameBody

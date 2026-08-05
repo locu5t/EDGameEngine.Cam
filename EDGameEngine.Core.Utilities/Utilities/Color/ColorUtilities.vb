@@ -1,18 +1,18 @@
 ﻿Imports System.Numerics
 Imports Windows.UI
 ''' <summary>
-''' 颜色辅助类
+''' Colour helpers.
 ''' </summary>
 Public Class ColorUtilities
     Public Shared Rnd As New Random
     ''' <summary>
-    ''' 由RGB单精度浮点数分量创建<see cref="Color"/>实例
+    ''' Creates a <see cref="Color"/> from single-precision RGB components.
     ''' </summary>
     Public Shared Function CreateFromScRGB(r As Single, g As Single, b As Single) As Color
         Return Color.FromArgb(255, CByte(255 * r), CByte(255 * g), CByte(255 * b))
     End Function
     ''' <summary>
-    ''' 返回颜色集合的平均颜色
+    ''' Returns the average of a set of colours.
     ''' </summary>
     Public Shared Function GetAverageColor(colors As IEnumerable(Of Color)) As Color
         Dim result As Color
@@ -24,7 +24,7 @@ Public Class ColorUtilities
         Return result
     End Function
     ''' <summary>
-    ''' 返回两个颜色的平均颜色
+    ''' Returns the average of two colours.
     ''' </summary>
     Public Shared Function GetAverageColor(color1 As Color, color2 As Color) As Color
         Dim result As Color
@@ -36,7 +36,7 @@ Public Class ColorUtilities
         Return result
     End Function
     ''' <summary>
-    ''' 返回两个颜色的相似度
+    ''' Returns how similar two colours are.
     ''' </summary>
     Public Shared Function GetColorSimilarity(color1 As Color, color2 As Color) As Single
         Dim result As Single = 0
@@ -46,7 +46,7 @@ Public Class ColorUtilities
         Return result
     End Function
     ''' <summary> 
-    ''' 返回指定颜色的灰度值
+    ''' Returns the greyscale value of a colour.
     ''' </summary> 
     Public Shared Function GetGrayOfColor(color As Color) As Integer
         Dim mid, r, g, b As Integer
@@ -57,16 +57,16 @@ Public Class ColorUtilities
         Return mid
     End Function
     ''' <summary>
-    ''' 返回一个随机的颜色
+    ''' Returns a random colour.
     ''' </summary>
     Public Shared Function GetRandomColor() As Color
-        Return Color.FromArgb(CByte(Rnd.Next(1, 256)), CByte(Rnd.Next(0, 256))， CByte(Rnd.Next(0, 256))， CByte(Rnd.Next(0, 256)))
+        Return Color.FromArgb(CByte(Rnd.Next(1, 256)), CByte(Rnd.Next(0, 256)), CByte(Rnd.Next(0, 256)), CByte(Rnd.Next(0, 256)))
     End Function
     ''' <summary>
-    ''' 返回一个随机的不透明颜色
+    ''' Returns a random opaque colour.
     ''' </summary>
     Public Shared Function GetRandomRGB() As Color
-        Return Color.FromArgb(255, CByte(Rnd.Next(0, 256))， CByte(Rnd.Next(0, 256))， CByte(Rnd.Next(0, 256)))
+        Return Color.FromArgb(255, CByte(Rnd.Next(0, 256)), CByte(Rnd.Next(0, 256)), CByte(Rnd.Next(0, 256)))
     End Function
 End Class
 

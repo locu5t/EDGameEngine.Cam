@@ -3,31 +3,31 @@ Imports Windows.UI
 Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Utilities
 ''' <summary>
-''' 簇
+''' Cluster.
 ''' </summary>
 Public Class Cluster
     ''' <summary>
-    ''' 父簇
+    ''' Parent cluster.
     ''' </summary>
     Public Property Parent As Cluster
     ''' <summary>
-    ''' 子簇
+    ''' Child clusters.
     ''' </summary>
     Public Property Children As New List(Of Cluster)
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Public Property Position As Vector2
     ''' <summary>
-    ''' 颜色
+    ''' Colour.
     ''' </summary>
     Public Property Color As Color
     ''' <summary>
-    ''' 梯度方向
+    ''' Gradient direction.
     ''' </summary>
     Public Property Direction As Vector2
     ''' <summary>
-    ''' 叶子子簇
+    ''' Leaf clusters.
     ''' </summary>
     Public ReadOnly Property Leaves As List(Of Cluster)
         Get
@@ -40,7 +40,7 @@ Public Class Cluster
     End Property
 
     ''' <summary>
-    ''' 合并簇
+    ''' Merges clusters.
     ''' </summary>
     Public Shared Function Combine(cluster1 As Cluster, cluster2 As Cluster) As Cluster
         Dim result As Cluster
@@ -58,7 +58,7 @@ Public Class Cluster
         Return result
     End Function
     ''' <summary>
-    ''' 添加子簇
+    ''' Adds a child cluster.
     ''' </summary>
     Public Sub AddChild(child As Cluster, Optional repeat As Boolean = False)
         If repeat OrElse Not Children.Contains(child) Then
@@ -67,7 +67,7 @@ Public Class Cluster
         End If
     End Sub
     ''' <summary>
-    ''' 返回指定集合中与当前簇最相似的簇集
+    ''' Returns the clusters most similar to this one.
     ''' </summary>
     Public Function GetMostSimilarCluster(clusters As List(Of Cluster)) As Queue(Of Cluster)
         Dim result As New Queue(Of Cluster)
@@ -89,7 +89,7 @@ Public Class Cluster
         Return result
     End Function
     ''' <summary>
-    ''' 返回子簇的平均位置
+    ''' Returns the average position of the child clusters.
     ''' </summary>
     Public Function GetAveragePosition() As Vector2
         If Children.Count = 0 Then
@@ -99,7 +99,7 @@ Public Class Cluster
         End If
     End Function
     ''' <summary>
-    ''' 返回子簇的平均颜色
+    ''' Returns the average colour of the child clusters.
     ''' </summary>
     Public Function GetAverageColor() As Color
         If Children.Count = 0 Then
@@ -109,7 +109,7 @@ Public Class Cluster
         End If
     End Function
     ''' <summary>
-    ''' 返回子簇的平均梯度方向
+    ''' Returns the average gradient direction of the child clusters.
     ''' </summary>
     Public Function GetAverageDirection() As Vector2
         If Children.Count = 0 Then

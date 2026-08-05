@@ -6,24 +6,24 @@ Imports System.Numerics
 Imports Windows.UI
 Imports EDGameEngine.Core.Utilities
 ''' <summary>
-''' L系统树模型的视图
+''' View for the L-system tree model.
 ''' </summary>
 Public Class LSystemTreeView
     Inherits TypedCanvasView(Of IStateMachine)
     ''' <summary>
-    ''' 树干资源Id
+    ''' Trunk resource id.
     ''' </summary>
     Public Property BranchResourceId As Integer
     ''' <summary>
-    ''' 树叶资源Id
+    ''' Leaf resource id.
     ''' </summary>
     Public Property LeafResourceId As Integer
     ''' <summary>
-    ''' 花朵资源Id
+    ''' Flower resource id.
     ''' </summary>
     Public Property FlowerResourceId As Integer
     ''' <summary>
-    ''' 贴图缩放比例
+    ''' Texture scale factor.
     ''' </summary>
     Public Property ImageScale As Single = 1.0F
 
@@ -93,7 +93,7 @@ Public Class LSystemTreeView
         Dim branchHeight As Single = offset.Length * Ratio
         Dim alpha As Single = CSng(RandomHelper.NextNorm(60, 90) / 100)
 
-        session.Transform = Matrix3x2.CreateRotation(CSng(Math.Atan2(offset.Y, offset.X) - Math.PI / 2）, center)
+        session.Transform = Matrix3x2.CreateRotation(CSng(Math.Atan2(offset.Y, offset.X) - Math.PI / 2), center)
         session.DrawImage(Image, New Rect(center.X, center.Y, branchWidth, branchHeight), SrcRect, alpha)
         session.Transform = Matrix3x2.CreateRotation(0)
     End Sub

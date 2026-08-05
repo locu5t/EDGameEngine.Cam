@@ -1,11 +1,11 @@
 ﻿Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 贴图物体
+''' Sprite.
 ''' </summary>
 Public Interface ISprite
     Inherits IGameBody
     ''' <summary>
-    ''' 贴图
+    ''' Texture.
     ''' </summary>
     Property Image As CanvasBitmap
 End Interface

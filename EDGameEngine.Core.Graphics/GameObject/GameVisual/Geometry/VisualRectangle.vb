@@ -1,11 +1,11 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 基础几何图元,矩形
+''' Rectangle primitive.
 ''' </summary>
 Public Class VisualRectangle
     Inherits GeometryBase
     ''' <summary>
-    ''' 矩形
+    ''' Rectangle.
     ''' </summary>
     Public Property Rectangle As Rect
 

@@ -3,7 +3,7 @@ Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Utilities
 Imports Windows.UI
 ''' <summary>
-''' 可分裂的光点粒子
+''' A splittable light-spot particle.
 ''' </summary>
 Public Class SpotParticle
     Inherits DynamicParticle
@@ -11,7 +11,7 @@ Public Class SpotParticle
     Public Property AngleOffset As Single = 0.0F
 
     Public Property SizeMinimum As Single = 1.0F
-    Public Property SizeRadius As Single = 0.995
+    Public Property SizeRadius As Single = 0.995F
 
     Public Property RotateRadius As Single = 0.01F
     Public Property RotateRadiusRandom As Single = 0.001F
@@ -50,7 +50,7 @@ Public Class SpotParticle
         End If
     End Sub
     ''' <summary>
-    ''' 分裂
+    ''' Splits.
     ''' </summary>
     Public Sub Divide(particles As List(Of SpotParticle), Optional count As Integer = 2)
         If count < 2 Then count = 2

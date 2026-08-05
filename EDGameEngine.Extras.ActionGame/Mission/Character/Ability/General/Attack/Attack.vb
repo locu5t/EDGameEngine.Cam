@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 普通攻击
+''' Basic attack.
 ''' </summary>
 Public Class Attack
     Inherits AbilityBase

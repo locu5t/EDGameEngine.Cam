@@ -1,0 +1,22 @@
+<Page
+    x:Class="ExampleGallery.StartPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ExampleGallery"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                MaxWidth="560"
+                Spacing="12">
+        <TextBlock Text="EDGameEngine"
+                   Style="{ThemeResource TitleTextBlockStyle}"
+                   HorizontalAlignment="Center" />
+        <TextBlock Style="{ThemeResource BodyTextBlockStyle}"
+                   TextWrapping="Wrap"
+                   TextAlignment="Center"
+                   Text="A 2D game engine for Windows, rendering with Win2D. Choose Visuals or Components to browse the samples; each one opens in its own window." />
+    </StackPanel>
+</Page>

@@ -2,28 +2,28 @@
 Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 碎片，用于表示和预处理碎片
+''' A fragment, used to represent and pre-process image pieces.
 ''' </summary>
 Public Class Fragment
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Public Property Location As Vector2
     ''' <summary>
-    ''' 边沿
+    ''' Edge.
     ''' </summary>
     Public Property Border As FragmentBorder
     ''' <summary>
-    ''' 图像
+    ''' Image.
     ''' </summary>
     Public Property Image As CanvasBitmap
     ''' <summary>
-    ''' 阈值信息
+    ''' Threshold data.
     ''' </summary>
     ''' <returns></returns>
     Public Property ThresholdArray As Integer(,)
     ''' <summary>
-    ''' 宽度
+    ''' Width.
     ''' </summary>
     Public ReadOnly Property Width As Integer
         Get
@@ -31,7 +31,7 @@ Public Class Fragment
         End Get
     End Property
     ''' <summary>
-    ''' 高度
+    ''' Height.
     ''' </summary>
     Public ReadOnly Property Height As Integer
         Get

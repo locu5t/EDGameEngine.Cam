@@ -1,25 +1,25 @@
 ﻿''' <summary>
-''' 容器地图，用于记录容器中碎片的空间位置
+''' Container map recording where each fragment sits.
 ''' </summary>
 Public Class FragmentContainerMap
     ''' <summary>
-    ''' 宽度
+    ''' Width.
     ''' </summary>
     Public Property Width As Integer
     ''' <summary>
-    ''' 高度
+    ''' Height.
     ''' </summary>
     Public Property Height As Integer
     ''' <summary>
-    ''' 单元格集合
+    ''' Cells.
     ''' </summary>
     Public Property Cells As List(Of MapCell)
     ''' <summary>
-    ''' 地图信息
+    ''' Map metadata.
     ''' </summary>
     Public ReadOnly Property MapData As Boolean(,)
     ''' <summary>
-    ''' 获取或设置指定位置的值
+    ''' Gets or sets the value at the given position.
     ''' </summary>
     Public Property Value(x As Integer, y As Integer) As Boolean
         Get
@@ -30,7 +30,7 @@ Public Class FragmentContainerMap
         End Set
     End Property
     ''' <summary>
-    ''' 由指定的长度和高度创建并初始化一个碎片容器地图对象
+    ''' Creates a fragment container map with the given width and height.
     ''' </summary>
     Public Sub New(w As Integer, h As Integer)
         Width = w
@@ -39,7 +39,7 @@ Public Class FragmentContainerMap
         ReDim MapData(w - 1, h - 1)
     End Sub
     ''' <summary>
-    ''' 计算地图单元
+    ''' Computes the map cell.
     ''' </summary>
     Public Sub CalcCell(ByRef fragments As List(Of Fragment))
         Dim xArray As Integer() = {-1, 1, 0, 0}

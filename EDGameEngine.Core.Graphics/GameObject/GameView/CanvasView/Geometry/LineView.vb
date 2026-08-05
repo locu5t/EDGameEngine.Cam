@@ -1,6 +1,6 @@
 ﻿Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 可视化直线的视图
+''' View for a line.
 ''' </summary>
 Public Class LineView
     Inherits TypedCanvasView(Of VisualLine)

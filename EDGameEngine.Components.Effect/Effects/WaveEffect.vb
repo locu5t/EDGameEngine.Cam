@@ -4,12 +4,12 @@ Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 波纹效果器
+''' Wave effect.
 ''' </summary>
 Public Class WaveEffect
     Inherits CanvasEffectBase
     ''' <summary>
-    ''' 波纹半径
+    ''' Wave radius.
     ''' </summary>
     Public Property Amount As Single = 10
 

@@ -1,0 +1,58 @@
+<Project>
+
+  <!--
+    Central Package Management.
+
+    Every package version for the whole solution is declared exactly once here, and
+    individual projects reference packages without a Version attribute. This removes
+    the drift risk of the original layout, where each .vbproj pinned its own copy of
+    Microsoft.NETCore.UniversalWindowsPlatform 6.1.4.
+  -->
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup Label="Windows App SDK / WinUI 3">
+    <!--
+      Replaces Microsoft.NETCore.UniversalWindowsPlatform 6.1.4.
+      UWP is maintenance-only; WinUI 3 is the supported desktop UI stack.
+    -->
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.3.1" />
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4948" />
+  </ItemGroup>
+
+  <ItemGroup Label="Graphics">
+    <!--
+      Replaces Win2D.uwp 1.22.0, which only ships UAP binaries.
+      Microsoft.Graphics.Win2D is the WinUI 3 successor and keeps the same
+      Microsoft.Graphics.Canvas namespace, so engine draw code ports unchanged.
+    -->
+    <PackageVersion Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Audio">
+    <!--
+      Replaces SharpDX.XAudio2 4.0.1. SharpDX was archived in 2019 and receives no
+      security or servicing updates. Vortice.Windows is the actively maintained
+      successor.
+
+      Only Vortice.XAudio2 is referenced. The Vortice.Multimedia *namespace*
+      (WaveFormat, WaveFormatEncoding) ships inside Vortice.DirectX, which arrives
+      transitively as a dependency of Vortice.XAudio2. There is a standalone
+      Vortice.Multimedia package on nuget.org but it is an abandoned relic that
+      stopped at 1.8.54 and must not be referenced.
+    -->
+    <PackageVersion Include="Vortice.XAudio2" Version="3.8.3" />
+  </ItemGroup>
+
+  <!--
+    Not declared here, deliberately: the UWP app heads used
+    Microsoft.Toolkit.Uwp.UI.Controls 2.0.0 purely for HamburgerMenu. That control
+    was removed from the toolkit in v8 (renamed CommunityToolkit.*), and its
+    replacement, NavigationView, ships in the Windows App SDK itself. The samples
+    therefore need no UI toolkit package at all.
+  -->
+
+</Project>

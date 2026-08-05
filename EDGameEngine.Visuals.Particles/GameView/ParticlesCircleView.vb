@@ -1,7 +1,7 @@
 ﻿Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 粒子系统视图
+''' View for a particle system.
 ''' </summary>
 Public Class ParticlesCircleView
     Inherits TypedCanvasView(Of IParticles)

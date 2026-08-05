@@ -1,24 +1,24 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 游戏角色接口
+''' Game character contract.
 ''' </summary>
 Public Interface ICharacter
     Inherits ITransform, ICollision, IUpdateable
     ''' <summary>
-    ''' 名称
+    ''' Name.
     ''' </summary>
     ''' <returns></returns>
     Property Name As String
     ''' <summary>
-    ''' 人物贴图
+    ''' Character texture.
     ''' </summary>
     Property Image As ResourceId
     ''' <summary>
-    ''' 生命值
+    ''' Hit points.
     ''' </summary>
     Property HP As RemainingCounter
     ''' <summary>
-    ''' 能力管理器
+    ''' Ability manager.
     ''' </summary>
     Property AbilityManager As AbilityManager
 End Interface

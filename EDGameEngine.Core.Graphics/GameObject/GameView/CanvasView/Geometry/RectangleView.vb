@@ -1,6 +1,6 @@
 ﻿Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 可视化矩形的视图
+''' View for a rectangle.
 ''' </summary>
 Public Class RectangleView
     Inherits TypedCanvasView(Of VisualRectangle)

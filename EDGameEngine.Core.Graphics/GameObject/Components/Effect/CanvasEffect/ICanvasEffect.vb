@@ -1,7 +1,7 @@
 ﻿Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 ''' <summary>
-''' 由Win2D渲染的效果器
+''' An effect rendered by Win2D.
 ''' </summary>
 Public Interface ICanvasEffect
     Inherits IEffect

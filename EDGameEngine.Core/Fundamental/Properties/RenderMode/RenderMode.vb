@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' 渲染模式
+''' Render mode.
 ''' </summary>
 Public Enum RenderMode
     ''' <summary>
-    ''' 与世界更新异步
+    ''' Updated asynchronously from the world tick.
     ''' </summary>
     Async = 0
     ''' <summary>
-    ''' 与世界更新同步
+    ''' Updated synchronously with the world tick.
     ''' </summary>
     Sync = 1
 End Enum

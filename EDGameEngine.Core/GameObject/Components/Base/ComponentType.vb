@@ -1,33 +1,33 @@
 ﻿''' <summary>
-''' 组件类型标记的枚举
+''' Component type discriminators.
 ''' </summary>
 Public Enum ComponentType
     ''' <summary>
-    ''' 动画
+    ''' Animation.
     ''' </summary>
     Animation = 0
     ''' <summary>
-    ''' 音频
+    ''' Audio.
     ''' </summary>
     Audio = 1
     ''' <summary>
-    ''' 效果
+    ''' Effect.
     ''' </summary>
     Effect = 2
     ''' <summary>
-    ''' 输入
+    ''' Input.
     ''' </summary>
     Input = 3
     ''' <summary>
-    ''' 属性
+    ''' Property.
     ''' </summary>
     Properties = 4
     ''' <summary>
-    ''' 行为
+    ''' Behaviour.
     ''' </summary>
     Behavior = 5
     ''' <summary>
-    ''' 其他
+    ''' Other.
     ''' </summary>
     Other = 6
 End Enum

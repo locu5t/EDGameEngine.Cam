@@ -1,6 +1,6 @@
 ﻿Public Class LineHelper
     ''' <summary>
-    ''' 计算长度
+    ''' Computes the length.
     ''' </summary>
     Public Shared Sub Resize(line As ILine, split As Integer)
         Dim temp As New List(Of VertexWithLayer)

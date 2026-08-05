@@ -1,7 +1,7 @@
 ﻿Imports EDGameEngine.Core
 Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 贴图
+''' Texture.
 ''' </summary>
 Public Class Sprite
     Inherits GameBody

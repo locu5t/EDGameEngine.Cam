@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' 可设置数据有效性的数据类型
+''' A value that can be marked valid or invalid.
 ''' </summary>
 Public Structure AvaliableValue(Of T)
     ''' <summary>
-    ''' 值
+    ''' Value.
     ''' </summary>
     Public Property Value As T
     ''' <summary>
-    ''' 有效性
+    ''' Whether the value is valid.
     ''' </summary>
     Public Property Enabled As Boolean
 End Structure

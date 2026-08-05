@@ -1,9 +1,9 @@
 ﻿''' <summary>
-''' 包含图像资源的对象接口
+''' Implemented by objects that own image resources.
 ''' </summary>
 Public Interface IObjectWithImageResource
     ''' <summary>
-    ''' 图像资源
+    ''' Image resources.
     ''' </summary>
     Property ImageResource As ImageResource
 End Interface

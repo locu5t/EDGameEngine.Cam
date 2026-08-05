@@ -1,10 +1,10 @@
 ﻿Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 包含Win2D图形资源创建器的对象接口
+''' Implemented by objects that expose a Win2D resource creator.
 ''' </summary>
 Public Interface IObjectWithResourceCreator
     ''' <summary>
-    ''' Win2D图形资源创建器
+    ''' Win2D graphics resource creator.
     ''' </summary>
     Property ResourceCreator As ICanvasResourceCreator
 End Interface

@@ -1,11 +1,11 @@
 ﻿Imports EDGameEngine.Core
 ''' <summary>
-''' 状态机模型接口
+''' State machine model contract.
 ''' </summary>
 Public Interface IStateMachine
     Inherits IGameBody
     ''' <summary>
-    ''' 状态集
+    ''' State set.
     ''' </summary>
     Property States As List(Of State)
 End Interface

@@ -1,14 +1,14 @@
 ﻿''' <summary>
-''' 表示一个可附加在游戏对象上的组件
+''' A component that can be attached to a game object.
 ''' </summary>
 Public Interface IGameComponent
     Inherits IGameObject
     ''' <summary>
-    ''' 目标模型
+    ''' Target model.
     ''' </summary>
     Property Target As IGameVisual
     ''' <summary>
-    ''' 类型标记
+    ''' Type discriminator.
     ''' </summary>
     Property ComponentType As ComponentType
 End Interface

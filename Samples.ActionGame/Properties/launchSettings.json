@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "Samples.ActionGame (Packaged)": {
+      "commandName": "MsixPackage",
+      "nativeDebugging": false
+    },
+    "Samples.ActionGame (Unpackaged)": {
+      "commandName": "Project",
+      "nativeDebugging": false,
+      "commandLineArgs": ""
+    }
+  }
+}

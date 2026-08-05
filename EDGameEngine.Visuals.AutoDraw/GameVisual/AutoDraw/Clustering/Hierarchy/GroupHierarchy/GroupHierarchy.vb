@@ -1,16 +1,16 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 由组表示的层
+''' A level backed by groups.
 ''' </summary>
 Public Class GroupHierarchy
     Inherits HierarchyBase
     ''' <summary>
-    ''' 最大邻居数量
+    ''' Maximum neighbour count.
     ''' </summary>
     Public Property MaxNeighboursCount As Integer = 8
 
     ''' <summary>
-    ''' 由指定的<see cref="PixelData"/>对象创建一个实例
+    ''' Creates an instance from the given <see cref="PixelData"/>.
     ''' </summary>
     Public Shared Function CreateFromPixels(pixels As PixelData) As GroupHierarchy
         Dim result As New GroupHierarchy()
@@ -22,7 +22,7 @@ Public Class GroupHierarchy
                     .Color = pixels.Colors(pixels.Width * j + i)
                 }
                 result.Clusters.Add(cluster)
-                'result.AddCluster(cluster)'该方法存在性能问题
+                'result.AddCluster(cluster)'this method has performance problems
             Next
         Next
         Return result
@@ -41,7 +41,7 @@ Public Class GroupHierarchy
     End Function
 
     ''' <summary>
-    ''' 返回当前层中与指定簇相邻的簇集
+    ''' Returns the clusters adjacent to the given one.
     ''' </summary>
     Private Function GetNeighbours(cluster As Cluster) As List(Of Cluster)
         Dim result As New List(Of Cluster)

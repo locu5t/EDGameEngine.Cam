@@ -6,7 +6,7 @@ Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 表示光照效果器
+''' Lighting effect.
 ''' </summary>
 Public Class LightEffect
     Inherits CanvasEffectBase
@@ -26,11 +26,11 @@ Public Class LightEffect
         ScanRadius = CSng(Math.Sqrt(w * w + h * h))
         LightLoc.X = CSng(Math.Cos(Environment.TickCount / 5000) * w / 3 + w / 2)
         LightLoc.Y = CSng(Math.Sin(Environment.TickCount / 5000) * h / 3 + h / 2)
-        '添加阴影区
+        'Add the shadow region
         For i = 0 To raws.Count - 1
             nows(i) = If(raws(i).A = 0, ShadowColor, raws(i))
         Next
-        '添加光照区
+        'Add the lit region
         For rotate As Single = 0 To (Math.PI * 2) Step 1 / ScanRadius
             Dim IsBlack As Boolean = False
             For length As Single = 0 To ScanRadius Step 1

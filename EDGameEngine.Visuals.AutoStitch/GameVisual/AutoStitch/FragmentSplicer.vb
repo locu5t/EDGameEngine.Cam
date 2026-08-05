@@ -1,10 +1,10 @@
 ﻿''' <summary>
-''' 碎片拼接器
+''' Fragment stitcher.
 ''' </summary>
 Public Class FragmentSplicer
 
     ''' <summary>
-    ''' 拼接当前容器内所有碎片
+    ''' Stitches every fragment in the container.
     ''' </summary>
     Public Sub MosaickImage2D(Fragments As List(Of Fragment))
         Dim IndexList As New List(Of Integer)
@@ -12,7 +12,7 @@ Public Class FragmentSplicer
         Dim fragmentUnfinished As New FragmentContainer(209, 209)
         Dim fragmentUnfinishedTemp As New FragmentContainer(209, 209)
 
-        '预置第一个碎片
+        'Seed the first fragment
         fragmentFinished.Add(Fragments(0), 0, 0)
         fragmentUnfinishedTemp.Fragments.RemoveAt(0)
 
@@ -80,10 +80,10 @@ Public Class FragmentSplicer
     End Sub
 
     ''' <summary>
-    ''' 获取指定已完成碎片的Map中Border的值
+    ''' Returns the border value of a completed fragment in the map.
     ''' </summary>
-    ''' <param name="CScrip">已完成的碎片</param>
-    ''' <param name="UScrip">未完成的碎片</param>
+    ''' <param name="CScrip">The completed fragment.</param>
+    ''' <param name="UScrip">The incomplete fragment.</param>
     Private Sub GetBorderValue(ByRef CScrip As FragmentContainer, ByRef UScrip As FragmentContainer)
         For Each cell In CScrip.Map.Cells
             Dim CompareData(UScrip.Fragments.Count - 1) As Integer
@@ -105,7 +105,7 @@ Public Class FragmentSplicer
             Next
             Dim tempIndex As Integer = GetMaxIndex(CompareData)
 
-            If cell.Fragment Is UScrip.Fragments(tempIndex) Then '自身
+            If cell.Fragment Is UScrip.Fragments(tempIndex) Then 'self
                 cell.Value = -10000000
             Else
                 cell.Value = CompareData(tempIndex)
@@ -115,14 +115,14 @@ Public Class FragmentSplicer
         Next
     End Sub
     ''' <summary>
-    ''' 返回指定碎片与List中所有碎片的匹配度
+    ''' Returns how well a fragment matches each fragment in the list.
     ''' </summary>
-    ''' <param name="CurrentScrip">指定的碎片</param>
-    ''' <param name="gScripList">指定的List</param>
-    ''' <param name="Type">比较类型</param>
+    ''' <param name="CurrentScrip">The fragment to compare.</param>
+    ''' <param name="gScripList">The fragments to compare against.</param>
+    ''' <param name="Type">The comparison type.</param>
     ''' <returns></returns>
     Private Function GetComparedValue(ByRef CurrentScrip As Fragment, ByRef gScripList As List(Of Fragment), Type As Integer) As Integer()
-        Dim CompareData(gScripList.Count - 1) As Integer '比较结果，反应两个序列的匹配度
+        Dim CompareData(gScripList.Count - 1) As Integer 'Comparison results: how well each pair of sequences matches
         Dim cArr As Integer() = {3, 2, 1, 0}
         Dim gArr As Integer() = {2, 3, 0, 1}
         For i = 0 To gScripList.Count - 1
@@ -133,9 +133,9 @@ Public Class FragmentSplicer
         Return CompareData
     End Function
     ''' <summary>
-    ''' 返回指定MapClass的orderList中的元素Value属性最大值的索引
+    ''' Returns the index of the highest Value in the map's order list.
     ''' </summary>
-    ''' <param name="gMap">指定的MapClass</param>
+    ''' <param name="gMap">The map to inspect.</param>
     ''' <returns></returns>
     Private Function GetMaxBorderValue(gMap As FragmentContainerMap) As Integer
         Dim tempIndex As Integer = 0
@@ -149,7 +149,7 @@ Public Class FragmentSplicer
         Return tempIndex
     End Function
     ''' <summary>
-    ''' 返回指定的两个数组的相似度
+    ''' Returns the similarity of two arrays.
     ''' </summary>
     ''' <param name="LeftInt"></param>
     ''' <param name="RightInt"></param>
@@ -170,7 +170,7 @@ Public Class FragmentSplicer
         Return tempInt
     End Function
     ''' <summary>
-    ''' 返回指定的两个List序列的相似度
+    ''' Returns the similarity of two sequences.
     ''' </summary>
     ''' <param name="leftList"></param>
     ''' <param name="RightList"></param>
@@ -182,7 +182,7 @@ Public Class FragmentSplicer
                 If left = right Then tempDouble += 1
             Next
         Next
-        Return tempDouble / （(leftList.Count + RightList.Count) / 2)
+        Return tempDouble / ((leftList.Count + RightList.Count) / 2)
     End Function
     Private Function CompareMargin(LeftMargin As Integer, RightMargin As Integer) As Double
         Dim TempDouble As Double
@@ -204,9 +204,9 @@ Public Class FragmentSplicer
         Return 1 + TempDouble / Count
     End Function
     ''' <summary>
-    ''' 返回指定的数组中最大值的索引
+    ''' Returns the index of the largest element in the array.
     ''' </summary>
-    ''' <param name="CompareData">指定的数组</param>
+    ''' <param name="CompareData">The array to inspect.</param>
     ''' <returns></returns>
     Private Function GetMaxIndex(CompareData() As Integer) As Integer
         Dim tempIndex As Integer = 0

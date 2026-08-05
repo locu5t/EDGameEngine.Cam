@@ -1,26 +1,26 @@
 ﻿Imports Windows.UI
 ''' <summary>
-''' 碎片侧边
+''' Fragment side.
 ''' </summary>
 Public Class FragmentSide
     ''' <summary>
-    ''' 颜色
+    ''' Colour.
     ''' </summary>
     Public Property Colors As Color()
     ''' <summary>
-    ''' 阈值
+    ''' Threshold.
     ''' </summary>
     Public Property Threshold As Integer()
     ''' <summary>
-    ''' 边沿长度
+    ''' Edge length.
     ''' </summary>
     Public Property Length As Integer
     ''' <summary>
-    ''' 是否空白
+    ''' Whether the side is blank.
     ''' </summary>
     Public Property IsBlank As Boolean
     ''' <summary>
-    ''' 由指定的长度数值创建并初始化一个碎片侧边对象
+    ''' Creates a fragment side of the given length.
     ''' </summary>
     Public Sub New(len As Integer)
         ReDim Colors(len - 1)

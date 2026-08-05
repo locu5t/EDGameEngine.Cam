@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' 可以更新的游戏对象
+''' A game object that can be updated.
 ''' </summary>
 Public Interface IGameObject
     ''' <summary>
-    ''' 开始
+    ''' Starts.
     ''' </summary>
     Sub Start()
     ''' <summary>
-    ''' 更新
+    ''' Updates.
     ''' </summary>
     Sub Update()
 End Interface

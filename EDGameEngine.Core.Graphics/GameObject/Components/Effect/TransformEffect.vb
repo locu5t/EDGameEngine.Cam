@@ -4,17 +4,17 @@ Imports Microsoft.Graphics.Canvas
 Imports Microsoft.Graphics.Canvas.Effects
 Imports Windows.Graphics.Effects
 ''' <summary>
-''' 线性变换效果器
+''' Linear transform effect.
 ''' </summary>
 Public Class TransformEffect
     Inherits CanvasEffectBase
     ''' <summary>
-    ''' 获取或设置当前线性变换
+    ''' Gets or sets the current linear transform.
     ''' </summary>
     Public Property Transform As Transform
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(ByRef trans As Transform)
         Transform = trans

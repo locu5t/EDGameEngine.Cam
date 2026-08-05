@@ -1,9 +1,9 @@
 ﻿''' <summary>
-''' 可旋转的元素
+''' An element with a rotation.
 ''' </summary>
 Public Interface IRotateble
     ''' <summary>
-    ''' 旋转角度
+    ''' Rotation angle.
     ''' </summary>
     Property Rotation As Single
 End Interface

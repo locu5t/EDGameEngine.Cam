@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 音效器接口
+''' Sound-effect component contract.
 ''' </summary>
 Public Interface IAudio
     Inherits IMedia

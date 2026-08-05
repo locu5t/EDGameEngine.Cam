@@ -3,26 +3,26 @@ Imports Windows.UI
 Imports EDGameEngine.Core.Utilities
 Imports EDGameEngine.Visuals.AutoDraw
 ''' <summary>
-''' 聚类AI
+''' Clustering AI.
 ''' </summary>
 Public Class ClusterAI
     Implements IVertexWithLayerProvider
     Public Property IsOver As Boolean Implements IVertexWithLayerProvider.IsOver
     ''' <summary>
-    ''' 线条集
+    ''' Lines.
     ''' </summary>
     Public Property Lines As New List(Of ILine)
     ''' <summary>
-    ''' 层集
+    ''' Levels.
     ''' </summary>
     Public Property Hierarchies As New List(Of IHierarchy)
     ''' <summary>
-    ''' 最大层数
+    ''' Maximum level count.
     ''' </summary>
     Public Property MaxRank As Integer
 
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New(pixels As PixelData, Optional maxRank As Integer = 10)
         Me.MaxRank = maxRank
@@ -41,7 +41,7 @@ Public Class ClusterAI
 
         Dim converter As New CircleConverter(maxRank)
 
-        '快速涂抹
+        'Fast blocking-in pass
         Dim current As Integer = maxRank - 1
         Dim index As Integer = 1 'maxRank - 3
         For i = maxRank - 1 To index Step -1
@@ -51,7 +51,7 @@ Public Class ClusterAI
             current = i
         Next
 
-        '迭代细节
+        'Iterative detail pass
         'For i = current To 0 Step -1
         '    If Hierarchies(i).Clusters.Count > 0 Then
         '        Lines.AddRange(GenerateLinesQuality(Hierarchies(i)))

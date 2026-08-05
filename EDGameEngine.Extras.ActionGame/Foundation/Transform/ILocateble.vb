@@ -1,10 +1,10 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 可定位的元素
+''' An element with a location.
 ''' </summary>
 Public Interface ILocateble
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Property Location As Vector2
 End Interface

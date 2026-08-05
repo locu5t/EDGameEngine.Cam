@@ -1,10 +1,11 @@
 ﻿Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
+Imports Microsoft.UI
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 二值化效果器
+''' Threshold (binarisation) effect.
 ''' </summary>
 Public Class ThresholdEffect
     Inherits CanvasEffectBase

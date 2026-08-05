@@ -1,14 +1,14 @@
 ﻿''' <summary>
-''' 玩家角色
+''' Player character.
 ''' </summary>
 Public Class Player
     Inherits CharacterBase
     Public Sub New()
-        '添加基础移动
+        'Add basic movement
         AbilityManager.Add(New Jump)
         AbilityManager.Add(New MoveLeft)
         AbilityManager.Add(New MoveRight)
-        '添加基础攻击
+        'Add a basic attack
         AbilityManager.Add(New Attack)
     End Sub
 End Class

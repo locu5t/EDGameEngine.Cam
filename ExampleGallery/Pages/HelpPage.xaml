@@ -1,0 +1,23 @@
+<Page
+    x:Class="ExampleGallery.HelpPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ExampleGallery"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                MaxWidth="560"
+                Spacing="8">
+        <TextBlock Text="Using the gallery" Style="{ThemeResource SubtitleTextBlockStyle}" />
+        <TextBlock Text="Click a sample tile to open it in a new window." TextWrapping="Wrap" />
+        <TextBlock Text="Arrow keys move objects in the geometry samples." TextWrapping="Wrap" />
+        <TextBlock Text="Num0 - Num6 play sounds in the audio sample." TextWrapping="Wrap" />
+        <TextBlock Text="Click the canvas first so it takes keyboard focus."
+                   Style="{ThemeResource CaptionTextBlockStyle}"
+                   TextWrapping="Wrap"
+                   Margin="0,8,0,0" />
+    </StackPanel>
+</Page>

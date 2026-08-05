@@ -1,11 +1,11 @@
 ﻿''' <summary>
-''' 可视化的游戏物体基类
+''' Base class for visual game bodies.
 ''' </summary>
 Public MustInherit Class GameBody
     Inherits GameVisualBase
     Implements IGameBody
     ''' <summary>
-    ''' <see cref="Random"/>类的静态实例
+    ''' Shared <see cref="Random"/> instance.
     ''' </summary>
     Public Shared Property Rnd As New Random
 

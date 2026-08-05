@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' 用户输入
+''' User input.
 ''' </summary>
 Public Class Inputs
     ''' <summary>
-    ''' 鼠标
+    ''' Mouse.
     ''' </summary>
     Public Property Mouse As New MouseDescription
     ''' <summary>
-    ''' 键盘
+    ''' Keyboard.
     ''' </summary>
     Public Property Keyboard As New KeyboardDescription
 End Class

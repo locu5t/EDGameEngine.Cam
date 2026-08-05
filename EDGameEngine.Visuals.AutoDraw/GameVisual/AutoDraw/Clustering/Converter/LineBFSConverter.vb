@@ -1,7 +1,7 @@
 ﻿Imports EDGameEngine.Visuals.AutoDraw
 Imports Windows.UI
 ''' <summary>
-''' 基于广度优先搜索的线条转换器
+''' Line converter based on breadth-first search.
 ''' </summary>
 Public Class LineBFSConverter
     Implements IHierarchyToLinesConverter
@@ -69,7 +69,7 @@ Public Class LineBFSConverter
                 lines.Add(line)
             Next
         Else
-            '绘制最后一层的原始像素
+            'Draw the raw pixels of the final layer
             Dim line As New Line
             For Each leaf In parent.Leaves
                 line.Points.Add(New VertexWithLayer With {.Color = parent.Color, .Position = leaf.Position, .Size = depth + 1.0F, .LayerIndex = MaxRank - depth})

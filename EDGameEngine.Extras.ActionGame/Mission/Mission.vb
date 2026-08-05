@@ -1,26 +1,26 @@
 ﻿''' <summary>
-''' 关卡
+''' Mission.
 ''' </summary>
 Public Class Mission
     Implements IMission
     ''' <summary>
-    ''' 地图块集合
+    ''' Map blocks.
     ''' </summary>
     Public Property Blocks As List(Of IBlock) Implements IMission.Blocks
     ''' <summary>
-    ''' 角色集合
+    ''' Characters.
     ''' </summary>
     Public Property Characters As List(Of ICharacter) Implements IMission.Characters
     ''' <summary>
-    ''' 背景音乐
+    ''' Background music.
     ''' </summary>
     Public Property Music As ResourceId
     ''' <summary>
-    ''' 背景贴图
+    ''' Background texture.
     ''' </summary>
     Public Property Background As ResourceId
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Public Sub New()
         Characters = New List(Of ICharacter)
@@ -43,7 +43,7 @@ Public Class Mission
         Next
     End Sub
     ''' <summary>
-    ''' 返回指定名称的角色
+    ''' Returns the character with the given name.
     ''' </summary>
     Public Function FindCharacterByName(name As String) As ICharacter
         For Each character In Characters

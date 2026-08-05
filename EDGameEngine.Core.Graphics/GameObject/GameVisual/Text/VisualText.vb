@@ -1,8 +1,9 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Core
 Imports Windows.UI
 ''' <summary>
-''' 可视化文字
+''' Text visual.
 ''' </summary>
 Public Class VisualText
     Inherits GameBody

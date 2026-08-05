@@ -5,12 +5,12 @@ Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 Imports Windows.UI
 ''' <summary>
-''' 像素效果器
+''' Pixelate effect.
 ''' </summary>
 Public Class PixelEffect
     Inherits CanvasEffectBase
     ''' <summary>
-    ''' 数量
+    ''' Count.
     ''' </summary>
     Public Property Amount As Single = 10
 

@@ -1,9 +1,10 @@
 ﻿Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
+Imports Microsoft.UI
 Imports Windows.UI
 ''' <summary>
-''' 可视化指针的视图
+''' View for the pointer visual.
 ''' </summary>
 Public Class PointerView
     Inherits TypedCanvasView(Of Pointer)

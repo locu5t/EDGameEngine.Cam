@@ -2,20 +2,20 @@
 Imports EDGameEngine.Core
 Imports Windows.UI
 ''' <summary>
-''' 可视化文字接口
+''' Text visual contract.
 ''' </summary>
 Public Interface IVisualText
     Inherits IGameBody
     ''' <summary>
-    ''' 文字
+    ''' Text.
     ''' </summary>
     Property Text As String
     ''' <summary>
-    ''' 偏移
+    ''' Offset.
     ''' </summary>
     Property Offset As Vector2
     ''' <summary>
-    ''' 颜色
+    ''' Colour.
     ''' </summary>
     Property Color As Color
 End Interface

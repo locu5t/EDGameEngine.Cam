@@ -1,18 +1,18 @@
 ﻿''' <summary>
-''' 游戏组件基类
+''' Base class for game components.
 ''' </summary>
 Public MustInherit Class GameComponentBase
     Implements IGameComponent
     ''' <summary>
-    ''' 目标对象
+    ''' Target object.
     ''' </summary>
     Public Property Target As IGameVisual Implements IGameComponent.Target
     ''' <summary>
-    ''' 类型标记
+    ''' Type discriminator.
     ''' </summary>
     Public MustOverride Property ComponentType As ComponentType Implements IGameComponent.ComponentType
     ''' <summary>
-    ''' 当前组件目标对象所在的场景
+    ''' The scene the component's target belongs to.
     ''' </summary>
     Public Property Scene As IScene
         Get
@@ -23,7 +23,7 @@ Public MustInherit Class GameComponentBase
         End Set
     End Property
     ''' <summary>
-    ''' 当前组件目标对象所在的场景的摄像机
+    ''' The camera of the scene the component's target belongs to.
     ''' </summary>
     Public Property Camera As ICamera
         Get

@@ -1,49 +1,49 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 表示游戏角色的基类
+''' Base class for game characters.
 ''' </summary>
 Public Class CharacterBase
     Implements ICharacter
     ''' <summary>
-    ''' 角色死亡时发生的事件
+    ''' Raised when the character dies.
     ''' </summary>
     Public Event Died(sender As Object, e As EventArgs)
     ''' <summary>
-    ''' 角色名称
+    ''' Character name.
     ''' </summary>
     Public Property Name As String Implements ICharacter.Name
     ''' <summary>
-    ''' 人物贴图
+    ''' Character texture.
     ''' </summary>
     Public Property Image As ResourceId Implements ICharacter.Image
     ''' <summary>
-    ''' 角色方位
+    ''' Character facing.
     ''' </summary>
     Public Property Location As Vector2 Implements ICharacter.Location
     ''' <summary>
-    ''' 角色角度
+    ''' Character angle.
     ''' </summary>
     Public Property Rotation As Single Implements ICharacter.Rotation
     ''' <summary>
-    ''' 生命值
+    ''' Hit points.
     ''' </summary>
     Public Property HP As RemainingCounter Implements ICharacter.HP
     ''' <summary>
-    ''' 能力管理器
+    ''' Ability manager.
     ''' </summary>
     Public Property AbilityManager As AbilityManager Implements ICharacter.AbilityManager
     ''' <summary>
-    ''' 物理碰撞器
+    ''' Physics collider.
     ''' </summary>
     Public Property Collide As Collide Implements ICharacter.Collide
 
     Public Sub New()
         Collide = New Collide
-        '初始化能力管理器实例
+        'Initialise the ability manager
         AbilityManager = New AbilityManager
-        '初始化HP
+        'Initialise hit points
         HP = New RemainingCounter
-        '绑定事件
+        'Wire up events
         AddHandler HP.Expired, AddressOf HP_Expired
     End Sub
 

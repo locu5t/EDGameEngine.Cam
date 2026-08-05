@@ -3,36 +3,36 @@ Imports EDGameEngine.Core
 Imports EDGameEngine.Visuals
 Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 自动绘图模型接口
+''' Automatic-drawing model contract.
 ''' </summary>
 Public Interface IAutoDrawModel
     Inherits IGameVisual
     ''' <summary>
-    ''' 当前帧绘制点集
+    ''' Points drawn this frame.
     ''' </summary>
     Property CurrentPoints As ConcurrentQueue(Of VertexWithLayer)
     ''' <summary>
-    ''' 原始图像
+    ''' Source image.
     ''' </summary>
     Property Image As CanvasBitmap
     ''' <summary>
-    ''' 图像大小
+    ''' Image size.
     ''' </summary>
     Property ImageSize As Size
     ''' <summary>
-    ''' 图层数量
+    ''' Layer count.
     ''' </summary>
     Property LayerCount As Integer
     ''' <summary>
-    ''' 单帧绘制长度
+    ''' Stroke length per frame.
     ''' </summary>
     Property PointsCountPerFrame As Integer
     ''' <summary>
-    ''' 单帧绘制最大长度
+    ''' Maximum stroke length per frame.
     ''' </summary>
     Property PointsCountMaxPerFrame As Integer
     ''' <summary>
-    ''' 顶点集提供器
+    ''' Vertex provider.
     ''' </summary>
     Property VertexWithLayerProvider As IVertexWithLayerProvider
 End Interface

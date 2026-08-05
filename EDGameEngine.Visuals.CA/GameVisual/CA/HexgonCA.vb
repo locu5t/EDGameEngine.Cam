@@ -1,4 +1,5 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
@@ -57,7 +58,7 @@ Public Class HexgonCA
     End Sub
 
     ''' <summary>
-    ''' 返回六边形网格细胞邻居数量
+    ''' Returns the number of live neighbours of a hexagonal-grid cell.
     ''' </summary>
     Private Function GetHexgonAroud(ByRef cellArr(,) As ICell, x As Integer, y As Integer, w As Integer, h As Integer) As Integer
         Static xArrayL() As Integer = {-1, 0, 1, 0, -1, -1}
@@ -83,7 +84,7 @@ Public Class HexgonCA
         Return ResultValue
     End Function
     ''' <summary>
-    ''' 返回六边形网格细胞邻居均色
+    ''' Returns the average colour of a hexagonal-grid cell's neighbours.
     ''' </summary>
     Private Function GetAroundColor(ByRef cellArr(,) As ICell, x As Integer, y As Integer, w As Integer, h As Integer) As Color
         Static xArrayL() As Integer = {-1, 0, 1, 0, -1, -1}
@@ -120,7 +121,7 @@ Public Class HexgonCA
         Return Color.FromArgb(CByte(a), CByte(r), CByte(g), CByte(b))
     End Function
     Private Function CalcRGB(value As Integer, res As Integer) As Integer
-        value = CInt(value / res) + Rnd.Next(1， 10) - 5
+        value = CInt(value / res) + Rnd.Next(1, 10) - 5
         If value < 0 Then value = 0
         If value > 255 Then value = 255
         Return value

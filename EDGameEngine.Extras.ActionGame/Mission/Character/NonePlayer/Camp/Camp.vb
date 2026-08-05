@@ -1,17 +1,17 @@
 ﻿''' <summary>
-''' 非玩家角色相对玩家的阵营
+''' The NPC's faction relative to the player.
 ''' </summary>
 Public Enum Camp
     ''' <summary>
-    ''' 友好
+    ''' Friendly.
     ''' </summary>
     [Friend]
     ''' <summary>
-    ''' 中立
+    ''' Neutral.
     ''' </summary>
     Neutral
     ''' <summary>
-    ''' 敌对
+    ''' Hostile.
     ''' </summary>
     Enemy
 End Enum

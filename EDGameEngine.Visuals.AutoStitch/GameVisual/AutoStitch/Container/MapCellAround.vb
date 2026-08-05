@@ -1,6 +1,6 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 地图单元格的周边信息
+''' Neighbourhood information for a map cell.
 ''' </summary>
 Public Class MapCellAround
     Public Property FourB As Boolean()

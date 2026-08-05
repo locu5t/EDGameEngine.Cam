@@ -1,22 +1,22 @@
 ﻿Imports Windows.UI
 ''' <summary>
-''' 像素数据
+''' Pixel data.
 ''' </summary>
 Public Structure PixelData
     ''' <summary>
-    ''' 颜色数组
+    ''' Colour array.
     ''' </summary>
     Public Colors() As Color
     ''' <summary>
-    ''' 宽度
+    ''' Width.
     ''' </summary>
     Public Width As Integer
     ''' <summary>
-    ''' 高度
+    ''' Height.
     ''' </summary>
     Public Height As Integer
     ''' <summary>
-    ''' 创建并初始化一个实例
+    ''' Creates and initialises an instance.
     ''' </summary>
     Sub New(col As Color(), w As Integer, h As Integer)
         Colors = col

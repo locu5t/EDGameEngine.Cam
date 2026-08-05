@@ -1,24 +1,25 @@
-﻿Imports System.Numerics
+﻿Imports Microsoft.UI
+Imports System.Numerics
 Imports EDGameEngine.Core
 Imports EDGameEngine.Core.Graphics
 Imports EDGameEngine.Core.Utilities
 Imports Microsoft.Graphics.Canvas
 Imports Windows.UI
 ''' <summary>
-''' 植物的视图
+''' View for a plant.
 ''' </summary>
 Public Class PlantView
     Inherits TypedCanvasView(Of IPlant)
     ''' <summary>
-    ''' 树干资源Id
+    ''' Trunk resource id.
     ''' </summary>
     Public Property BranchResourceId As Integer
     ''' <summary>
-    ''' 树叶资源Id
+    ''' Leaf resource id.
     ''' </summary>
     Public Property LeafResourceId As Integer
     ''' <summary>
-    ''' 花朵资源Id
+    ''' Flower resource id.
     ''' </summary>
     Public Property FlowerResourceId As Integer
 
@@ -49,7 +50,7 @@ Public Class PlantView
         Dim branchWidth = (Target.Root.Rank + 2) * 16 * Math.Pow(0.618, Target.Root.Rank - node.Rank) * node.Percent
         Dim branchHeight As Single = node.Location.Length * node.Percent
         Dim alpha As Single = CSng(1.0F)
-        session.Transform = Matrix3x2.CreateRotation(CSng(Math.Atan2(node.Location.Y, node.Location.X) - Math.PI / 2）, node.Parent.RealLocation)
+        session.Transform = Matrix3x2.CreateRotation(CSng(Math.Atan2(node.Location.Y, node.Location.X) - Math.PI / 2), node.Parent.RealLocation)
         session.DrawImage(Image, New Rect(node.Parent.RealLocation.X, node.Parent.RealLocation.Y, branchWidth, branchHeight), SrcRect, alpha)
         session.Transform = Matrix3x2.Identity
     End Sub

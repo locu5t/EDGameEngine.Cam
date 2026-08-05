@@ -3,12 +3,12 @@ Imports EDGameEngine.Components.Effect
 Imports EDGameEngine.Core
 Imports Windows.UI
 ''' <summary>
-''' 曼德布罗集
+''' Mandelbrot set.
 ''' </summary>
 Public Class Mandelbrot
     Inherits GameBody
     Implements IFractal
-    Public Property Vertexs As New Concurrent.ConcurrentQueue(Of Vertex） Implements IFractal.Vertexs
+    Public Property Vertexs As New Concurrent.ConcurrentQueue(Of Vertex) Implements IFractal.Vertexs
 
     Public Overrides Sub StartEx()
         Me.GameComponents.Effects.Add(New GhostEffect)

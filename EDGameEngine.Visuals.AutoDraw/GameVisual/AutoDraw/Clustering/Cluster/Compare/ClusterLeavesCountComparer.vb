@@ -1,6 +1,6 @@
 ﻿Imports EDGameEngine.Visuals
 ''' <summary>
-''' 簇叶子数量比较器
+''' Compares clusters by leaf count.
 ''' </summary>
 Public Class ClusterLeavesCountComparer
     Implements IComparer(Of Cluster)

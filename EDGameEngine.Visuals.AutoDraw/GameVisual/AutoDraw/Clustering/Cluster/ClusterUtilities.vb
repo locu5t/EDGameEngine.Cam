@@ -1,10 +1,10 @@
 ﻿Imports System.Numerics
 ''' <summary>
-''' 聚类公共模块类
+''' Shared clustering helpers.
 ''' </summary>
 Public Class ClusterUtilities
     ''' <summary>
-    ''' 返回聚类最小凸包
+    ''' Returns the convex hull of a cluster.
     ''' </summary>
     ''' <param name="cluster"></param>
     Public Shared Sub GetConvexHullOfCluster(cluster As Cluster)

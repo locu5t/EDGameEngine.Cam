@@ -1,18 +1,18 @@
 ﻿Imports EDGameEngine.Visuals
 ''' <summary>
-''' 规则接口
+''' Rule contract.
 ''' </summary>
 Public Interface IRule
     ''' <summary>
-    ''' 优先级
+    ''' Priority.
     ''' </summary>
     Property Priority As Integer
     ''' <summary>
-    ''' 目标
+    ''' Target.
     ''' </summary>
     Property Target As Integer
     ''' <summary>
-    ''' 生成
+    ''' Spawns.
     ''' </summary>
     Function Generate(parent As State) As List(Of State)
 End Interface

@@ -1,6 +1,6 @@
 ﻿Imports EDGameEngine.Core
 ''' <summary>
-''' 粒子系统基类
+''' Base class for particle systems.
 ''' </summary>
 Public MustInherit Class ParticlesBase
     Inherits GameBody
@@ -9,7 +9,7 @@ Public MustInherit Class ParticlesBase
     Public Overridable Property Particles As IEnumerable(Of IParticle) Implements IParticles.Particles
 
     ''' <summary>
-    ''' 回收死亡的粒子
+    ''' Recycles dead particles.
     ''' </summary>
     Public Sub KillDead(Of T As IParticle)(particles As List(Of T))
         Dim modifys As New List(Of Action)

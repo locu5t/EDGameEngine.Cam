@@ -1,7 +1,7 @@
 ﻿Imports EDGameEngine.Core
 Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 由Win2D渲染的视图基类
+''' Base class for views rendered by Win2D.
 ''' </summary>
 Public MustInherit Class CanvasView
     Implements ICanvasView

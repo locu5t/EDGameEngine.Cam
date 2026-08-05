@@ -2,7 +2,7 @@
 Imports EDGameEngine.Visuals.AutoDraw
 Imports Windows.UI
 ''' <summary>
-''' 基于深度优先搜索的转换器
+''' Line converter based on depth-first search.
 ''' </summary>
 Public Class LineDFSConverter
     Implements IHierarchyToLinesConverter

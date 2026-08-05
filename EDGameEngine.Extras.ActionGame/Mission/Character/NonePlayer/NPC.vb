@@ -1,10 +1,10 @@
 ﻿''' <summary>
-''' 非玩家角色
+''' Non-player character.
 ''' </summary>
 Public Class NPC
     Inherits CharacterBase
     ''' <summary>
-    ''' 阵营
+    ''' Faction.
     ''' </summary>
     Public Overridable Property Camp As Camp
 End Class

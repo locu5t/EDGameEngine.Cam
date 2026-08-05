@@ -1,13 +1,13 @@
 ﻿''' <summary>
-''' AI控制器接口
+''' AI controller contract.
 ''' </summary>
 Public Interface IAIController
     ''' <summary>
-    ''' 开始
+    ''' Starts.
     ''' </summary>
     Sub Start(mission As IMission)
     ''' <summary>
-    ''' 更新
+    ''' Updates.
     ''' </summary>
     Sub Update(mission As IMission)
 End Interface

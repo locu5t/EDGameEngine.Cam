@@ -1,22 +1,23 @@
-﻿Imports Windows.UI
+﻿Imports Microsoft.UI
+Imports Windows.UI
 ''' <summary>
-''' 描述边框样式的对象
+''' Describes a border style.
 ''' </summary>
 Public Class BorderStyle
     ''' <summary>
-    ''' 样式是否有效
+    ''' Whether the style is enabled.
     ''' </summary>
     Public Property State As Boolean = True
     ''' <summary>
-    ''' 边框宽度
+    ''' Border width.
     ''' </summary>
     Public Property Width As Single = 1.0F
     ''' <summary>
-    ''' 边框颜色
+    ''' Border colour.
     ''' </summary>
     Public Property Color As Color = Colors.Black
     ''' <summary>
-    ''' 由指定的参数创建并初始化一个实例
+    ''' Creates and initialises an instance from the given parameters.
     ''' </summary>
     Public Sub New(state As Boolean, Optional width As Single = 1.0F, Optional color As Color = Nothing)
         Me.State = state

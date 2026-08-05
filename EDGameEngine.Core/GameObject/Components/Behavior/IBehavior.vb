@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 表示某种游戏脚本行为的接口
+''' A scripted game behaviour.
 ''' </summary>
 Public Interface IBehavior
     Inherits IGameComponent

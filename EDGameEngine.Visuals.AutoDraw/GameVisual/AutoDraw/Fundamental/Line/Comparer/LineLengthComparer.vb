@@ -1,6 +1,6 @@
 ﻿Imports EDGameEngine.Visuals
 ''' <summary>
-''' 线条长度比较器
+''' Compares lines by length.
 ''' </summary>
 Public Class LineLengthComparer
     Implements IComparer(Of ILine)

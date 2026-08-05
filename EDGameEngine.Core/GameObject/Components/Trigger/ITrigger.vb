@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 触发器
+''' Trigger.
 ''' </summary>
 Public Interface ITrigger
     Inherits IGameComponent

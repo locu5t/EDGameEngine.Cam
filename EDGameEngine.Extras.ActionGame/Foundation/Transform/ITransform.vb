@@ -1,5 +1,5 @@
 ﻿''' <summary>
-''' 可平面变换的元素,不包括缩放变换
+''' An element with a 2D transform, excluding scale.
 ''' </summary>
 Public Interface ITransform
     Inherits ILocateble, IRotateble

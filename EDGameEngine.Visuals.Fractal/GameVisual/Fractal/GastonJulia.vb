@@ -3,12 +3,12 @@ Imports EDGameEngine.Components.Effect
 Imports EDGameEngine.Core
 Imports Windows.UI
 ''' <summary>
-''' 朱利亚集
+''' Julia set.
 ''' </summary>
 Public Class GastonJulia
     Inherits GameBody
     Implements IFractal
-    Public Property Vertexs As New Concurrent.ConcurrentQueue(Of Vertex） Implements IFractal.Vertexs
+    Public Property Vertexs As New Concurrent.ConcurrentQueue(Of Vertex) Implements IFractal.Vertexs
 
     Public Overrides Sub StartEx()
         Me.GameComponents.Effects.Add(New GhostEffect)

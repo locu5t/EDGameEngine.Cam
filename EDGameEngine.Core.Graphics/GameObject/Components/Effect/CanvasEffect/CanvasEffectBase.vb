@@ -3,7 +3,7 @@ Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
 Imports Windows.Graphics.Effects
 ''' <summary>
-''' 效果器基类
+''' Base class for effects.
 ''' </summary>
 Public MustInherit Class CanvasEffectBase
     Inherits GameComponentBase

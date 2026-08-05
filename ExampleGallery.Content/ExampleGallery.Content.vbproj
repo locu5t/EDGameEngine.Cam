@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Gallery sample content: the scenes, worlds and resource identifiers that define
+    every demo in the example gallery.
+
+    This was previously compiled directly into the ExampleGallery UWP app. It lives
+    in its own Visual Basic library now because the app head had to move to C# (the
+    WinUI 3 XAML compiler does not support VB), and this content is the part worth
+    keeping in the original language: it is ~400 lines of engine-facing sample code
+    that exercises nearly every visual and component the engine ships.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>ExampleGallery</RootNamespace>
+    <AssemblyName>ExampleGallery.Content</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EDGameEngine.Core\EDGameEngine.Core.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Core.Graphics\EDGameEngine.Core.Graphics.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Core.UI\EDGameEngine.Core.UI.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Core.Utilities\EDGameEngine.Core.Utilities.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Components.Audio\EDGameEngine.Components.Audio.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Components.Behavior\EDGameEngine.Components.Behavior.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Components.Effect\EDGameEngine.Components.Effect.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Visuals.AutoDraw\EDGameEngine.Visuals.AutoDraw.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Visuals.AutoStitch\EDGameEngine.Visuals.AutoStitch.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Visuals.CA\EDGameEngine.Visuals.CA.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Visuals.Fractal\EDGameEngine.Visuals.Fractal.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Visuals.Particles\EDGameEngine.Visuals.Particles.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Visuals.Plant\EDGameEngine.Visuals.Plant.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Visuals.Pointer\EDGameEngine.Visuals.Pointer.vbproj" />
+    <ProjectReference Include="..\EDGameEngine.Visuals.StateMachine\EDGameEngine.Visuals.StateMachine.vbproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Art and audio are copied next to the app so ImageResource and Audio can load
+      them by relative path at runtime.
+    -->
+    <Content Include="Game\Resources\Images\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Game\Resources\Images\%(Filename)%(Extension)</Link>
+    </Content>
+    <Content Include="Game\Resources\Sounds\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Game\Resources\Sounds\%(Filename)%(Extension)</Link>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup Label="Project-wide Imports">
+    <Import Include="Microsoft.UI" />
+    <Import Include="System" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Numerics" />
+    <Import Include="System.Threading.Tasks" />
+    <Import Include="Windows.Foundation" />
+    <Import Include="Windows.UI" />
+  </ItemGroup>
+
+</Project>

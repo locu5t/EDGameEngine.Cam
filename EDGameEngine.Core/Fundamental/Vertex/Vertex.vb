@@ -1,19 +1,19 @@
 ﻿Imports System.Numerics
 Imports Windows.UI
 ''' <summary>
-''' 具有位置、颜色和大小的顶点
+''' A vertex with a position, colour and size.
 ''' </summary>
 Public Class Vertex
     ''' <summary>
-    ''' 位置
+    ''' Position.
     ''' </summary>
     Public Property Position As Vector2
     ''' <summary>
-    ''' 颜色
+    ''' Colour.
     ''' </summary>
     Public Property Color As Color
     ''' <summary>
-    ''' 大小
+    ''' Size.
     ''' </summary>
     Public Property Size As Single
 End Class

@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "ExampleGallery (Packaged)": {
+      "commandName": "MsixPackage",
+      "nativeDebugging": false
+    },
+    "ExampleGallery (Unpackaged)": {
+      "commandName": "Project",
+      "nativeDebugging": false,
+      "commandLineArgs": ""
+    }
+  }
+}

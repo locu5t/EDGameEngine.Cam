@@ -2,7 +2,7 @@
 Imports EDGameEngine.Core.Graphics
 Imports Microsoft.Graphics.Canvas
 ''' <summary>
-''' 分形的视图
+''' View for a fractal.
 ''' </summary>
 Public Class FractalView
     Inherits TypedCanvasView(Of IFractal)
