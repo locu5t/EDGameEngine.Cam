@@ -10,22 +10,64 @@ Translation：[English](./README.md)
 ![Physics](Documentation/Images/Physics/Sample_Physic_01.png)
 
 ## 环境要求
-- Windows 10 2004（内部版本 19041）或更高版本
+- **Windows** 10 2004（内部版本 19041）或更高版本。本解决方案无法在 Linux 或
+  macOS 上生成或运行：WinUI 3 与 Win2D 均为 Windows 原生技术。
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Visual Studio 2022/2026，并安装 **Windows 应用程序开发** 工作负载；或使用 .NET CLI
+- Visual Studio 2022（17.10 及以上）或 2026，并安装 **Windows 应用程序开发**
+  工作负载，它会一并安装 Windows App SDK 与 WinUI 生成工具。仅用 CLI 也能生成，
+  但请留意下文说明。
+- 若要运行打包版应用，需启用**开发人员模式**（设置 → 系统 → 开发者选项）。
+  未启用时 Windows 会拒绝部署未签名的 MSIX 包。
 
-## 生成
+## 运行示例
+
+共有两个可运行的应用：`ExampleGallery`（浏览全部可视化与组件示例）和
+`Samples.ActionGame`（平台跳跃游戏）。
+
+### 使用 Visual Studio（最简单）
+1. 打开 `EDGameEngine.sln`。
+2. 将平台设置为 **x64**（或 ARM64）。没有 `Any CPU` 选项：WinUI 3 必须指定架构。
+3. 右键 `ExampleGallery` → **设为启动项目**。
+4. 按 **F5**。
+
+每个应用都有两个启动配置：**Packaged** 会部署 MSIX，需要开发人员模式；
+**Unpackaged** 直接运行 `.exe`，需要已安装 Windows App SDK 运行时。
+可在运行按钮旁的下拉框中选择。
+
+### 使用命令行
+生成与预期一致：
 ```
 dotnet build EDGameEngine.sln -c Release -p:Platform=x64
 ```
 
-本解决方案仅能在 Windows 上生成：WinUI 3 与 Win2D 均为 Windows 原生技术。
+**这些项目不支持 `dotnet run`。** 它们设置了 `WindowsPackageType=MSIX`，
+输出必须先部署为程序包才能启动；而 `dotnet run` 只会直接启动 `.exe`，
+由于应用没有包标识（package identity）而失败。请改用以下方式之一。
 
-运行示例：
+以非打包方式运行，无需部署，也无需开发人员模式：
 ```
-dotnet run --project ExampleGallery      -p:Platform=x64
-dotnet run --project Samples.ActionGame  -p:Platform=x64
+dotnet build ExampleGallery -c Debug -p:Platform=x64 -p:WindowsPackageType=None
+.\ExampleGallery\bin\x64\Debug\net10.0-windows10.0.26100.0\ExampleGallery.exe
 ```
+
+或生成自包含 `.exe`，运行时一并打包，目标机器无需预先安装：
+```
+dotnet publish ExampleGallery -c Release -r win-x64 ^
+  -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true
+```
+
+或生成并安装真正的 MSIX 包（需要开发人员模式）：
+```
+dotnet build ExampleGallery -c Release -p:Platform=x64 ^
+  -p:GenerateAppxPackageOnBuild=true -p:UapAppxPackageBuildMode=SideloadOnly
+```
+然后运行 `ExampleGallery\AppPackages\` 下生成的 `Install.ps1`。
+
+把 `ExampleGallery` 换成 `Samples.ActionGame` 即可运行平台跳跃游戏。
+
+> **注意：** 本次移植尚未经过编译验证——完成时环境中没有可用的 .NET SDK。
+> 首次运行时预计需要修复一些生成错误，`MIGRATION.md` 列出了最可能需要关注的部分。
+> `.github/workflows-disabled/` 中的 CI 工作流正是用于暴露这些问题的。
 
 ## 引擎功能
 - 使用 Win2D（`Microsoft.Graphics.Win2D`）渲染图形

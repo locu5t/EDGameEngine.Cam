@@ -10,23 +10,69 @@ Translation:[Simple-Chinese](./README-CN.md)
 ![Physics](Documentation/Images/Physics/Sample_Physic_01.png)
 
 ## Requirements
-- Windows 10 version 2004 (build 19041) or later
+- **Windows** 10 version 2004 (build 19041) or later. The solution cannot be
+  built or run on Linux or macOS: WinUI 3 and Win2D are Windows-native.
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- Visual Studio 2022/2026 with the **Windows application development** workload,
-  or the .NET CLI
+- Visual Studio 2022 (17.10+) or 2026 with the **Windows application
+  development** workload — this installs the Windows App SDK and the WinUI
+  build tooling. The CLI alone is enough to build, but see the note below.
+- **Developer Mode** enabled (Settings → System → For developers) if you want to
+  run the packaged app. Windows refuses to deploy unsigned MSIX packages
+  without it.
 
-## Building
+## Running the samples
+
+There are two runnable apps: `ExampleGallery` (browse every visual and
+component) and `Samples.ActionGame` (the platformer).
+
+### From Visual Studio — easiest
+1. Open `EDGameEngine.sln`.
+2. Set the platform to **x64** (or ARM64). `Any CPU` is not offered: WinUI 3
+   requires an explicit architecture.
+3. Right-click `ExampleGallery` → **Set as Startup Project**.
+4. Press **F5**.
+
+Each app has two launch profiles. **Packaged** deploys an MSIX and needs
+Developer Mode; **Unpackaged** runs the `.exe` directly and needs the Windows
+App SDK runtime installed. Pick either from the dropdown next to the run button.
+
+### From the command line
+Building works as you would expect:
 ```
 dotnet build EDGameEngine.sln -c Release -p:Platform=x64
 ```
 
-The solution builds on Windows only: WinUI 3 and Win2D are Windows-native.
+**`dotnet run` does not work for these projects.** They set
+`WindowsPackageType=MSIX`, so the output has to be deployed as a package before
+it can launch — `dotnet run` just starts the raw `.exe`, which fails because the
+app has no package identity. Use one of these instead.
 
-To run a sample:
+Run unpackaged, no deployment or Developer Mode needed:
 ```
-dotnet run --project ExampleGallery      -p:Platform=x64
-dotnet run --project Samples.ActionGame  -p:Platform=x64
+dotnet build ExampleGallery -c Debug -p:Platform=x64 -p:WindowsPackageType=None
+.\ExampleGallery\bin\x64\Debug\net10.0-windows10.0.26100.0\ExampleGallery.exe
 ```
+
+Or build a self-contained `.exe` that carries the runtime with it, so nothing
+has to be installed first:
+```
+dotnet publish ExampleGallery -c Release -r win-x64 ^
+  -p:WindowsPackageType=None -p:WindowsAppSDKSelfContained=true
+```
+
+Or produce and install a real MSIX package (requires Developer Mode):
+```
+dotnet build ExampleGallery -c Release -p:Platform=x64 ^
+  -p:GenerateAppxPackageOnBuild=true -p:UapAppxPackageBuildMode=SideloadOnly
+```
+then run the `Install.ps1` that appears under `ExampleGallery\AppPackages\`.
+
+Substitute `Samples.ActionGame` for `ExampleGallery` to run the platformer.
+
+> **Heads-up:** this port has not been compiled yet — it was written without a
+> .NET SDK available. Expect to fix build errors on the first run; `MIGRATION.md`
+> lists the areas most likely to need attention. The CI workflow in
+> `.github/workflows-disabled/` is the intended way to surface them.
 
 ## Functions
 - Renders graphics with Win2D (`Microsoft.Graphics.Win2D`)
