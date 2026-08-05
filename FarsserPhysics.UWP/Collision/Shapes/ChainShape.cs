@@ -101,8 +101,9 @@ namespace FarseerPhysics.Collision.Shapes
             get { return _prevVertex; }
             set
             {
-                Debug.Assert(value != null);
-
+                // Upstream asserted `value != null` here. Vector2 is a non-nullable
+                // struct, so that comparison is always true (CS8073) and the assert
+                // could never fire. Removed rather than suppressed.
                 _prevVertex = value;
                 _hasPrevVertex = true;
             }
@@ -117,8 +118,7 @@ namespace FarseerPhysics.Collision.Shapes
             get { return _nextVertex; }
             set
             {
-                Debug.Assert(value != null);
-
+                // See PrevVertex: always-true null check on a struct (CS8073).
                 _nextVertex = value;
                 _hasNextVertex = true;
             }

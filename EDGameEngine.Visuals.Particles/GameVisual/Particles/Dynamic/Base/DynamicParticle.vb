@@ -24,7 +24,7 @@ Public Class DynamicParticle
     ''' <summary>
     ''' Mass.
     ''' </summary>
-    Public Property Mass As Single = 10.0 'Mass
+    Public Property Mass As Single = 10.0F 'Mass
     ''' <summary>
     ''' Maximum speed.
     ''' </summary>

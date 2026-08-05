@@ -124,7 +124,7 @@ Public Class TreeNode
     ''' <summary>
     ''' Grows the tree.
     ''' </summary>
-    Public Sub GrowUp(increment As Single, Optional ratio As Single = 0.19)
+    Public Sub GrowUp(increment As Single, Optional ratio As Single = 0.19F)
         Static IsBeginDie As Boolean = False
         If Percent < 1 Then
             Percent += CSng(increment * Rnd.NextDouble + 0.001F)
@@ -162,7 +162,7 @@ Public Class TreeNode
     ''' <summary>
     ''' Sways the tree.
     ''' </summary>
-    Public Sub Wave(angle As Single, Optional ratio As Single = 1.618)
+    Public Sub Wave(angle As Single, Optional ratio As Single = 1.618F)
         If Children.Count > 0 Then
             For i = 0 To Children.Count - 1
                 Dim child As TreeNode = Children(i)

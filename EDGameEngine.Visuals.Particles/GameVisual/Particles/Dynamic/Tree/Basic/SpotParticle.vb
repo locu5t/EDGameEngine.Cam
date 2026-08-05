@@ -11,7 +11,7 @@ Public Class SpotParticle
     Public Property AngleOffset As Single = 0.0F
 
     Public Property SizeMinimum As Single = 1.0F
-    Public Property SizeRadius As Single = 0.995
+    Public Property SizeRadius As Single = 0.995F
 
     Public Property RotateRadius As Single = 0.01F
     Public Property RotateRadiusRandom As Single = 0.001F
