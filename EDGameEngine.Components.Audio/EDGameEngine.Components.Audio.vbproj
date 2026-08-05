@@ -11,8 +11,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <!-- Brings in Vortice.DirectX transitively, which provides Vortice.Multimedia. -->
     <PackageReference Include="Vortice.XAudio2" />
-    <PackageReference Include="Vortice.Multimedia" />
   </ItemGroup>
 
   <ItemGroup>

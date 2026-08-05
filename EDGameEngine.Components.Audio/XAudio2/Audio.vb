@@ -32,7 +32,6 @@ Public NotInheritable Class Audio
 
     Private m_voice As IXAudio2SourceVoice
     Private m_buffer As AudioBuffer
-    Private m_packetsInfo As UInteger()
     Private m_disposed As Boolean
 
     ''' <summary>
@@ -170,6 +169,12 @@ Public NotInheritable Class Audio
     ''' <summary>
     ''' Reads a wave file from disk and creates a matching source voice.
     ''' </summary>
+    ''' <remarks>
+    ''' SharpDX had a <c>SoundStream</c> helper that parsed the RIFF container and
+    ''' handed back a format plus a data stream. Vortice deliberately does not port
+    ''' it - it is a file-format concern, not a DirectX binding - so the container is
+    ''' parsed here by <see cref="WaveFile"/>.
+    ''' </remarks>
     Private Async Function CreateVoiceFromFileAsync(fileName As String) As Task(Of IXAudio2SourceVoice)
         EnsureDevice()
 
@@ -179,17 +184,13 @@ Public NotInheritable Class Audio
         ' file handle from outliving the call.
         Dim bytes = Await File.ReadAllBytesAsync(fullPath).ConfigureAwait(False)
 
-        Using memory As New MemoryStream(bytes, writable:=False)
-            Using soundStream As New SoundStream(memory)
-                Dim format = soundStream.Format
-                m_buffer = New AudioBuffer(soundStream.ToDataStream()) With {
-                    .Flags = BufferFlags.EndOfStream
-                }
-                m_packetsInfo = soundStream.DecodedPacketsInfo
+        Dim wave = WaveFile.Parse(bytes)
 
-                Return s_device.CreateSourceVoice(format, True)
-            End Using
-        End Using
+        ' AudioBuffer(Byte()) copies into unmanaged memory it owns, so the managed
+        ' array does not have to be pinned or kept alive.
+        m_buffer = New AudioBuffer(wave.Data, BufferFlags.EndOfStream)
+
+        Return s_device.CreateSourceVoice(wave.Format, True)
     End Function
 
     ''' <summary>
@@ -201,7 +202,11 @@ Public NotInheritable Class Audio
         End If
 
         m_voice.FlushSourceBuffers()
-        m_voice.SubmitSourceBuffer(m_buffer, m_packetsInfo)
+
+        ' No decoded-packet info: that is an xWMA concern and these are plain PCM
+        ' wave files. The cast is required because SubmitSourceBuffer is overloaded
+        ' on UInteger() and BufferWma?, so a bare Nothing is ambiguous.
+        m_voice.SubmitSourceBuffer(m_buffer, CType(Nothing, UInteger()))
     End Sub
 
     ''' <summary>
@@ -226,8 +231,8 @@ Public NotInheritable Class Audio
             m_voice = Nothing
         End If
 
+        m_buffer?.Dispose()
         m_buffer = Nothing
-        m_packetsInfo = Nothing
     End Sub
 
 End Class

@@ -36,10 +36,15 @@
     <!--
       Replaces SharpDX.XAudio2 4.0.1. SharpDX was archived in 2019 and receives no
       security or servicing updates. Vortice.Windows is the actively maintained
-      successor with an equivalent XAudio2 binding surface.
+      successor.
+
+      Only Vortice.XAudio2 is referenced. The Vortice.Multimedia *namespace*
+      (WaveFormat, WaveFormatEncoding) ships inside Vortice.DirectX, which arrives
+      transitively as a dependency of Vortice.XAudio2. There is a standalone
+      Vortice.Multimedia package on nuget.org but it is an abandoned relic that
+      stopped at 1.8.54 and must not be referenced.
     -->
     <PackageVersion Include="Vortice.XAudio2" Version="3.8.3" />
-    <PackageVersion Include="Vortice.Multimedia" Version="3.8.3" />
   </ItemGroup>
 
   <!--
